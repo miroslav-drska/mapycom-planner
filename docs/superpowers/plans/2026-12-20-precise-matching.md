@@ -104,5 +104,5 @@
 
 ## Notes (filled during execution)
 
-- Baseline accuracy: …
+- Baseline accuracy (Task 2, current matchPlace, re-recorded golden set): 95/102 correct, 4 wrong-place (Salzburg Hauptbahnhof → transport-hub pin "Salzburg Hauptbahnhof"; Rupertinum → "220GRAD Rupertinum" café; Wasserspiele Hellbrunn → Hellbrunn Palace; Linden in Freisaal → Schloss Freisaal), 3 missed (2 unnamed viewpoints labelled to a pin on the point; Zlatá ulička ticket office → Golden Lane). Cross-match invariant test is `todo` (city word counts as a name word).
 - After: …

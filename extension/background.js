@@ -47,8 +47,8 @@ function fetchPlace(args) { // one action: all of a lookup's requests go back to
 }
 
 /** Google's candidates for a search around (lat, lng); [] when it finds nothing. */
-async function searchPlaces(query, lat, lng, lang, stopIfStale) {
-  const html = await googleGet(searchUrl(query, lat, lng, lang));
+async function searchPlaces(query, lat, lng, lang, stopIfStale, zoom) {
+  const html = await googleGet(searchUrl(query, lat, lng, lang, zoom));
   stopIfStale();
   const dataUrl = GParse.extractDataUrl(html);
   if (!dataUrl) throw new LookupError('parse', `No place data link in the Google Maps page (${html.length} bytes).`);
@@ -75,8 +75,8 @@ async function fetchPlaceNow({ target, isStale }) {
   const stopIfStale = () => { if (isStale()) throw new LookupError('stale'); };
   const seen = [];
   const matches = [];
-  for (const query of GParse.lookupQueries(target)) {
-    const places = await searchPlaces(query, target.lat, target.lng, lang, stopIfStale);
+  for (const { q, zoom } of GParse.lookupQueries(target)) {
+    const places = await searchPlaces(q, target.lat, target.lng, lang, stopIfStale, zoom);
     const match = GParse.matchPlace(places, target);
     matches.push(match);
     seen.push(...places);

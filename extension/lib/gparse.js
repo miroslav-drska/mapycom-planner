@@ -265,9 +265,9 @@
     return target.query ? Math.max(r, 5) : r;
   }
 
-  /** Google Maps search page for a query around a point (no point: plain search). */
-  function searchUrl(query, lat, lng, lang) {
-    const at = Number.isFinite(lat) && Number.isFinite(lng) ? `/@${lat},${lng},17z` : '';
+  /** Google Maps search page for a query around a point, at a map zoom (no point: plain search). */
+  function searchUrl(query, lat, lng, lang, zoom = 17) {
+    const at = Number.isFinite(lat) && Number.isFinite(lng) ? `/@${lat},${lng},${zoom}z` : '';
     return `${GOOGLE}/maps/search/${encodeURIComponent(query)}${at}?hl=${encodeURIComponent(lang)}`;
   }
 
@@ -295,11 +295,31 @@
     };
   }
 
-  /** What to search Google Maps (in English) for, in order. A typed search is used alone. */
+  /**
+   * What to search Google Maps (in English) for, in order, at most 4: [{ q, zoom }].
+   * 1. title + city (the title alone when it names the city), 2. the local name, 3. the street address,
+   * 4. the kind of place zoomed right in at the point (finds what Google calls it, whatever the name).
+   * An unnamed place gets only 4; a typed search is used alone.
+   */
   function lookupQueries(target) {
-    if (target.query) return [String(target.query).trim()];
-    if (target.unnamed) return [target.type || target.title].filter(Boolean);
-    return [...new Set([target.title, target.local].filter(Boolean).map(cleanName))];
+    if (target.query) return [{ q: String(target.query).trim(), zoom: 17 }];
+    const kind = { q: String(target.type || '').trim() || 'point of interest', zoom: 20 };
+    if (target.unnamed) return [kind];
+    const city = String(target.city || '').trim();
+    const withCity = (s) => {
+      if (!city) return s;
+      const have = tokens(s);
+      return [...tokens(city)].every((t) => have.has(t)) ? s : `${s}, ${city}`;
+    };
+    const title = target.title ? cleanName(target.title) : '';
+    const local = target.local ? cleanName(target.local) : '';
+    const out = [];
+    const add = (q, zoom) => { if (q && !out.some((x) => x.q === q)) out.push({ q, zoom }); };
+    add(title && withCity(title), 17);
+    if (local !== title) add(local, 17);
+    if (target.street && target.houseNumber) add(city ? `${target.street} ${target.houseNumber}, ${city}` : `${target.street} ${target.houseNumber}`, 19);
+    add(kind.q, kind.zoom);
+    return out.slice(0, 4);
   }
 
   /**

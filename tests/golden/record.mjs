@@ -1,6 +1,7 @@
 // Records, for real mapy.com places (tests/golden/places.json), what mapy.com says about each place
-// (English + Czech) and what Google Maps answers in English for each query the extension would send.
-// Writes tests/fixtures/golden.json, keeping existing "expect" values.
+// (English + Czech) and what Google Maps answers in English for each query the extension would send
+// (GParse.lookupQueries: keyed by query text, searched at that query's zoom).
+// Writes tests/fixtures/golden.json, keeping existing "expect" (and "why") values.
 // Usage: npm run record:golden   (live; ~1.5 s per request)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
@@ -22,8 +23,8 @@ async function mapy(source, id, lang) {
   return Mapy.parseDetail(FRPC.decode(new Uint8Array(await res.arrayBuffer())));
 }
 
-async function google(query, lat, lng) {
-  const res = await fetch(G.searchUrl(query, lat, lng, 'en'), { headers: H });
+async function google(query, lat, lng, zoom) {
+  const res = await fetch(G.searchUrl(query, lat, lng, 'en', zoom), { headers: H });
   const block = G.classifyBlock(res.url, res.status, '');
   if (block) throw new Error(`Google: ${block}`);
   const dataUrl = G.extractDataUrl(await res.text());
@@ -31,7 +32,7 @@ async function google(query, lat, lng) {
   if (!dataUrl) return [];
   return G.parseResponse(await (await fetch(dataUrl, { headers: H })).text())
     .map(G.normalizePlace)
-    .map(({ name, category, address, lat: la, lng: ln }) => ({ name, category, address, lat: la, lng: ln }));
+    .map(({ name, category, address, lat: la, lng: ln, website, phone }) => ({ name, category, address, lat: la, lng: ln, website, phone }));
 }
 
 const places = JSON.parse(readFileSync(new URL('./places.json', import.meta.url), 'utf8'));
@@ -43,11 +44,11 @@ for (const { source, id, note } of places) {
   const cs = await mapy(source, id, 'cs');
   const target = G.targetFrom(en, cs);
   const candidates = {};
-  for (const q of G.lookupQueries(target)) {
-    candidates[q] = await google(q, target.lat, target.lng);
+  for (const { q, zoom } of G.lookupQueries(target)) {
+    candidates[q] = await google(q, target.lat, target.lng, zoom);
     await sleep(700);
   }
-  out.push({ ref: { source, id }, note, target, candidates, expect: prev ? prev.expect : 'TODO' });
+  out.push({ ref: { source, id }, note, target, candidates, expect: prev ? prev.expect : 'TODO', ...(prev && prev.why ? { why: prev.why } : {}) });
   console.log(`${target.title} | ${target.local} | ${target.cs} | ${target.type} →`, Object.entries(candidates).map(([q, c]) => `${q}: ${c.length}`).join(', '));
   writeFileSync(FILE, JSON.stringify(out, null, 1) + '\n');
 }

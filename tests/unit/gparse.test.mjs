@@ -64,7 +64,7 @@ test('parseResponse: inexact query (results under d[64]) → many places, dedupe
 
 test('matchPlace: mapy.com long name → Zlatá ulička, not the castle or a ticket shop', () => {
   const places = G.parseResponse(fixture('search-multi.json.txt')).map(G.normalizePlace);
-  const target = { name: 'Prodej vstupenek Pražský hrad – Zlatá ulička', category: 'Prodej vstupenek, jízdenek', lat: 50.0918186, lng: 14.4037506 };
+  const target = { title: 'Prodej vstupenek Pražský hrad – Zlatá ulička', type: 'Prodej vstupenek, jízdenek', lat: 50.0918186, lng: 14.4037506 };
   assert.equal(G.matchPlace(places, target).place.name, 'Zlatá ulička');
 });
 
