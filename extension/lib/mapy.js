@@ -52,7 +52,22 @@
     const type = String(poi.typeName || vars.specification || '').trim();
     const sizeKm = box && Number.isFinite(box.leftBottomLatitude)
       ? distanceKm(box.leftBottomLatitude, box.leftBottomLongitude, box.rightTopLatitude, box.rightTopLongitude) : 0;
+    const arr = (v) => (Array.isArray(v) ? v : v == null ? [] : [v]);
+    const firm = ext.contact || {};
+    const osm = (ext.poi && ext.poi.contact) || {};
+    const uniq = (list) => [...new Set(list.filter(Boolean))];
+    const websites = uniq([...arr(firm.www && firm.www.value), ...arr(osm.www)]
+      .map((w) => String((w && typeof w === 'object' ? w.url || w.text : w) || '').trim()));
+    const phones = uniq([...arr(firm.phone && firm.phone.value), ...arr(osm.phone)]
+      .map((ph) => (ph && typeof ph === 'object' ? String(ph.countrycode || '') + String(ph.number || '') : String(ph || ''))
+        .replace(/[^\d+]/g, '')));
+    const aliasSrc = (ext.poi && (ext.poi.aliases || {}).en) || [];
+    const autoSrc = (ext.poi && (ext.poi.autoAliases || {}).en) || [];
+    const aliases = uniq([...arr(aliasSrc), ...arr(autoSrc)].map((a) => String(a).trim()));
     return {
+      websites,
+      phones,
+      aliases,
       title,
       local: String(vars.titleSub || address.poi_native || '').trim(),
       type,
@@ -60,7 +75,7 @@
       lng: typeof mark.lon === 'number' ? mark.lon : NaN,
       sizeKm,
       street: String(address.street || '').trim(),
-      houseNumber: String(address.street_num || poi.houseNumber || '').trim(),
+      houseNumber: String(address.house_num || address.street_num || poi.houseNumber || '').trim(),
       city: String(address.city || '').trim(),
       unnamed: !title || norm(title) === norm(type),
     };

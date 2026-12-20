@@ -123,3 +123,21 @@ test('extractDataUrl: strips sig from the search link too (with sig Google answe
   const html = '<link href="/search?tbm=map&amp;authuser=0&amp;hl=cs&amp;q=x&amp;pb=%211s&amp;sig=AMAbHIJabc" as="fetch">';
   assert.equal(G.extractDataUrl(html), 'https://www.google.com/search?tbm=map&authuser=0&hl=cs&q=x&pb=%211s');
 });
+
+test('normalizePlace: website and phone from the Pražský hrad place', () => {
+  const p = G.normalizePlace(G.parseResponse(fixture('place.json.txt'))[0]);
+  assert.equal(p.website, 'https://www.hrad.cz/');
+  assert.equal(p.phone, '224372423');
+});
+
+test('hostOf strips www, path and tracking params; phoneKey keeps the last 9 digits', () => {
+  assert.equal(G.hostOf('https://www.zoopraha.cz?utm_source=x'), 'zoopraha.cz');
+  assert.equal(G.hostOf('nonsense'), '');
+  assert.equal(G.phoneKey('+420 224 372 423'), G.phoneKey('224372423'));
+  assert.equal(G.phoneKey('+420 224 372 423'), '224372423');
+});
+
+test('targetFrom carries websites, phones, city and aliases', () => {
+  const t = G.targetFrom({ title: 'A', websites: ['https://a.cz'], phones: ['+1'], city: 'X', aliases: ['B'] }, null);
+  assert.deepEqual([t.websites, t.phones, t.city, t.aliases], [['https://a.cz'], ['+1'], 'X', ['B']]);
+});

@@ -117,12 +117,22 @@
       lat: typeof lat === 'number' ? lat : null,
       lng: typeof lng === 'number' ? lng : null,
       placeId: placeId || null,
+      website: typeof at(p, 7, 0) === 'string' ? at(p, 7, 0) : null,
+      phone: at(p, 178, 0, 3) ? String(at(p, 178, 0, 3)).replace(/\D/g, '') || null : null,
       fid: at(p, 10),
       mapsUrl,
       photos,
       reviews: Array.isArray(reviewsRaw) ? reviewsRaw.map(normalizeReview).filter((r) => r.author || r.text) : [],
     };
   }
+
+  /** Registrable-ish host: lowercase, no www., no path or tracking params; '' if not a URL. */
+  function hostOf(url) {
+    try { return new URL(String(url)).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; }
+  }
+
+  /** Last 9 digits of a phone number, so +420 224 372 423 equals 224372423. */
+  function phoneKey(s) { return String(s || '').replace(/\D/g, '').slice(-9); }
 
   const tokens = (s) => new Set(String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean));
@@ -278,6 +288,10 @@
       sizeKm: en.sizeKm || 0,
       street: en.street || '',
       houseNumber: en.houseNumber || '',
+      websites: en.websites || [],
+      phones: en.phones || [],
+      city: en.city || '',
+      aliases: en.aliases || [],
     };
   }
 
@@ -435,7 +449,7 @@
   }
 
   root.GParse = {
-    at, extractDataUrl, parseResponse, normalizePlace, matchPlace, matchRadiusKm, lookupQueries, settled, bestMatch, searchUrl, targetFrom, detailsUrl, photoUrl, parseMapyCoords, classifyBlock,
+    at, extractDataUrl, parseResponse, normalizePlace, hostOf, phoneKey, matchPlace, matchRadiusKm, lookupQueries, settled, bestMatch, searchUrl, targetFrom, detailsUrl, photoUrl, parseMapyCoords, classifyBlock,
     nameSimilarity, cleanName, distanceKm, reviewsUrl, parseReviewsPage, REVIEW_SORT,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -60,3 +60,22 @@ test('Mapy.placeRef: source and id from a mapy.com URL; none for a map view with
   assert.equal(Mapy.placeRef('https://mapy.com/cs/zakladni?x=14&y=50&z=12'), null);
   assert.equal(Mapy.placeRef('https://mapy.com/cs/?source=osm&id=abc'), null);
 });
+
+test('Mapy.parseDetail: osm place gives websites, English city and aliases', () => {
+  const d = Mapy.parseDetail(FRPC.decode(bin('mapy-mirabell-en.frpc')));
+  assert.ok(d.websites.includes('https://www.salzburg.info/en/sights/top10/mirabell-palace-gardens'), d.websites);
+  assert.equal(d.city, 'Salzburg');
+  assert.ok(d.aliases.includes('Schloss Mirabell'), d.aliases);
+  assert.ok(Array.isArray(d.phones));
+});
+
+test('Mapy.parseDetail: firm place gives phones, websites (with tracking params) and house_num', () => {
+  const d = Mapy.parseDetail({ poi: { title: 'Zoo Praha', extend: {
+    contact: { phone: { value: [{ countrycode: '+420', number: '296112111' }] },
+      www: { value: [{ url: 'https://www.zoopraha.cz?utm_source=mapy.com' }] } },
+    address: { house_num: '120/3', street: 'U trojského zámku', city: 'Prague' } } } });
+  assert.deepEqual(d.phones, ['+420296112111']);
+  assert.ok(d.websites[0].startsWith('https://www.zoopraha.cz'));
+  assert.equal(d.houseNumber, '120/3');
+  assert.equal(d.city, 'Prague');
+});
