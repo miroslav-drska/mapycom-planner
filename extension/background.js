@@ -66,9 +66,10 @@ async function searchPlaces(query, lat, lng, lang, stopIfStale, zoom) {
 }
 
 /**
- * Search Google Maps (in English) for the place's English name, then its local name, and take the
- * best candidate GParse.matchPlace accepts. Nothing accepted → 'no_match': better no photos than
- * another place's.
+ * Search Google Maps (in English) with GParse.lookupQueries' staged queries — English name + city, local
+ * name, street address (zoom 19), then the kind of place right at the point (zoom 20) — stopping at the
+ * first settled match, and take the best candidate GParse.matchPlace accepts. Nothing accepted →
+ * 'no_match': better no photos than another place's.
  */
 async function fetchPlaceNow({ target, isStale }) {
   const lang = MATCH_LANG;

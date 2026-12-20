@@ -17,6 +17,13 @@ test('cleanName drops mapy.com annotations: brackets, symbols, extra spaces', ()
 const golden = JSON.parse(readFileSync(new URL('../fixtures/golden.json', import.meta.url), 'utf8'));
 const byNote = (note) => golden.find((e) => e.note === note);
 
+/**
+ * Is the match one the label accepts? expect items: a Google name, or { name, maxKm } when the same name
+ * also belongs to other pins (KFC branches, bus stops) — then only within maxKm of the mapy.com point.
+ */
+const accepts = (expect, m) => !!m && Array.isArray(expect) && expect.some((x) => (typeof x === 'string'
+  ? x === m.place.name : x.name === m.place.name && m.distanceKm <= x.maxKm));
+
 /** What the background does: try each query in turn, stop when settled, take the best match. */
 function resolve(entry, candidatesByQuery = entry.candidates) {
   const matches = [];
@@ -31,6 +38,7 @@ function resolve(entry, candidatesByQuery = entry.candidates) {
 test('the unnamed watchtower near Salzburg gets no match, never a Czech "Rozhledna …" 200 km away', () => {
   const tower = byNote('Rozhledna (user bug)');
   assert.ok(tower.target.unnamed);
+  assert.ok(Object.values(tower.candidates).flat().length > 0, 'fixture holds the far-away tower Google offered');
   assert.equal(resolve(tower), null);
 });
 
@@ -43,29 +51,31 @@ test('Malá Strana St. Nicholas church wins over the better-named Old Town one 1
 test('large areas may be far from the mapy.com point: Šumava national park > 10 km', () => {
   const park = byNote('Národní park Šumava');
   const m = resolve(park);
-  assert.ok(park.expect.includes(m.place.name), m.place.name);
+  assert.ok(accepts(park.expect, m), m && m.place.name);
   assert.ok(m.distanceKm > 10);
 });
 
 test('Lipno reservoir is found', () => {
   const lipno = byNote('Vodní nádrž Lipno I');
   const m = resolve(lipno);
-  assert.ok(m && lipno.expect.includes(m.place.name), m && m.place.name);
+  assert.ok(accepts(lipno.expect, m), m && m.place.name);
 });
 
 // Baseline of the current matcher (Task 2). Task 3 must not do worse — raise these as it improves.
-const BASELINE = { correct: 95, wrongPlace: 4 }; // measured 2026-12-20: 95/102 correct, 4 wrong-place, 3 missed
+const BASELINE = { correct: 96, wrongPlace: 3 }; // measured 2026-12-20: 96/102 correct, 3 wrong-place, 3 missed
 
 test('golden: accuracy over the labelled set never falls below the baseline', () => {
-  const labelled = golden.filter((e) => e.expect !== 'TODO');
+  const unlabelled = golden.filter((e) => e.expect === 'TODO').map((e) => e.note);
+  assert.deepEqual(unlabelled, [], 'every golden entry is labelled');
+  const labelled = golden;
   let correct = 0;
   const wrong = [], missed = [], extra = [];
   for (const e of labelled) {
     const m = resolve(e);
     if (!e.expect) { if (m) extra.push(`${e.note} → ${m.place.name}`); else correct++; continue; }
     if (!m) missed.push(e.note);
-    else if (e.expect.includes(m.place.name)) correct++;
-    else wrong.push(`${e.note} → ${m.place.name}`);
+    else if (accepts(e.expect, m)) correct++;
+    else wrong.push(`${e.note} → ${m.place.name} (${m.distanceKm.toFixed(2)} km)`);
   }
   const wrongPlace = wrong.length + extra.length;
   console.log(`golden: ${correct}/${labelled.length} correct, ${wrongPlace} wrong-place, ${missed.length} missed`);
@@ -73,6 +83,22 @@ test('golden: accuracy over the labelled set never falls below the baseline', ()
   for (const m of missed) console.log(`  missed: ${m}`);
   assert.ok(wrongPlace <= BASELINE.wrongPlace, `wrong-place ${wrongPlace} > baseline ${BASELINE.wrongPlace}`);
   assert.ok(correct >= BASELINE.correct, `correct ${correct} < baseline ${BASELINE.correct}`);
+});
+
+// todo (Task 3): the address query (zoom 19) and the kind-of-place query at the point (zoom 20) bring back
+// address pins and neighbours that the current matcher accepts confidently ("Mirabellplatz 4" via
+// mirabell ~ mirabellplatz, "Aviatická 1017/2" as Google's resolved answer).
+test('golden: queries 3 and 4 alone never match a candidate outside expect', { todo: 'Task 3: address pins and neighbours' }, () => {
+  const bad = [];
+  for (const e of golden) {
+    for (const { q, zoom } of G.lookupQueries(e.target)) {
+      if (zoom < 19) continue; // only the address (19) and the point (20) queries
+      const m = G.matchPlace(e.candidates[q] || [], e.target);
+      if (m && !accepts(e.expect, m)) bad.push(`${e.note} | ${q} → ${m.place.name} (${m.how}, ${m.distanceKm.toFixed(2)} km)`);
+    }
+  }
+  console.log(`golden: queries 3+4 alone: ${bad.length} matches outside expect`);
+  assert.deepEqual(bad, []);
 });
 
 // todo (Task 3): with the city in the queries, Salzburg places share many results, and the current matcher
