@@ -32,7 +32,7 @@ describe('mapy.com place → Google photos & reviews', () => {
     assert.match(state, /^photos:\d+/);
     assert.ok(took < 3500, `first photos took ${took} ms`);
     assert.ok(Number(state.split(':')[1]) >= 10, state);
-    assert.equal(await inPopup(b, "s.querySelector('.gx-title').textContent"), 'Zlatá ulička');
+    assert.equal(await inPopup(b, "s.querySelector('.gx-title').textContent"), 'Petrin Tower');
   });
 
   it('thumbnails actually load (not blocked by mapy.com COEP)', async () => {

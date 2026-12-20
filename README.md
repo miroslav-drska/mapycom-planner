@@ -31,33 +31,46 @@ add-on (only you get the file, it isn't published):
 
 ## How it works
 
-No API key. When you click a button, the extension asks Google Maps for the place the same way the
-Google Maps website does. It searches for the mapy.com place name at the mapy.com coordinates, then
-reads the place data Google Maps preloads for that page.
+No API key. As soon as a place opens on mapy.com, the extension asks Google Maps for it the same way
+the Google Maps website does, and reads the place data Google Maps preloads for that page. Everything
+is looked up in English (and the Google Maps link opens in English), whatever language mapy.com or
+your browser uses. If Google has no photos, or no reviews, for the place, that button is greyed out.
+
+It tries up to 4 searches, in this order, and stops as soon as it is sure:
+1. the English name plus the city, around the mapy.com point;
+2. the local name (abroad, mapy.com shows a translated name with the local one under it);
+3. the street address;
+4. the kind of place ("restaurant", "castle"…) right at the point.
 
 A Google result is used only if it is the same place:
 - its pin is near the mapy.com point: within 1 km for an ordinary place, 2 km for a mountain, 30 km
   for an area (national park, lake, airport, village…), and only 300 m when mapy.com's name is just
   the kind of place ("Rozhledna", an unnamed watchtower);
 - and it shares the words that name the place, not just the kind of place ("Hrad **Karlštejn**").
-  Close by, half of those words are enough; for the wide areas all of them must be there.
+  Close by, half of those words are enough; for the wide areas all of them must be there. City names
+  don't count as name words.
 
-Of the results that pass, the best name match nearest the point wins. If none passes, it tries once
-more with the line under the name on mapy.com (the kind of place, or the local name abroad), and
-otherwise shows no match. A search you type in the popup is matched against your words, within 5 km. Reviews come page by page from the
+A website or phone number that mapy.com and Google agree on is strong evidence. A website counts only
+if it is unique to the place (not facebook, instagram, wikipedia, google, booking, tripadvisor, nor a
+site shared by several results); a shared phone number must come with a similar name or a pin within
+200 m. A bare address pin is never a match.
+
+Of the results that pass, the best match nearest the point wins. If none passes, it shows no match
+(and greys out both buttons). A search you type in the popup is matched against your words, within
+5 km. Reviews come page by page from the
 endpoint behind the reviews panel in Google Search's local results.
 The requests come from your own Firefox with its own headers and cookies; nothing is faked. If you're
 signed in to Google, these lookups may show up in your Google Maps / Web & App Activity history, just
 like searching Google Maps yourself.
 
 To stay well clear of Google's limits it:
-- asks only when you point at or click one of its buttons (never just because you opened a place),
+- asks once per place you open (never for places you don't open), and starts at most 4 searches per place,
 - caches each place for 24 hours (up to 200 places) and review pages in memory for a short while,
 - starts separate lookups at least 1.5 s apart, and gives up on a request after 15 s.
 
 To be fast, the requests of one lookup go back to back (like opening the page in Google Maps would),
-the lookup starts when your pointer reaches the button, and the first page of reviews is fetched
-right after the place is found, so the Reviews tab is usually ready when you switch to it.
+the lookup starts when a place opens, and the first page of reviews is fetched right after the place
+is found, so the Reviews tab is usually ready when you switch to it.
 
 If Google shows a cookie-consent page or an "unusual traffic" check, the popup says so and links to
 Google Maps. Answer it there once, then reopen the popup (or press **Search** / **Try again**).
@@ -85,7 +98,7 @@ extension/                 the add-on itself (plain JS, no build step)
   content.js               mapy.com buttons + gallery popup (shadow DOM)
 tests/
   unit/                    node:test unit tests for gparse.js against saved Google responses (fixtures/)
-  fixtures/golden.json     Google's real answers for 24 mapy.com places, with the right match for each
+  fixtures/golden.json     Google's real answers for 102 mapy.com places, with the right match for each
   golden/record.mjs        re-records golden.json from Google (`npm run record:golden`)
   e2e/                     installs the extension in a throwaway headless Firefox and drives live
                            mapy.com + Google Maps over WebDriver BiDi; screenshots go to tests/out/

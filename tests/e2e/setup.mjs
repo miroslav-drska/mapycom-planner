@@ -9,8 +9,8 @@ mkdirSync(OUT, { recursive: true });
 
 /** Google's "reject all" consent cookie: stands in for a user who already answered the consent dialog. */
 export const SOCS = 'CAESHAgBEhJnd3NfMjAyMzA4MTAtMF9SQzIaAmVuIAEaBgiA_LyaBg';
-/** mapy.com: "Prodej vstupenek Pražský hrad – Zlatá ulička" (Google calls it "Zlatá ulička"). */
-export const PLACE_URL = 'https://mapy.com/cs/zakladni?source=base&id=2590670&x=14.4016&y=50.0911&z=17';
+/** mapy.com: "Petřínská rozhledna" (looked up in English; Google calls it "Petrin Tower"). */
+export const PLACE_URL = 'https://mapy.com/cs/zakladni?source=firm&id=13297682&x=14.39508&y=50.08354&z=17';
 /** The extension's popup lives in this shadow root. */
 export const SHADOW = "document.getElementById('gx-host')?.shadowRoot";
 

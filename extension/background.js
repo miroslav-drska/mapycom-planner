@@ -4,8 +4,8 @@
  */
 'use strict';
 
-const CACHE_KEY = 'gx-cache-3'; // bumped whenever matching changes: older entries may be the wrong place
-browser.storage.local.remove(['gx-cache', 'gx-cache-2']).catch(() => {});
+const CACHE_KEY = 'gx-cache-4'; // bumped whenever matching changes: older entries may be the wrong place
+browser.storage.local.remove(['gx-cache', 'gx-cache-2', 'gx-cache-3']).catch(() => {});
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const CACHE_MAX = 200;
 const MIN_GAP_MS = 1500;
@@ -167,7 +167,7 @@ async function mapyTarget(msg, lat, lng) {
 async function lookup(msg, sender) {
   const typed = String(msg.query || '').trim(); // the popup's search box; empty = the mapy.com place itself
   const lat = Number(msg.lat), lng = Number(msg.lng);
-  const lang = /^[a-z]{2}$/.test(msg.lang || '') ? msg.lang : 'en';
+  const lang = MATCH_LANG; // always English, whatever the page or browser language
   const name = String(msg.name || '').trim();
   const openUrl = searchUrl(typed || GParse.cleanName(name), lat, lng, lang);
   if (!name && !typed) return { ok: false, error: 'not_found', openUrl };
@@ -217,7 +217,7 @@ async function reviewsPage(msg, sender) {
   const fid = String(msg.fid || '');
   const sort = Number(msg.sort);
   const token = msg.token ? String(msg.token) : null;
-  const lang = /^[a-z]{2}$/.test(msg.lang || '') ? msg.lang : 'en';
+  const lang = MATCH_LANG; // always English, whatever the page or browser language
   if (!FID_RE.test(fid) || ![1, 2, 3, 4].includes(sort)) return { ok: false, error: 'not_found' };
 
   const key = [fid, sort, token || '', lang].join('|');

@@ -10,7 +10,7 @@
   const G = globalThis.GParse;
   const THUMB = [400, 300];
   const FULL = [1600, 1200];
-  const lang = (document.documentElement.lang || navigator.language || 'en').slice(0, 2).toLowerCase();
+  const lang = 'en'; // Google is always asked in English, whatever the page or browser language
 
   // ---------- mapy.com place panel ----------
 
@@ -37,7 +37,7 @@
 
   function mapsSearchUrl(p) {
     const at = Number.isFinite(p.lat) ? `/@${p.lat},${p.lng},17z` : '';
-    return `https://www.google.com/maps/search/${encodeURIComponent(p.name)}${at}`;
+    return `https://www.google.com/maps/search/${encodeURIComponent(p.name)}${at}?hl=${lang}`;
   }
 
   function buildRow() {
