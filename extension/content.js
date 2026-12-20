@@ -114,7 +114,7 @@
       row.dataset.gxState = 'ok';
       // Point the Google Maps link at the matched place, not at a search for mapy.com's name.
       const url = res.place.mapsUrl;
-      if (url) { row.dataset.gxHref = url + (/[?&]hl=/.test(url) ? '' : (url.includes('?') ? '&' : '?') + 'hl=en'); row.querySelector('[data-gx=maps]').href = row.dataset.gxHref; }
+      if (url) { row.dataset.gxHref = url; row.querySelector('[data-gx=maps]').href = url; }
     } else if (res && (res.error === 'no_match' || res.error === 'not_found')) {
       const tip = 'Not on Google Maps — nothing matching this place at this spot';
       set(photos, false, '📷 Google photos', tip);

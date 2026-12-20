@@ -104,9 +104,9 @@
     const reviewsRaw = at(p, ...REVIEWS_PATH);
     let mapsUrl;
     if (placeId) {
-      mapsUrl = `${GOOGLE}/maps/search/?api=1&query=${encodeURIComponent(name)}&query_place_id=${encodeURIComponent(placeId)}`;
+      mapsUrl = `${GOOGLE}/maps/search/?api=1&query=${encodeURIComponent(name)}&query_place_id=${encodeURIComponent(placeId)}&hl=en`;
     } else {
-      mapsUrl = `${GOOGLE}/maps/search/${encodeURIComponent(name)}` + (lat != null ? `/@${lat},${lng},17z` : '');
+      mapsUrl = `${GOOGLE}/maps/search/${encodeURIComponent(name)}` + (lat != null ? `/@${lat},${lng},17z` : '') + '?hl=en';
     }
     return {
       name,
@@ -313,8 +313,9 @@
 
   /**
    * Words of a name that say which place it is ("Hohensalzburg Fortress" → hohensalzburg): not the kind of
-   * place, not the city ("Hotel Sacher Salzburg" → sacher, "Zoo Praha" → plain). A name that is only the
-   * city's name ("Hallstatt") keeps it, flagged cityOnly.
+   * place, not the city ("Hotel Sacher Salzburg" → sacher, "Nádraží" → plain). A name that is only the
+   * city's name ("Hallstatt") keeps it, flagged cityOnly. A name that is the city and the kind of place
+   * ("Prague Castle", "Salzburg Cathedral") needs all its words, flagged cityKind.
    * city: the city's words — mapy.com's (English) city and the localities in Google's addresses ("1020 Wien").
    */
   function nameWords(label, target, city) {
@@ -323,7 +324,8 @@
     const own = all.filter((w) => !GENERIC.has(w) && !hasWord(kind, w));
     const which = own.filter((w) => !hasWord(city, w));
     const cityOnly = !which.length && own.length === all.length;
-    return { need: cityOnly ? own : which, cityOnly };
+    const cityKind = !which.length && own.length > 0 && !cityOnly;
+    return { need: cityOnly ? own : cityKind ? all : which, cityOnly, cityKind };
   }
 
   /** The city's words: mapy.com's city and the place names after a postcode in Google's addresses ("5020 Salzburg"). */
@@ -340,6 +342,8 @@
    * Share of a name's words found in the candidate's name, best over all names (0..1).
    * plain: the best name is made only of kind-of-place words ("Nádraží", a street) — then only an exact
    * name close by counts (see matchPlace).
+   * whole: the best name is the city and the kind of place ("Prague Castle") — then all of it, and no word
+   * of the candidate's own, over the usual radius.
    * extra: the candidate has a distinctive word none of the names has ("Aycanicook Altstadt").
    * strict (results of an address or point search, not of a name search): only whole words — no compounds,
    * no street-name words ("Mirabellplatz 4" ≠ Mirabell) — and only names that are more than a kind of place
@@ -351,16 +355,17 @@
     const theirs = words(candidateName).filter((t) => !otherKind(kindsOf(t), ours) || KIND_OF.has(t));
     const street = strict ? words(target.street) : [];
     const labels = labelsOf(target);
-    let best = { share: 0, plain: false };
+    let best = { share: 0, plain: false, whole: false };
     for (const label of labels) {
-      let { need, cityOnly } = nameWords(label, target, city);
+      let { need, cityOnly, cityKind } = nameWords(label, target, city);
       need = need.filter((w) => !hasWord(street, w, false));
       const plain = !need.length;
-      if (strict && (plain || cityOnly)) continue;
+      if (strict && (plain || cityOnly || cityKind)) continue;
       if (plain) need = words(label);
       if (!need.length) continue;
       const share = need.filter((w) => hasWord(theirs, w, !strict)).length / need.length;
-      if (share > best.share || (share === best.share && best.plain && !plain)) best = { share, plain };
+      const whole = cityKind && !plain;
+      if (share > best.share || (share === best.share && (best.plain || best.whole) && !plain && !whole)) best = { share, plain, whole };
     }
     const mine = labels.flatMap(words);
     const extra = words(candidateName).some((t) => !GENERIC.has(t) && !hasWord(city, t, false) && !hasWord(mine, t));
@@ -465,12 +470,13 @@
    * 'point' (whatever is at the point) or 'typed' (the user's own search).
    * 1. title + city (the title alone when it names the city), 2. the local name, 3. the street address,
    * 4. the kind of place zoomed right in at the point (finds what Google calls it, whatever the name).
-   * An unnamed place gets only 4; a typed search is used alone.
+   * An unnamed place gets only 4, and only with a website or phone (nothing else can match it there);
+   * a typed search is used alone.
    */
   function lookupQueries(target) {
     if (target.query) return [{ q: String(target.query).trim(), zoom: 17, kind: 'typed' }];
     const kind = { q: String(target.type || '').trim() || 'point of interest', zoom: 20, kind: 'point' };
-    if (target.unnamed) return [kind];
+    if (target.unnamed) return (target.websites || []).length || (target.phones || []).length ? [kind] : [];
     const city = String(target.city || '').trim();
     const withCity = (s) => {
       if (!city) return s;
@@ -540,8 +546,9 @@
     // A weak name (part of it, or only kind words) must not be another kind of place by Google's category
     // ("Salzburg Hauptbahnhof" ≠ the hostel "a&o Salzburg Hauptbahnhof"). A whole name next to words of the
     // candidate's own must also say the kind the mapy.com name says ("Café Mozart" ≠ "Mozart's Birthplace").
-    const isNamed = (c, { share, plain, extra }) => {
+    const isNamed = (c, { share, plain, whole, extra }) => {
       if (plain) return share === 1 && c.d <= 0.3 && !otherKind(kindsOf(c.place.category), ours);
+      if (whole) return share === 1 && !extra && !otherKind(kindsOf(c.place.category), ours);
       if (share < (radius > 1.5 || !byName ? 1 : 0.5)) return false;
       if (share < 1) return !extra && !otherKind(kindsOf(c.place.category), ours);
       return !extra || confirms(c);

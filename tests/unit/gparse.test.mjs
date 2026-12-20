@@ -30,6 +30,7 @@ test('parseResponse + normalizePlace: search fixture → Lokál with rating & 5 
   assert.match(p.address, /Dlouhá 33/);
   assert.ok(Math.abs(p.lat - 50.0907) < 0.001 && Math.abs(p.lng - 14.4258) < 0.001, `${p.lat},${p.lng}`);
   assert.ok(p.mapsUrl.startsWith('https://www.google.com/maps/'));
+  assert.match(p.mapsUrl, /query_place_id=[^&]+&hl=en$/, 'the Google Maps link opens in English');
   assert.equal(p.reviews.length, 5);
   for (const r of p.reviews) {
     assert.ok(r.author);
@@ -141,4 +142,14 @@ test('hostOf strips www, path and tracking params; phoneKey keeps the last 9 dig
 test('targetFrom carries websites, phones, city and aliases', () => {
   const t = G.targetFrom({ title: 'A', websites: ['https://a.cz'], phones: ['+1'], city: 'X', aliases: ['B'] }, null);
   assert.deepEqual([t.websites, t.phones, t.city, t.aliases], [['https://a.cz'], ['+1'], 'X', ['B']]);
+});
+
+test('normalizePlace: mapsUrl is in English in both forms (place id, or name + point)', () => {
+  const withId = []; withId[11] = 'Prague Zoo'; withId[78] = 'ChIJabc'; withId[9] = [null, null, 50.1, 14.4];
+  assert.equal(G.normalizePlace(withId).mapsUrl,
+    'https://www.google.com/maps/search/?api=1&query=Prague%20Zoo&query_place_id=ChIJabc&hl=en');
+  const noId = []; noId[11] = 'Prague Zoo'; noId[9] = [null, null, 50.1, 14.4];
+  assert.equal(G.normalizePlace(noId).mapsUrl, 'https://www.google.com/maps/search/Prague%20Zoo/@50.1,14.4,17z?hl=en');
+  const bare = []; bare[11] = 'Prague Zoo';
+  assert.equal(G.normalizePlace(bare).mapsUrl, 'https://www.google.com/maps/search/Prague%20Zoo?hl=en');
 });

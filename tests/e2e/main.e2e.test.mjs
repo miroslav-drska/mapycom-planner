@@ -35,6 +35,8 @@ describe('mapy.com place → Google photos & reviews', () => {
     assert.match(await inPopup(b, "s.querySelector('.gx-title').textContent"), /Petrin|Petřín/i);
     const href = await b.js("document.querySelector('#gx-row [data-gx=maps]').href");
     assert.match(href, /query_place_id=.*hl=en/, href);
+    const popupHref = await inPopup(b, "s.querySelector('.gx-link').href");
+    assert.match(popupHref, /query_place_id=.*hl=en/, popupHref);
   });
 
   it('thumbnails actually load (not blocked by mapy.com COEP)', async () => {

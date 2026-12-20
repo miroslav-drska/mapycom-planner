@@ -36,6 +36,7 @@
       "lib/mapy.js",
       "lib/gparse.js",
       "lib/throttle.js",
+      "lib/cache.js",
       "background.js"
     ]
   },

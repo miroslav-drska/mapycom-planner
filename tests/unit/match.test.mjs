@@ -193,14 +193,17 @@ test('lookupQueries: never more than 4, deduped by query text', () => {
   assert.deepEqual(qs.map((x) => x.q), ['Zoo', 'A 1']);
   for (const e of golden) {
     const list = G.lookupQueries(e.target);
-    assert.ok(list.length >= 1 && list.length <= 4, e.note);
+    const searchable = !e.target.unnamed || (e.target.websites || []).length || (e.target.phones || []).length;
+    assert.ok(list.length >= (searchable ? 1 : 0) && list.length <= 4, e.note);
     assert.equal(new Set(list.map((x) => x.q)).size, list.length, e.note);
   }
 });
 
 test('lookupQueries: an unnamed place is searched by its kind at the point; a typed search is used alone', () => {
-  assert.deepEqual(G.lookupQueries({ title: 'Lookout tower', type: 'Lookout tower', unnamed: true, city: 'Salzburg' }),
-    [{ q: 'Lookout tower', zoom: 20, kind: 'point' }]);
+  const tower = { title: 'Lookout tower', type: 'Lookout tower', unnamed: true, city: 'Salzburg' };
+  assert.deepEqual(G.lookupQueries({ ...tower, websites: ['https://gaisberg.at'] }), [{ q: 'Lookout tower', zoom: 20, kind: 'point' }]);
+  assert.deepEqual(G.lookupQueries({ ...tower, phones: ['+43 662 123456'] }), [{ q: 'Lookout tower', zoom: 20, kind: 'point' }]);
+  assert.deepEqual(G.lookupQueries(tower), [], 'no website or phone: the point search could match nothing, so it is skipped');
   assert.deepEqual(G.lookupQueries({ title: 'Rozhledna', type: 'Rozhledna', city: 'Salzburg', query: ' Aussichtsturm Gaisberg ' }),
     [{ q: 'Aussichtsturm Gaisberg', zoom: 17, kind: 'typed' }]);
 });
@@ -363,4 +366,35 @@ test('a chain\'s home page found by an address or point search proves nothing fa
     assert.equal(G.matchPlace(chain(0.1), billa, kind)?.how, 'contact', `${kind}, 0.1 km`);
   }
   assert.equal(G.matchPlace(chain(0.4), billa, 'name')?.how, 'contact', 'a name search for the place may use the home page');
+});
+
+// "Prague Castle", "Prague Zoo", "Salzburg Cathedral": the city and the kind of place are the whole name.
+// Then the whole name is needed (no words of the candidate's own), over the usual radius.
+test('city + kind names match over the usual radius, beside another candidate, without contact', () => {
+  const cases = [
+    [{ title: 'Prague Castle', type: 'Castle', city: 'Prague', sizeKm: 0.8 }, [
+      { name: 'Prague Castle', category: 'Castle', address: 'Hradčany, 119 08 Prague 1', lat: kmNorth(0.45), lng: 14 },
+      { name: 'St. Vitus Cathedral', category: 'Cathedral', address: 'III. nádvoří 48/2, 119 01 Prague 1', lat: kmNorth(0.3), lng: 14 }]],
+    [{ title: 'Prague Zoo', type: 'Zoo', city: 'Prague' }, [
+      { name: 'Prague Zoo', category: 'Zoo', address: 'U Trojského zámku 120/3, 171 00 Prague 7', lat: kmNorth(0.4), lng: 14 },
+      { name: 'Zoo Restaurant', category: 'Restaurant', address: '', lat: kmNorth(0.2), lng: 14 }]],
+    [{ title: 'Salzburg Cathedral', type: 'Cathedral', city: 'Salzburg' }, [
+      { name: 'Salzburg Cathedral', category: 'Cathedral', address: 'Domplatz 1a, 5020 Salzburg', lat: kmNorth(0.35), lng: 14 },
+      { name: 'Dom Museum', category: 'Museum', address: 'Domplatz 1a, 5020 Salzburg', lat: kmNorth(0.3), lng: 14 }]],
+  ];
+  for (const [t, places] of cases) {
+    const target = { lat: 50, lng: 14, websites: [], phones: [], ...t };
+    const m = G.matchPlace(places, target, 'name');
+    assert.equal(m?.place.name, t.title, t.title);
+    assert.equal(m.how, 'name');
+    for (const kind of ['address', 'point']) assert.equal(G.matchPlace(places, target, kind), null, `${t.title}: ${kind} results`);
+  }
+});
+
+test('city + kind names need all their words and none of the candidate\'s own', () => {
+  const museum = { title: 'Salzburg Museum', type: 'Museum', city: 'Salzburg', lat: 50, lng: 14 };
+  const at = (name, category) => [{ name, category, address: 'Mozartplatz 1, 5020 Salzburg', lat: kmNorth(0.4), lng: 14 }, FAR];
+  assert.equal(G.matchPlace(at('Toy Museum Salzburg', 'Museum'), museum), null, 'a word of its own: another museum');
+  assert.equal(G.matchPlace(at('Salzburg Card Office', 'Tourist information center'), museum), null, 'the city alone');
+  assert.equal(G.matchPlace(at('Salzburg Museum', 'Museum'), museum)?.how, 'name');
 });

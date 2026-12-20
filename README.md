@@ -40,7 +40,8 @@ It tries up to 4 searches, in this order, and stops as soon as it is sure:
 1. the English name plus the city, around the mapy.com point;
 2. the local name (abroad, mapy.com shows a translated name with the local one under it);
 3. the street address;
-4. the kind of place ("restaurant", "castle"…) right at the point.
+4. the kind of place ("restaurant", "castle"…) right at the point — for a place without a name only
+   when mapy.com has its website or phone, the one thing that could prove a match there.
 
 A Google result is used only if it is the same place:
 - its pin is near the mapy.com point: within 1 km for an ordinary place, 2 km for a mountain, 30 km
@@ -48,7 +49,8 @@ A Google result is used only if it is the same place:
   the kind of place ("Rozhledna", an unnamed watchtower);
 - and it shares the words that name the place, not just the kind of place ("Hrad **Karlštejn**").
   Close by, half of those words are enough; for the wide areas all of them must be there. City names
-  don't count as name words.
+  don't count as name words — unless the name is just the city and the kind of place ("Prague Castle"):
+  then all of it must be there, with no words of the result's own.
 
 A website or phone number that mapy.com and Google agree on is strong evidence. A website counts only
 if it is unique to the place (not facebook, instagram, wikipedia, google, booking, tripadvisor, nor a
@@ -65,7 +67,8 @@ like searching Google Maps yourself.
 
 To stay well clear of Google's limits it:
 - asks once per place you open (never for places you don't open), and starts at most 4 searches per place,
-- caches each place for 24 hours (up to 200 places) and review pages in memory for a short while,
+- caches each place for 24 hours, and a place with no match on Google Maps for 12 hours (up to 200
+  places; **Search** / **Try again** asks Google again), and review pages in memory for a short while,
 - starts separate lookups at least 1.5 s apart, and gives up on a request after 15 s.
 
 To be fast, the requests of one lookup go back to back (like opening the page in Google Maps would),
@@ -84,6 +87,8 @@ Google Maps. Answer it there once, then reopen the popup (or press **Search** / 
   could not be read; `extension/lib/gparse.js` is the one place to fix. The review endpoint and its
   layout come from [google-maps-review-scraper](https://github.com/YasogaN/google-maps-review-scraper)
   (MIT); check that project first when reviews break.
+- **When mapy.com's own English details can't be had**, the place is matched by the name the panel
+  shows (in the page's language), without its city, website, phone or other names, so matches are rarer.
 
 ## Development
 
@@ -94,6 +99,7 @@ extension/                 the add-on itself (plain JS, no build step)
   manifest.json            Firefox MV3, min Firefox 142
   lib/gparse.js            pure parsing/matching helpers (no browser APIs)
   lib/throttle.js          spaces out lookups (one click = one action)
+  lib/cache.js             what the lookup cache keeps, and for how long
   background.js            Google requests, cache, throttle
   content.js               mapy.com buttons + gallery popup (shadow DOM)
 tests/

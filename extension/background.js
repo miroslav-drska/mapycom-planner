@@ -6,7 +6,6 @@
 
 const CACHE_KEY = 'gx-cache-4'; // bumped whenever matching changes: older entries may be the wrong place
 browser.storage.local.remove(['gx-cache', 'gx-cache-2', 'gx-cache-3']).catch(() => {});
-const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const CACHE_MAX = 200;
 const MIN_GAP_MS = 1500;
 const FETCH_TIMEOUT_MS = 15000;
@@ -121,17 +120,23 @@ async function readCache() {
   return stored[CACHE_KEY] || {};
 }
 
-async function writeCache(key, value) {
+/** entry: see GCache.entryFor (a match, or "nothing on Google Maps"). */
+async function writeCache(key, entry) {
   const cache = await readCache();
-  cache[key] = { t: Date.now(), value };
+  cache[key] = entry;
+  const now = Date.now();
   const entries = Object.entries(cache)
-    .filter(([, v]) => Date.now() - v.t < CACHE_TTL_MS)
+    .filter(([, v]) => GCache.isFresh(v, now))
     .sort((a, b) => b[1].t - a[1].t)
     .slice(0, CACHE_MAX);
   await browser.storage.local.set({ [CACHE_KEY]: Object.fromEntries(entries) });
 }
 
-/** The place as the mapy.com panel shows it, for when mapy.com's own details can't be had. */
+/**
+ * The place as the mapy.com panel shows it, for when mapy.com's own details can't be had. Weaker than
+ * mapy.com's English details (used only when that call fails): the name is in the page's language, with no
+ * city, website, phone or aliases.
+ */
 function domTarget(msg, lat, lng) {
   const words = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z0-9]+/g) || [];
   const kind = new Set(words(msg.category));
@@ -180,11 +185,11 @@ async function lookup(msg, sender) {
   if (tabId != null) latestKeyByTab.set(tabId, key);
   const isStale = () => tabId != null && latestKeyByTab.get(tabId) !== key;
 
-  if (!msg.fresh) {
-    const cached = (await readCache())[key];
-    if (cached && Date.now() - cached.t < CACHE_TTL_MS) {
-      prefetchReviews(cached.value.place, lang);
-      return { ok: true, cached: true, ...cached.value };
+  if (!msg.fresh) { // the popup's Search / Try again always asks Google again
+    const cached = GCache.answerFrom((await readCache())[key], Date.now(), openUrl);
+    if (cached) {
+      if (cached.ok) prefetchReviews(cached.place, lang);
+      return cached;
     }
   }
 
@@ -196,14 +201,18 @@ async function lookup(msg, sender) {
     };
     inflight.set(key, run().finally(() => inflight.delete(key)));
   }
+  let outcome;
   try {
-    const value = await inflight.get(key);
-    if (!value.partial) await writeCache(key, value);
-    prefetchReviews(value.place, lang);
-    return { ok: true, ...value };
+    outcome = { ok: true, value: await inflight.get(key) };
   } catch (e) {
-    return { ok: false, error: e.code || 'network', detail: e.message, openUrl };
+    outcome = { ok: false, error: e.code || 'network', detail: e.message };
   }
+  // Matches and "nothing on Google Maps" are kept (not partial matches, nor errors that may pass).
+  const entry = GCache.entryFor(outcome, Date.now());
+  if (entry) await writeCache(key, entry).catch(() => {});
+  if (!outcome.ok) return { ...outcome, openUrl };
+  prefetchReviews(outcome.value.place, lang);
+  return { ok: true, ...outcome.value };
 }
 
 const reviewPages = new Map(); // in-memory cache of review pages, newest last
