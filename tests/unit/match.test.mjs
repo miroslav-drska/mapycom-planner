@@ -329,3 +329,38 @@ test('a bigger place named after part of the name is another place: "Schloss Fre
   const abbey = { title: 'Nonnberg Abbey', type: 'Monastery', city: 'Salzburg', lat: 50, lng: 14 };
   assert.equal(G.matchPlace([{ name: 'Stift Nonnberg', category: 'Abbey', lat: kmNorth(0.03), lng: 14 }, FAR], abbey).how, 'name', 'same name, same kind');
 });
+
+test('recall guards: add-ons and generic words do not make another kind of place', () => {
+  const at = (name, category, extra = {}) => [{ name, category, lat: kmNorth(0.02), lng: 14, ...extra }, FAR];
+  const hotel = { title: 'Hotel Jalta', type: 'Hotel', city: 'Prague', lat: 50, lng: 14 };
+  assert.equal(G.matchPlace(at('Jalta Hotel & Restaurant', 'Hotel'), hotel)?.place.name, 'Jalta Hotel & Restaurant');
+  const paris = { title: 'Hotel Paris', type: 'Hotel', city: 'Prague', lat: 50, lng: 14 };
+  assert.equal(G.matchPlace(at('Paris Hotel & Spa', 'Hotel'), paris)?.place.name, 'Paris Hotel & Spa');
+  const dox = { title: 'DOX', type: 'Gallery', city: 'Prague', lat: 50, lng: 14 };
+  assert.equal(G.matchPlace(at('DOX Centre for Contemporary Art', 'Art gallery'), dox)?.place.name, 'DOX Centre for Contemporary Art');
+  const nm = { title: 'National Museum', local: 'Národní muzeum', type: 'Museum', city: 'Prague', lat: 50, lng: 14 };
+  assert.equal(G.matchPlace(at('National Museum – Historical Building', 'Museum'), nm)?.place.name, 'National Museum – Historical Building');
+  const sacher = { title: 'Hotel Sacher', type: 'Hotel', city: 'Salzburg', lat: 50, lng: 14 };
+  assert.equal(G.matchPlace(at('Café Sacher', 'Cafe'), sacher), null, 'an add-on alone is still another place');
+});
+
+test('contact close by outweighs the kind words of the name', () => {
+  const at = (name, category, website) => [{ name, category, website, lat: kmNorth(0.03), lng: 14 }, FAR];
+  const eska = { title: 'Eska', type: 'Restaurant', city: 'Prague', lat: 50, lng: 14, websites: ['https://eska.ambi.cz'] };
+  assert.equal(G.matchPlace(at('Eska Bakery Shop', 'Bakery', 'https://eska.ambi.cz/'), eska)?.how, 'contact');
+  const jalta = { title: 'Hotel Jalta', type: 'Hotel', city: 'Prague', lat: 50, lng: 14, websites: ['https://hoteljalta.com'] };
+  assert.equal(G.matchPlace(at('Jalta Hotel & Restaurant', 'Hotel', 'https://www.hoteljalta.com/'), jalta)?.how, 'contact');
+  const fortress = { title: 'Hohensalzburg Fortress', type: 'Castle', city: 'Salzburg', lat: 50, lng: 14, websites: ['https://www.festung-hohensalzburg.at/de/'] };
+  assert.equal(G.matchPlace(at('Kirche St. Georg', 'Church', 'https://www.festung-hohensalzburg.at/'), fortress), null,
+    'a church inside the fortress shares its website but no name word');
+});
+
+test('a chain\'s home page found by an address or point search proves nothing far from the point', () => {
+  const billa = { title: 'Billa', type: 'Supermarket', city: 'Prague', lat: 50, lng: 14, websites: ['https://www.billa.cz/'] };
+  const chain = (km) => [{ name: 'Supermarket Vinohrady', category: 'Supermarket', website: 'https://www.billa.cz/', lat: kmNorth(km), lng: 14 }, FAR];
+  for (const kind of ['address', 'point']) {
+    assert.equal(G.matchPlace(chain(0.4), billa, kind), null, kind);
+    assert.equal(G.matchPlace(chain(0.1), billa, kind)?.how, 'contact', `${kind}, 0.1 km`);
+  }
+  assert.equal(G.matchPlace(chain(0.4), billa, 'name')?.how, 'contact', 'a name search for the place may use the home page');
+});

@@ -219,7 +219,7 @@
     shop: 'shop store market obchod trh',
     stadium: 'stadium arena stadion',
     bath: 'pool spa beach bad koupaliste',
-    house: 'house building center centre haus dum budova',
+    house: 'house haus dum budova',
     ruin: 'ruins ruin zricenina',
     cemetery: 'cemetery friedhof hrbitov',
   };
@@ -231,7 +231,7 @@
   const KIND_ENDINGS = 'kirche kapelle garten platz strasse gasse haus turm theater kino cafe brucke steg brunnen bahnhof museum saal kloster schloss'
     .split(' ').map((e) => [e, KIND_OF.get(e)]).concat([['bildstock', ['monument', 'church']]]);
   /** Words that say what kind of place it is, not which one; also "main" and "old town". */
-  const GENERIC = new Set([...KIND_OF.keys(), ...'main central hlavni zentral altstadt place misto'.split(' ')]);
+  const GENERIC = new Set([...KIND_OF.keys(), ...'main central hlavni zentral altstadt place misto building center centre'.split(' ')]);
   /** Kinds of place that hold other places (a palace's fountains, a castle's lime trees). */
   const COMPLEX = new Set(['castle', 'abbey', 'garden', 'zoo', 'cemetery', 'station', 'school', 'care']
     .flatMap((k) => KINDS[k].split(' ')));
@@ -254,8 +254,17 @@
   const overlaps = (a, b) => [...a].some((k) => b.has(k));
   /** Both say a kind of place and the kinds differ: "Café Sacher" is not "Hotel Sacher". */
   const otherKind = (theirs, ours) => theirs.size > 0 && ours.size > 0 && !overlaps(theirs, ours);
-  /** It says a kind of place ours is not: a part or a business of it ("Schloss Hellbrunn Garten", "THECASTLE"). */
-  const moreKinds = (theirs, ours) => ours.size > 0 && [...theirs].some((k) => !ours.has(k));
+  /** What a kind of place often has too, under the same name ("Jalta Hotel & Restaurant", "Paris Hotel & Spa"). */
+  const ADD_ONS = { hotel: ['food', 'bath'] };
+  /**
+   * It says a kind of place ours is not: a part or a business of it ("Schloss Hellbrunn Garten", "THECASTLE").
+   * Add-ons count only next to our own kind: "Paris Hotel & Spa" is the hotel, "Café Sacher" is not.
+   */
+  function moreKinds(theirs, ours) {
+    const extra = [...theirs].filter((k) => !ours.has(k));
+    if (!ours.size || !extra.length) return false;
+    return !(overlaps(theirs, ours) && extra.every((k) => [...ours].some((o) => (ADD_ONS[o] || []).includes(k))));
+  }
 
   /** "in", "im", "v", "u", "at", "bei": "Orangerie im Mirabellgarten", "Lanová dráha v Zoo Praha". */
   const LOCATIVE = new Set(['in', 'im', 'v', 've', 'u', 'at', 'bei', 'inside']);
@@ -523,7 +532,20 @@
       return !otherKind(kindsOf(c.place.category), ours) && (!said.size || overlaps(theirs, ours));
     };
     const atAddress = near.filter((c) => !isBuilding(c.place.category) && sameAddress(target, c.place.address));
-    const contact = contactProof(places, near, atAddress, target, evidence);
+    const contact = contactProof(places, near, atAddress, target, evidence, byName);
+    // Close by, half the words will do ("… Pražský hrad – Zlatá ulička" ≠ "Pražské Jezulátko") unless the
+    // candidate has words of its own too ("Hellbrunner Adventzauber" ≠ "Wasserspiele Hellbrunn");
+    // over a wide radius all of them must be there (the airport ≠ a parish "… Václava … Praha").
+    // Address and point searches bring back neighbours: there the whole name must be there.
+    // A weak name (part of it, or only kind words) must not be another kind of place by Google's category
+    // ("Salzburg Hauptbahnhof" ≠ the hostel "a&o Salzburg Hauptbahnhof"). A whole name next to words of the
+    // candidate's own must also say the kind the mapy.com name says ("Café Mozart" ≠ "Mozart's Birthplace").
+    const isNamed = (c, { share, plain, extra }) => {
+      if (plain) return share === 1 && c.d <= 0.3 && !otherKind(kindsOf(c.place.category), ours);
+      if (share < (radius > 1.5 || !byName ? 1 : 0.5)) return false;
+      if (share < 1) return !extra && !otherKind(kindsOf(c.place.category), ours);
+      return !extra || confirms(c);
+    };
     let best = null, bestScore = -Infinity;
     const consider = (c, score, how) => {
       if (score > bestScore) { best = { place: c.place, distanceKm: c.d, how, score }; bestScore = score; }
@@ -535,22 +557,22 @@
       consider(near[0], 8 + (sameKind(target, near[0].place.category) ? 0.3 : 0) - near[0].d, 'resolved');
     }
     for (const c of near) {
-      if (other(c.place.name)) continue;
-      const { share, plain, extra } = evidence(c.place.name, !byName);
-      const sim = nameSimilarity(c.place.name, label);
+      const name = c.place.name;
+      const ev = evidence(name, !byName);
+      if (locatedIn(labelsOf(target), name) || (evidence(name).share < 1 && namesOtherPlace(target, name, city))) continue;
+      const wrongKind = moreKinds(kindsOf(name, city), ours);
+      const sim = nameSimilarity(name, label);
       const sorts = sameKind(target, c.place.category) ? 0.3 : 0;
-      // Close by, half the words will do ("… Pražský hrad – Zlatá ulička" ≠ "Pražské Jezulátko") unless the
-      // candidate has words of its own too ("Hellbrunner Adventzauber" ≠ "Wasserspiele Hellbrunn");
-      // over a wide radius all of them must be there (the airport ≠ a parish "… Václava … Praha").
-      // Address and point searches bring back neighbours: there the whole name must be there.
+      // The place's own website or phone outweighs the kind words of a name ("Jalta Hotel & Restaurant",
+      // "Eska Bakery Shop") when the web page is the same, or a name word is shared ≤ 100 m away; not a church
+      // that shares the fortress's website and address ("Kirche St. Georg"), nor "Steintheater Hellbrunn"
+      // 0.8 km into the palace grounds.
+      const proof = contact.get(c);
+      const contactOk = proof && (!wrongKind || proof.page || (c.d <= 0.1 && evidence(name).share > 0));
       // Distance weighs more than wording: "Parking Sky Walk" 1 km away ≠ "Stezka v oblacích" on the spot.
-      // A weak name (part of it, or only kind words) must not be another kind of place by Google's category
-      // ("Salzburg Hauptbahnhof" ≠ the hostel "a&o Salzburg Hauptbahnhof"). A whole name next to words of the
-      // candidate's own must also say the kind the mapy.com name says ("Café Mozart" ≠ "Mozart's Birthplace").
-      const named = (plain ? share === 1 && c.d <= 0.3 : share >= (radius > 1.5 || !byName ? 1 : 0.5) && (share === 1 || !extra))
-        && (plain || share < 1 ? !otherKind(kindsOf(c.place.category), ours) : !extra || confirms(c));
-      if (contact.has(c)) consider(c, 12 + sorts - c.d / radius, 'contact');
-      else if (named) consider(c, 10 + share + 0.5 * sim + sorts - (2 * c.d) / radius, 'name');
+      if (contactOk) consider(c, 12 + sorts - c.d / radius, 'contact');
+      else if (wrongKind) continue;
+      else if (isNamed(c, ev)) consider(c, 10 + ev.share + 0.5 * sim + sorts - (2 * c.d) / radius, 'name');
       else if (!target.unnamed && c.d <= 0.2 && atAddress.length === 1 && atAddress[0] === c && sorted(c)) {
         consider(c, 5 + sorts - c.d, 'address');
       }
@@ -569,13 +591,15 @@
    * Candidates that have the mapy.com place's website or phone (a Set of near entries). A website host or
    * phone that two candidates share (a city tourism site, a switchboard) proves nothing — unless only one of
    * them is at the mapy.com street address. A website that is a page deep in a site (salzburg.info/…/mirabell)
-   * counts only for that page. A phone also needs a shared name word or ≤ 200 m.
+   * counts only for that page. A phone also needs a shared name word or ≤ 200 m. In address and point results
+   * (neighbours, not answers to the name) a home page — maybe a chain's — needs the address or ≤ 200 m.
+   * → Map(near entry → { page }) — page: proven by the same web page (not just the site).
    */
-  function contactProof(places, near, atAddress, target, evidence) {
+  function contactProof(places, near, atAddress, target, evidence, byName = true) {
     const sites = (target.websites || []).map((u) => ({ host: hostOf(u), path: pathOf(u) }))
       .filter((x) => x.host && !genericHost(x.host));
     const phones = new Set((target.phones || []).map(phoneKey).filter((k) => k.length === 9));
-    const proof = new Set();
+    const proof = new Map();
     if (!sites.length && !phones.size) return proof;
     const home = (path) => !path || /^\/[a-z]{2}(?:[-_][a-z]{2})?$/.test(path); // the home page, maybe in a language
     const hostIn = (p) => hostOf(p.website);
@@ -584,11 +608,13 @@
       || (atAddress.includes(c) && atAddress.filter((x) => keyOf(x.place) === keyOf(c.place)).length === 1);
     for (const c of near) {
       const host = hostIn(c.place);
-      const site = !!host && sites.some((x) => x.host === host && (home(x.path) || x.path === pathOf(c.place.website)))
-        && unique(c, hostIn);
+      const mine = host ? sites.filter((x) => x.host === host) : [];
+      const page = mine.some((x) => !home(x.path) && x.path === pathOf(c.place.website));
+      const there = atAddress.includes(c);
+      const site = (page || (mine.some((x) => home(x.path)) && (byName || there || c.d <= 0.2))) && unique(c, hostIn);
       const phone = phones.has(phoneIn(c.place)) && unique(c, phoneIn)
         && (c.d <= 0.2 || evidence(c.place.name).share > 0);
-      if (site || phone) proof.add(c);
+      if (site || phone) proof.set(c, { page: site && page });
     }
     return proof;
   }
