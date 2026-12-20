@@ -1,0 +1,22 @@
+{
+  "name": "mapy-google-extras",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Firefox extension: Google Maps photos & reviews for places on mapy.com",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/unit/",
+    "record:golden": "node tests/golden/record.mjs",
+    "test:e2e": "node --test --test-concurrency=1 --test-timeout=300000 tests/e2e/",
+    "lint": "web-ext lint --source-dir extension",
+    "build": "web-ext build --source-dir extension --artifacts-dir dist --overwrite-dest --filename mapy-google-extras.xpi",
+    "start": "web-ext run --source-dir extension --start-url https://mapy.com/",
+    "sign": "web-ext sign --source-dir extension --artifacts-dir dist --channel unlisted"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "web-ext": "^10.10.0"
+  }
+}

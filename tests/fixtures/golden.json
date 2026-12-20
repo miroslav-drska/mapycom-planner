@@ -1,0 +1,6368 @@
+[
+ {
+  "ref": {
+   "source": "firm",
+   "id": 2430742
+  },
+  "note": "Hrad Karlštejn",
+  "target": {
+   "title": "Karlštejn Castle",
+   "local": "",
+   "cs": "Hrad Karlštejn",
+   "type": "Castle",
+   "unnamed": false,
+   "lat": 49.9391168023,
+   "lng": 14.1882902384,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Karlštejn Castle": [
+    {
+     "name": "Karlštejn Castle",
+     "category": "Castle",
+     "address": "Karlštejn 172, 267 18 Karlštejn",
+     "lat": 49.939681099999994,
+     "lng": 14.1881145
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 2020135
+  },
+  "note": "Sněžka (1603 m)",
+  "target": {
+   "title": "Sněžka",
+   "local": "Sněžka (1603 m)",
+   "cs": "",
+   "type": "Mountain, summit",
+   "unnamed": false,
+   "lat": 50.73602,
+   "lng": 15.7396017,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Sněžka": [
+    {
+     "name": "Sněžka",
+     "category": "Mountain peak",
+     "address": "Sněžka",
+     "lat": 50.7360171,
+     "lng": 15.7399457
+    }
+   ],
+   "Sněžka (1603 m)": [
+    {
+     "name": "Sněžka",
+     "category": "Tourist attraction",
+     "address": "Karpacz, Poland",
+     "lat": 50.735843499999994,
+     "lng": 15.7392962
+    },
+    {
+     "name": "Sněžka",
+     "category": "Mountain peak",
+     "address": "Sněžka",
+     "lat": 50.7360171,
+     "lng": 15.7399457
+    },
+    {
+     "name": "Cableway to Sněžka",
+     "category": "Tourist attraction",
+     "address": "542 21 Pec pod Sněžkou 1",
+     "lat": 50.7047913,
+     "lng": 15.7328535
+    },
+    {
+     "name": "Top Station of Gondola Lift - Sněžka / Snow Top",
+     "category": "Mountain cable car",
+     "address": "542 21 Malá Úpa-Pec pod Sněžkou 1",
+     "lat": 50.7352948,
+     "lng": 15.7404701
+    },
+    {
+     "name": "Sněžka Post Office",
+     "category": "Post office",
+     "address": "Szlak pieszy żółty, 542 21 Pec pod Sněžkou 1",
+     "lat": 50.7359297,
+     "lng": 15.7401775
+    },
+    {
+     "name": "Cableway Sněžka",
+     "category": "Cable car station",
+     "address": "Pec pod Sněžkou 230, 542 21 Pec pod Sněžkou 1",
+     "lat": 50.705107999999996,
+     "lng": 15.7329131
+    },
+    {
+     "name": "Vodárna pro Sněžku",
+     "category": "Historical landmark",
+     "address": "Unnamed Road, 542 21 Pec pod Sněžkou",
+     "lat": 50.7327879,
+     "lng": 15.7334103
+    },
+    {
+     "name": "Trigonometricky bod",
+     "category": "Historical landmark",
+     "address": "Lanová dráha Sněžka - stanice Sněžka, 542 21 Pec pod Sněžkou 1",
+     "lat": 50.7357496,
+     "lng": 15.7398533
+    },
+    {
+     "name": "Snow Top Inn",
+     "category": "Mountain cabin",
+     "address": "Obří důl 199, 542 21 Pec pod Sněžkou 1",
+     "lat": 50.720794999999995,
+     "lng": 15.7260379
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "firm",
+   "id": 2248568
+  },
+  "note": "Letiště Václava Havla Praha (PRG)",
+  "target": {
+   "title": "Václav Havel Airport Prague",
+   "local": "",
+   "cs": "Letiště Václava Havla Praha (PRG)",
+   "type": "International airport",
+   "unnamed": false,
+   "lat": 50.1083951973,
+   "lng": 14.2621233398,
+   "sizeKm": 0,
+   "street": "Aviatická",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Václav Havel Airport Prague": [
+    {
+     "name": "Letiště Václava Havla Praha",
+     "category": "International airport",
+     "address": "Aviatická, 161 00 Praha 6",
+     "lat": 50.101791,
+     "lng": 14.263181099999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 1712618
+  },
+  "note": "Vodní nádrž Lipno I",
+  "target": {
+   "title": "Lipno Reservoir",
+   "local": "Vodní nádrž Lipno I",
+   "cs": "",
+   "type": "Body of water",
+   "unnamed": false,
+   "lat": 48.70179998666259,
+   "lng": 14.06260670344219,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Lipno Reservoir": [
+    {
+     "name": "Lipno Dam",
+     "category": "Hydroelectric power plant",
+     "address": "382 78 Lipno nad Vltavou",
+     "lat": 48.6334489,
+     "lng": 14.237454
+    },
+    {
+     "name": "Lipno Dam",
+     "category": "Reservoir",
+     "address": "Lipno Dam",
+     "lat": 48.7115538,
+     "lng": 14.0604461
+    },
+    {
+     "name": "Udolni Nadrz Lipno",
+     "category": "Reservoir",
+     "address": "382 26 Frymburk-Horní Planá",
+     "lat": 48.675277799999996,
+     "lng": 14.1069444
+    },
+    {
+     "name": "Vodní nádrž Lipno II",
+     "category": "Reservoir",
+     "address": "382 73 Vyšší Brod",
+     "lat": 48.6258,
+     "lng": 14.3038999
+    }
+   ],
+   "Vodní nádrž Lipno I": []
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "pubt",
+   "id": 15212548
+  },
+  "note": "Praha hlavní nádraží ♿",
+  "target": {
+   "title": "Prague, hl.n. ♿",
+   "local": "",
+   "cs": "Praha hlavní nádraží ♿",
+   "type": "Train station",
+   "unnamed": false,
+   "lat": 50.08298873901367,
+   "lng": 14.436982154846191,
+   "sizeKm": 0,
+   "street": "Kunětická",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Prague, hl.n. ♿": [
+    {
+     "name": "Prague Main Train Station",
+     "category": "Train station",
+     "address": "Wilsonova 300/8, 120 00 Vinohrady",
+     "lat": 50.083208799999994,
+     "lng": 14.4353059
+    },
+    {
+     "name": "Hlavní nádraží",
+     "category": "Transport hub",
+     "address": "Prague",
+     "lat": 50.083273,
+     "lng": 14.434734899999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "firm",
+   "id": 13297682
+  },
+  "note": "Petřínská rozhledna",
+  "target": {
+   "title": "Petřín Lookout Tower",
+   "local": "",
+   "cs": "Petřínská rozhledna",
+   "type": "Observation tower, lookout tower",
+   "unnamed": false,
+   "lat": 50.0835398924,
+   "lng": 14.3950800889,
+   "sizeKm": 0,
+   "street": "Petřínské sady",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Petřín Lookout Tower": [
+    {
+     "name": "Petrin Tower",
+     "category": "Historical landmark",
+     "address": "Petřínské sady 633, 118 00 Praha 1-Malá Strana",
+     "lat": 50.083527,
+     "lng": 14.3950836
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 1712819
+  },
+  "note": "Propast Macocha",
+  "target": {
+   "title": "Macocha Gorge",
+   "local": "Propast Macocha",
+   "cs": "",
+   "type": "Pit cave",
+   "unnamed": false,
+   "lat": 49.3732362496,
+   "lng": 16.7298156087,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Macocha Gorge": [
+    {
+     "name": "Macocha Gorge",
+     "category": "Ravine",
+     "address": "679 06 Vilémovice-Jedovnice",
+     "lat": 49.3733333,
+     "lng": 16.7347221
+    }
+   ],
+   "Propast Macocha": [
+    {
+     "name": "Macocha Gorge",
+     "category": "Ravine",
+     "address": "679 06 Vilémovice-Jedovnice",
+     "lat": 49.3733333,
+     "lng": 16.7347221
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "firm",
+   "id": 406461
+  },
+  "note": "Zoo Praha",
+  "target": {
+   "title": "Prague Zoo",
+   "local": "",
+   "cs": "Zoo Praha",
+   "type": "Zoo",
+   "unnamed": false,
+   "lat": 50.11717575281841,
+   "lng": 14.406663955867648,
+   "sizeKm": 0,
+   "street": "U trojského zámku",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Prague Zoo": [
+    {
+     "name": "Prague Zoo",
+     "category": "Zoo",
+     "address": "U Trojského zámku 120/3, 171 00 Praha 7",
+     "lat": 50.1177321,
+     "lng": 14.4062013
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 77974
+  },
+  "note": "Hallstatt",
+  "target": {
+   "title": "Hallstatt",
+   "local": "",
+   "cs": "",
+   "type": "Village",
+   "unnamed": false,
+   "lat": 47.56216973771641,
+   "lng": 13.648669644252493,
+   "sizeKm": 16.006468156638306,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Hallstatt": [
+    {
+     "name": "Hallstatt",
+     "category": null,
+     "address": "Austria",
+     "lat": 47.5622342,
+     "lng": 13.649261699999998
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 129825802
+  },
+  "note": "Schönbrunn",
+  "target": {
+   "title": "Schönbrunn Palace",
+   "local": "Schloss Schönbrunn",
+   "cs": "Schönbrunn",
+   "type": "Chateau",
+   "unnamed": false,
+   "lat": 48.18498931613837,
+   "lng": 16.311568318118205,
+   "sizeKm": 0.21848713169568984,
+   "street": "Schönbrunner Schloßstraße",
+   "houseNumber": "47"
+  },
+  "candidates": {
+   "Schönbrunn Palace": [
+    {
+     "name": "Schönbrunn Palace",
+     "category": "Castle",
+     "address": "Schönbrunner Schloßstraße 47, 1130 Wien, Austria",
+     "lat": 48.185812399999996,
+     "lng": 16.312763999999998
+    }
+   ],
+   "Schloss Schönbrunn": [
+    {
+     "name": "Schönbrunn Palace",
+     "category": "Castle",
+     "address": "Schönbrunner Schloßstraße 47, 1130 Wien, Austria",
+     "lat": 48.185812399999996,
+     "lng": 16.312763999999998
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 2111697
+  },
+  "note": "Hotel Jalta",
+  "target": {
+   "title": "Jalta Boutique Hotel",
+   "local": "Hotel Jalta",
+   "cs": "",
+   "type": "Historic building",
+   "unnamed": false,
+   "lat": 50.0812164411,
+   "lng": 14.4284571614,
+   "sizeKm": 0,
+   "street": "Wenceslas Square",
+   "houseNumber": "45"
+  },
+  "candidates": {
+   "Jalta Boutique Hotel": [
+    {
+     "name": "Jalta Boutique Hotel",
+     "category": "Hotel",
+     "address": "Václavské nám. 818/45, 110 00 Nové Město",
+     "lat": 50.081199,
+     "lng": 14.428557
+    }
+   ],
+   "Hotel Jalta": [
+    {
+     "name": "Jalta Boutique Hotel",
+     "category": "Hotel",
+     "address": "Václavské nám. 818/45, 110 00 Nové Město",
+     "lat": 50.081199,
+     "lng": 14.428557
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 1713064
+  },
+  "note": "Poutní areál Svatá Hora Příbram",
+  "target": {
+   "title": "Svatá Hora",
+   "local": "Poutní areál Svatá Hora Příbram",
+   "cs": "",
+   "type": "Pilgrimage site",
+   "unnamed": false,
+   "lat": 49.6853838968,
+   "lng": 14.0175522735,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Svatá Hora": [
+    {
+     "name": "The Holy Mountain",
+     "category": "Pilgrimage place",
+     "address": "Svatá Hora 590, 261 01 Příbram II",
+     "lat": 49.6850601,
+     "lng": 14.0175659
+    },
+    {
+     "name": "Poutní areál Svatá Hora",
+     "category": "Pilgrimage place",
+     "address": "Svatohorská alej 528, 261 01 Příbram III",
+     "lat": 49.6845058,
+     "lng": 14.017980399999999
+    }
+   ],
+   "Poutní areál Svatá Hora Příbram": [
+    {
+     "name": "The Holy Mountain",
+     "category": "Pilgrimage place",
+     "address": "Svatá Hora 590, 261 01 Příbram II",
+     "lat": 49.6850601,
+     "lng": 14.0175659
+    },
+    {
+     "name": "Poutní areál Svatá Hora",
+     "category": "Pilgrimage place",
+     "address": "Svatohorská alej 528, 261 01 Příbram III",
+     "lat": 49.6845058,
+     "lng": 14.017980399999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 1835985
+  },
+  "note": "Rozhledna Kleť (Josefova věž)",
+  "target": {
+   "title": "Kleť",
+   "local": "Rozhledna Kleť (Josefova věž)",
+   "cs": "",
+   "type": "Observation tower, lookout tower",
+   "unnamed": false,
+   "lat": 48.8655099473,
+   "lng": 14.2832138944,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Kleť": [
+    {
+     "name": "Kleť",
+     "category": "Mountain peak",
+     "address": "381 01 Kájov-Český Krumlov 1",
+     "lat": 48.87,
+     "lng": 14.274999999999999
+    }
+   ],
+   "Rozhledna Kleť (Josefova věž)": [
+    {
+     "name": "Observation tower Kleť",
+     "category": "Scenic spot",
+     "address": "Chlum 1043, 382 03 Křemže-Český Krumlov 1",
+     "lat": 48.865400799999996,
+     "lng": 14.2832616
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "firm",
+   "id": 2432939
+  },
+  "note": "Hrad Bezděz",
+  "target": {
+   "title": "Bezděz Castle",
+   "local": "",
+   "cs": "Hrad Bezděz",
+   "type": "Castle",
+   "unnamed": false,
+   "lat": 50.539043174623714,
+   "lng": 14.719894498589381,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Bezděz Castle": [
+    {
+     "name": "State Castle Bezděz",
+     "category": "Castle",
+     "address": "Bezděz 144, 472 01 Bezděz",
+     "lat": 50.538964199999995,
+     "lng": 14.7198453
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 1833389
+  },
+  "note": "Pravčická brána",
+  "target": {
+   "title": "Pravčická brána",
+   "local": "",
+   "cs": "",
+   "type": "Rock formation",
+   "unnamed": false,
+   "lat": 50.8839388889,
+   "lng": 14.2815847222,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Pravčická brána": [
+    {
+     "name": "Pravčická Archway",
+     "category": "Tourist attraction",
+     "address": "Hřensko 82, 407 17 Hřensko",
+     "lat": 50.8839207,
+     "lng": 14.2815093
+    },
+    {
+     "name": "Pravcicka Brana",
+     "category": "Rocky",
+     "address": "405 02 Hřensko-Děčín 2",
+     "lat": 50.8833333,
+     "lng": 14.299999999999999
+    },
+    {
+     "name": "Malá Pravčická brána",
+     "category": "Tourist attraction",
+     "address": "405 02 Jetřichovice-Děčín 2",
+     "lat": 50.8713911,
+     "lng": 14.3509769
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "firm",
+   "id": 13350066
+  },
+  "note": "Stezka v oblacích Dolní Morava",
+  "target": {
+   "title": "Sky Walk",
+   "local": "",
+   "cs": "Stezka v oblacích Dolní Morava",
+   "type": "Observation tower, lookout tower",
+   "unnamed": false,
+   "lat": 50.14955294626802,
+   "lng": 16.82888174057552,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Sky Walk": [
+    {
+     "name": "Stezka v oblacích",
+     "category": "Tourist attraction",
+     "address": "Velká Morava 46, 561 69 Dolní Morava-Králíky",
+     "lat": 50.1493258,
+     "lng": 16.8286448
+    },
+    {
+     "name": "Sky Bridge 721 - Dolní Morava",
+     "category": "Tourist attraction",
+     "address": "Velká Morava 46, 561 69 Dolní Morava-Králíky",
+     "lat": 50.151286,
+     "lng": 16.8329225
+    },
+    {
+     "name": "Sky Bridge end",
+     "category": "Tourist attraction",
+     "address": "561 69 Dolní Morava-Králíky",
+     "lat": 50.1468758,
+     "lng": 16.840617299999998
+    },
+    {
+     "name": "Parking Sky Walk",
+     "category": "Parking lot",
+     "address": "561 69 Dolní Morava-Králíky",
+     "lat": 50.1494109,
+     "lng": 16.8148914
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 1702822
+  },
+  "note": "Filiální kostel sv. Mikuláše",
+  "target": {
+   "title": "St. Nicholas Church",
+   "local": "Filiální kostel sv. Mikuláše",
+   "cs": "",
+   "type": "Church",
+   "unnamed": false,
+   "lat": 50.0879751739956,
+   "lng": 14.4032150364043,
+   "sizeKm": 0,
+   "street": "Malostranské náměstí",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "St. Nicholas Church": [
+    {
+     "name": "St. Nicholas Church (Malá Strana)",
+     "category": "Catholic church",
+     "address": "Malostranské nám., 118 00 Malá Strana",
+     "lat": 50.088037299999996,
+     "lng": 14.402780799999999
+    },
+    {
+     "name": "St. Nicholas Church",
+     "category": "Church",
+     "address": "Staroměstské nám. 1101, 110 00 Staré Město",
+     "lat": 50.0879273,
+     "lng": 14.4199135
+    },
+    {
+     "name": "St Nicholas Bell Tower",
+     "category": "Tourist attraction",
+     "address": "Malostranské nám. 556/29, 110 00 Malá Strana",
+     "lat": 50.0879517,
+     "lng": 14.4036458
+    }
+   ],
+   "Filiální kostel sv. Mikuláše": [
+    {
+     "name": "St. Nicholas Church (Malá Strana)",
+     "category": "Catholic church",
+     "address": "Malostranské nám., 118 00 Malá Strana",
+     "lat": 50.088037299999996,
+     "lng": 14.402780799999999
+    },
+    {
+     "name": "St. Nicholas Church",
+     "category": "Church",
+     "address": "Staroměstské nám. 1101, 110 00 Staré Město",
+     "lat": 50.0879273,
+     "lng": 14.4199135
+    },
+    {
+     "name": "Kostel sv. Mikuláše",
+     "category": "Catholic church",
+     "address": "Vršovické nám. 84, 101 00 Praha 10-Vršovice",
+     "lat": 50.0693142,
+     "lng": 14.4519065
+    },
+    {
+     "name": "kostel sv. Mikuláše",
+     "category": "Catholic church",
+     "address": "hřbitov, Žíšov, 285 04 Vavřinec-Uhlířské Janovice",
+     "lat": 49.9037575,
+     "lng": 15.0647114
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "area",
+   "id": 26574
+  },
+  "note": "Národní park Šumava",
+  "target": {
+   "title": "Šumava National Park",
+   "local": "",
+   "cs": "Národní park Šumava",
+   "type": "National park",
+   "unnamed": false,
+   "lat": 49.034449,
+   "lng": 13.526061,
+   "sizeKm": 76.4057943565885,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Šumava National Park": [
+    {
+     "name": "Šumava National Park",
+     "category": "National park",
+     "address": "Šumava National Park",
+     "lat": 48.972027399999995,
+     "lng": 13.6331349
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12027890
+  },
+  "note": "Eiffelova věž",
+  "target": {
+   "title": "Eiffel Tower",
+   "local": "Tour Eiffel",
+   "cs": "Eiffelova věž",
+   "type": "Observation tower, lookout tower",
+   "unnamed": false,
+   "lat": 48.85825982121997,
+   "lng": 2.294500602642564,
+   "sizeKm": 0.24644880864904892,
+   "street": "Avenue Anatole France",
+   "houseNumber": "5"
+  },
+  "candidates": {
+   "Eiffel Tower": [
+    {
+     "name": "Eiffel Tower",
+     "category": "Historical landmark",
+     "address": "Av. Gustave Eiffel, 75007 Paris, France",
+     "lat": 48.858370099999995,
+     "lng": 2.2944812999999997
+    }
+   ],
+   "Tour Eiffel": [
+    {
+     "name": "Eiffel Tower",
+     "category": "Historical landmark",
+     "address": "Av. Gustave Eiffel, 75007 Paris, France",
+     "lat": 48.858370099999995,
+     "lng": 2.2944812999999997
+    },
+    {
+     "name": "Jardin de la Tour Eiffel",
+     "category": "Garden",
+     "address": "V74W+X3V, 75007 Paris, France",
+     "lat": 48.8579638,
+     "lng": 2.2938375
+    },
+    {
+     "name": "Gustave Eiffel's Bureau",
+     "category": "Tourist attraction",
+     "address": "5 Av. Anatole France 3è étage, 75007 Paris, France",
+     "lat": 48.858378599999995,
+     "lng": 2.294486
+    },
+    {
+     "name": "Tour Eiffel",
+     "category": "Bus stop",
+     "address": "75007 Paris, France",
+     "lat": 48.860508499999995,
+     "lng": 2.2959253
+    },
+    {
+     "name": "Tour Eiffel",
+     "category": "Bus stop",
+     "address": "75007 Paris, France",
+     "lat": 48.8594478,
+     "lng": 2.292912
+    },
+    {
+     "name": "Tour Eiffel",
+     "category": "Bus stop",
+     "address": "75007 Paris, France",
+     "lat": 48.859142999999996,
+     "lng": 2.2928756999999997
+    },
+    {
+     "name": "Tour Eiffel",
+     "category": "Bus stop",
+     "address": "75007 Paris, France",
+     "lat": 48.8603386,
+     "lng": 2.2958157
+    },
+    {
+     "name": "Tour Eiffel",
+     "category": "Transport hub",
+     "address": "75007 Paris, France",
+     "lat": 48.858712999999995,
+     "lng": 2.292645
+    },
+    {
+     "name": "Eiffel Tower",
+     "category": "Building",
+     "address": "5 Av. Anatole France, 75007 Paris, France",
+     "lat": 48.858401099999995,
+     "lng": 2.294499
+    },
+    {
+     "name": "Tour Eiffel",
+     "category": "Transport hub",
+     "address": "75007 Paris, France",
+     "lat": 48.860422,
+     "lng": 2.295797
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 2031983
+  },
+  "note": "Plešné jezero",
+  "target": {
+   "title": "Plešné jezero",
+   "local": "",
+   "cs": "",
+   "type": "Body of water",
+   "unnamed": false,
+   "lat": 48.7775469471,
+   "lng": 13.8676141432,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Plešné jezero": [
+    {
+     "name": "Plešné jezero",
+     "category": "Lake",
+     "address": "384 51 Nová Pec-Volary",
+     "lat": 48.7762938,
+     "lng": 13.8648527
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "stre",
+   "id": 131217
+  },
+  "note": "Nádraží",
+  "target": {
+   "title": "Nádraží",
+   "local": "",
+   "cs": "",
+   "type": "Street",
+   "unnamed": false,
+   "lat": 49.77651565533201,
+   "lng": 16.942560257764093,
+   "sizeKm": 0.6225038318831395,
+   "street": "Nádraží",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Nádraží": [
+    {
+     "name": "Nádraží",
+     "category": null,
+     "address": "789 85 Mohelnice",
+     "lat": 49.7760436,
+     "lng": 16.9428218
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12033846
+  },
+  "note": "Obří kolo ve Vídni",
+  "target": {
+   "title": "Wiener Riesenrad",
+   "local": "Riesenrad",
+   "cs": "Obří kolo ve Vídni",
+   "type": "Observation wheel",
+   "unnamed": false,
+   "lat": 48.216740426668075,
+   "lng": 16.39590846989327,
+   "sizeKm": 0.06350454660122078,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Wiener Riesenrad": [
+    {
+     "name": "Viennese Giant Ferris Wheel",
+     "category": "Ferris wheel",
+     "address": "Gaudeegasse 1, 1020 Wien, Austria",
+     "lat": 48.2166995,
+     "lng": 16.3959008
+    }
+   ],
+   "Riesenrad": [
+    {
+     "name": "Time Travel Vienna",
+     "category": "Local history museum",
+     "address": "Habsburgergasse 10A, 1010 Wien",
+     "lat": 48.208259,
+     "lng": 16.368259
+    },
+    {
+     "name": "Madame Tussauds Wien",
+     "category": "Wax museum",
+     "address": "Riesenradplatz 5, 1020 Wien",
+     "lat": 48.21745,
+     "lng": 16.396476
+    },
+    {
+     "name": "Viennese Giant Ferris Wheel",
+     "category": "Tourist attraction",
+     "address": "Gaudeegasse 1, 1020 Wien, Austria",
+     "lat": 48.2166995,
+     "lng": 16.3959008
+    },
+    {
+     "name": "Prater",
+     "category": "Tourist attraction",
+     "address": "1020 Vienna, Austria",
+     "lat": 48.2154648,
+     "lng": 16.4001739
+    },
+    {
+     "name": "Blumenrad Wiener Prater Koidls",
+     "category": "Ferris wheel",
+     "address": "Prater 13a, 1020 Wien, Austria",
+     "lat": 48.2172114,
+     "lng": 16.3991986
+    },
+    {
+     "name": "zum Riesenrad - Cafe Restaurant",
+     "category": "Cafe",
+     "address": "Gaudeegasse 1, 1020 Wien, Austria",
+     "lat": 48.216946799999995,
+     "lng": 16.3961056
+    },
+    {
+     "name": "Riesenrad Panorama",
+     "category": "Function room facility",
+     "address": "Gaudeegasse, 1020 Wien, Austria",
+     "lat": 48.2170881,
+     "lng": 16.395884499999998
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 1060571898
+  },
+  "note": "Pevnost Hohensalzburg",
+  "target": {
+   "title": "Hohensalzburg Fortress",
+   "local": "Festung Hohensalzburg",
+   "cs": "Pevnost Hohensalzburg",
+   "type": "Castle",
+   "unnamed": false,
+   "lat": 47.79521024099778,
+   "lng": 13.048097070467685,
+   "sizeKm": 0.3290030896106002,
+   "street": "Mönchsberg",
+   "houseNumber": "34"
+  },
+  "candidates": {
+   "Hohensalzburg Fortress": [
+    {
+     "name": "Fortress Hohensalzburg",
+     "category": "Fortress",
+     "address": "Mönchsberg 34, 5020 Salzburg, Austria",
+     "lat": 47.794948299999994,
+     "lng": 13.0476583
+    }
+   ],
+   "Festung Hohensalzburg": [
+    {
+     "name": "Fortress Hohensalzburg",
+     "category": "Fortress",
+     "address": "Mönchsberg 34, 5020 Salzburg, Austria",
+     "lat": 47.794948299999994,
+     "lng": 13.0476583
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 1059827597
+  },
+  "note": "Mozartův rodný dům",
+  "target": {
+   "title": "Mozart's birthplace",
+   "local": "Mozarts Geburtshaus",
+   "cs": "Mozartův rodný dům",
+   "type": "Museum",
+   "unnamed": false,
+   "lat": 47.79994291508096,
+   "lng": 13.043553613370669,
+   "sizeKm": 0.02800348293072929,
+   "street": "Getreidegasse",
+   "houseNumber": "9"
+  },
+  "candidates": {
+   "Mozart's birthplace": [
+    {
+     "name": "Mozart's Birthplace",
+     "category": "Museum",
+     "address": "Getreidegasse 9, 5020 Salzburg, Austria",
+     "lat": 47.8000079,
+     "lng": 13.043558899999999
+    },
+    {
+     "name": "Mozart Residence",
+     "category": "Museum",
+     "address": "Makartplatz 8, 5020 Salzburg, Austria",
+     "lat": 47.8026282,
+     "lng": 13.043867899999999
+    }
+   ],
+   "Mozarts Geburtshaus": [
+    {
+     "name": "Mozart's Birthplace",
+     "category": "Museum",
+     "address": "Getreidegasse 9, 5020 Salzburg, Austria",
+     "lat": 47.8000079,
+     "lng": 13.043558899999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12082289
+  },
+  "note": "Zámek Mirabell",
+  "target": {
+   "title": "Mirabell Palace",
+   "local": "Schloss Mirabell",
+   "cs": "Zámek Mirabell",
+   "type": "Chateau",
+   "unnamed": false,
+   "lat": 47.80555472489027,
+   "lng": 13.04161607115301,
+   "sizeKm": 0.1402892326162721,
+   "street": "Mirabellplatz",
+   "houseNumber": "4"
+  },
+  "candidates": {
+   "Mirabell Palace": [
+    {
+     "name": "Mirabell Palace",
+     "category": "Castle",
+     "address": "Mirabellplatz 4, 5020 Salzburg, Austria",
+     "lat": 47.8054432,
+     "lng": 13.0416942
+    }
+   ],
+   "Schloss Mirabell": [
+    {
+     "name": "Mirabell Palace",
+     "category": "Castle",
+     "address": "Mirabellplatz 4, 5020 Salzburg, Austria",
+     "lat": 47.8054432,
+     "lng": 13.0416942
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 94267438
+  },
+  "note": "Katedrála svatého Ruperta a Virgila",
+  "target": {
+   "title": "Salzburg Cathedral",
+   "local": "Salzburger Dom",
+   "cs": "Katedrála svatého Ruperta a Virgila",
+   "type": "Cathedral, basilica",
+   "unnamed": false,
+   "lat": 47.7978458885436,
+   "lng": 13.046623138892281,
+   "sizeKm": 0.12507135488172433,
+   "street": "Domplatz",
+   "houseNumber": "1A"
+  },
+  "candidates": {
+   "Salzburg Cathedral": [
+    {
+     "name": "Salzburg Cathedral",
+     "category": "Catholic cathedral",
+     "address": "Domplatz 1a, 5020 Salzburg, Austria",
+     "lat": 47.7978946,
+     "lng": 13.0466354
+    }
+   ],
+   "Salzburger Dom": [
+    {
+     "name": "Salzburg Cathedral",
+     "category": "Catholic cathedral",
+     "address": "Domplatz 1a, 5020 Salzburg, Austria",
+     "lat": 47.7978946,
+     "lng": 13.0466354
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 1060500051
+  },
+  "note": "Benediktinské opatství Nonnberg",
+  "target": {
+   "title": "Nonnberg Abbey",
+   "local": "Benediktinerinnenabtei Nonnberg",
+   "cs": "Benediktinské opatství Nonnberg",
+   "type": "Monastery",
+   "unnamed": false,
+   "lat": 47.79588779216279,
+   "lng": 13.050845654554152,
+   "sizeKm": 0.2075772220869585,
+   "street": "Nonnberggasse",
+   "houseNumber": "4"
+  },
+  "candidates": {
+   "Nonnberg Abbey": [
+    {
+     "name": "Stift Nonnberg",
+     "category": "Abbey",
+     "address": "Nonnberggasse 2, 5020 Salzburg, Austria",
+     "lat": 47.795862899999996,
+     "lng": 13.051158299999999
+    }
+   ],
+   "Benediktinerinnenabtei Nonnberg": [
+    {
+     "name": "Stift Nonnberg",
+     "category": "Abbey",
+     "address": "Nonnberggasse 2, 5020 Salzburg, Austria",
+     "lat": 47.795862899999996,
+     "lng": 13.051158299999999
+    },
+    {
+     "name": "Nonnberg (Salzburg)",
+     "category": "Mountain peak",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.797534,
+     "lng": 13.051998
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12045277
+  },
+  "note": "Zámek Hellbrunn",
+  "target": {
+   "title": "Hellbrunn Palace",
+   "local": "Schloss Hellbrunn",
+   "cs": "Zámek Hellbrunn",
+   "type": "Other place of interest",
+   "unnamed": false,
+   "lat": 47.76211379340416,
+   "lng": 13.060266891802744,
+   "sizeKm": 0.06504812992689439,
+   "street": "Fürstenweg",
+   "houseNumber": "37"
+  },
+  "candidates": {
+   "Hellbrunn Palace": [
+    {
+     "name": "Hellbrunn Palace",
+     "category": "Castle",
+     "address": "Fürstenweg 37, 5020 Salzburg, Austria",
+     "lat": 47.7621308,
+     "lng": 13.060130299999999
+    }
+   ],
+   "Schloss Hellbrunn": [
+    {
+     "name": "Hellbrunn Palace",
+     "category": "Castle",
+     "address": "Fürstenweg 37, 5020 Salzburg, Austria",
+     "lat": 47.7621308,
+     "lng": 13.060130299999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 11996501
+  },
+  "note": "Salzburg Zoo",
+  "target": {
+   "title": "Salzburg Zoo",
+   "local": "Zoo Salzburg",
+   "cs": "",
+   "type": "Zoo",
+   "unnamed": false,
+   "lat": 47.756094371579515,
+   "lng": 13.065878264206193,
+   "sizeKm": 1.2435231108595506,
+   "street": "Hellbrunner Straße",
+   "houseNumber": "60"
+  },
+  "candidates": {
+   "Salzburg Zoo": [
+    {
+     "name": "Salzburg Zoo Hellbrunn",
+     "category": "Zoo",
+     "address": "Hellbrunnerstraße 60, 5081 Anif, Austria",
+     "lat": 47.757355399999994,
+     "lng": 13.0653864
+    }
+   ],
+   "Zoo Salzburg": [
+    {
+     "name": "Salzburg Zoo Hellbrunn",
+     "category": "Zoo",
+     "address": "Hellbrunnerstraße 60, 5081 Anif, Austria",
+     "lat": 47.757355399999994,
+     "lng": 13.0653864
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 1054925017
+  },
+  "note": "Haus der Natur Salzburg",
+  "target": {
+   "title": "Haus der Natur Salzburg",
+   "local": "Haus der Natur",
+   "cs": "",
+   "type": "Museum",
+   "unnamed": false,
+   "lat": 47.80180185347965,
+   "lng": 13.03918622137776,
+   "sizeKm": 0.13052122851749945,
+   "street": "Museumsplatz",
+   "houseNumber": "5"
+  },
+  "candidates": {
+   "Haus der Natur Salzburg": [
+    {
+     "name": "Haus der Natur",
+     "category": "Natural history museum",
+     "address": "Museumspl. 5, 5020 Salzburg, Austria",
+     "lat": 47.8016443,
+     "lng": 13.0392002
+    }
+   ],
+   "Haus der Natur": [
+    {
+     "name": "Haus der Natur",
+     "category": "Natural history museum",
+     "address": "Museumspl. 5, 5020 Salzburg, Austria",
+     "lat": 47.8016443,
+     "lng": 13.0392002
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 13308580
+  },
+  "note": "Hornorakouské předhůří",
+  "target": {
+   "title": "Untersberg",
+   "local": "",
+   "cs": "Hornorakouské předhůří",
+   "type": "Mountain range",
+   "unnamed": false,
+   "lat": 47.69739368250462,
+   "lng": 12.991318598238642,
+   "sizeKm": 21.33993174252929,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Untersberg": [
+    {
+     "name": "Untersberg",
+     "category": "Mountain range",
+     "address": "83471 Bischofswiesen, Germany",
+     "lat": 47.699999999999996,
+     "lng": 12.9833333
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12312734
+  },
+  "note": "Františkánský kostel",
+  "target": {
+   "title": "Franciscan Church, Salzburg",
+   "local": "Franziskanerkirche",
+   "cs": "Františkánský kostel",
+   "type": "Church",
+   "unnamed": false,
+   "lat": 47.79815580942201,
+   "lng": 13.04418517181444,
+   "sizeKm": 0.079109526835359,
+   "street": "Franziskanergasse",
+   "houseNumber": "5"
+  },
+  "candidates": {
+   "Franciscan Church, Salzburg": [
+    {
+     "name": "Franziskanerkirche",
+     "category": "Catholic church",
+     "address": "Sigmund-Haffner-Gasse 13, 5020 Salzburg, Austria",
+     "lat": 47.798259099999996,
+     "lng": 13.0437558
+    }
+   ],
+   "Franziskanerkirche": [
+    {
+     "name": "Franziskanerkirche",
+     "category": "Catholic church",
+     "address": "Sigmund-Haffner-Gasse 13, 5020 Salzburg, Austria",
+     "lat": 47.798259099999996,
+     "lng": 13.0437558
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 18962114
+  },
+  "note": "Augustiner Brewery Mülln",
+  "target": {
+   "title": "Augustiner Brewery Mülln",
+   "local": "Augustiner Bräu Kloster Mülln",
+   "cs": "",
+   "type": "Brewery",
+   "unnamed": false,
+   "lat": 47.805675089022564,
+   "lng": 13.033701366100384,
+   "sizeKm": 0.052572768365350256,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Augustiner Brewery Mülln": [
+    {
+     "name": "Augustiner Bräu Mülln",
+     "category": "Brewery",
+     "address": "Lindhofstraße 7, 5020 Salzburg, Austria",
+     "lat": 47.805492799999996,
+     "lng": 13.033230699999999
+    }
+   ],
+   "Augustiner Bräu Kloster Mülln": [
+    {
+     "name": "Augustiner Bräu Mülln",
+     "category": "Brewery",
+     "address": "Lindhofstraße 7, 5020 Salzburg, Austria",
+     "lat": 47.805492799999996,
+     "lng": 13.033230699999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "pubt",
+   "id": 32591228
+  },
+  "note": "Salzburg Hauptbahnhof",
+  "target": {
+   "title": "Salzburg Hauptbahnhof",
+   "local": "",
+   "cs": "",
+   "type": "Train station",
+   "unnamed": false,
+   "lat": 47.81304931640625,
+   "lng": 13.045820236206055,
+   "sizeKm": 0,
+   "street": "Südtiroler Platz",
+   "houseNumber": "1"
+  },
+  "candidates": {
+   "Salzburg Hauptbahnhof": [
+    {
+     "name": "Salzburg central station",
+     "category": "Train station",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.8130272,
+     "lng": 13.0450386
+    },
+    {
+     "name": "Salzburg Hauptbahnhof",
+     "category": "Transport hub",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.8133754,
+     "lng": 13.044635699999999
+    },
+    {
+     "name": "Salzburg Hauptbahnhof",
+     "category": "Bus stop",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.814079899999996,
+     "lng": 13.0444518
+    },
+    {
+     "name": "Hauptbahnhof, Salzburg (A)",
+     "category": "Bus stop",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.8140815,
+     "lng": 13.0444555
+    },
+    {
+     "name": "Salzburg Hauptbahnhof",
+     "category": "Bus stop",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.813163499999995,
+     "lng": 13.044041
+    },
+    {
+     "name": "Salzburg Hauptbahnhof",
+     "category": "Bus stop",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.8118243,
+     "lng": 13.0467
+    },
+    {
+     "name": "Salzburg Hauptbahnhof",
+     "category": "Bus stop",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.813097199999994,
+     "lng": 13.044283499999999
+    },
+    {
+     "name": "Salzburg Hauptbahnhof",
+     "category": "Bus stop",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.811951,
+     "lng": 13.0469156
+    },
+    {
+     "name": "Salzburg Hauptbahnhof",
+     "category": "Bus stop",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.8129403,
+     "lng": 13.0444093
+    },
+    {
+     "name": "Salzburg Hauptbahnhof",
+     "category": "Bus stop",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.8128317,
+     "lng": 13.0443374
+    },
+    {
+     "name": "Salzburg Hauptbahnhof",
+     "category": "Bus stop",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.812692999999996,
+     "lng": 13.0442117
+    },
+    {
+     "name": "Salzburg Hbf (Südtiroler Platz)",
+     "category": "Bus stop",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.812977,
+     "lng": 13.0442261
+    },
+    {
+     "name": "Salzburg Hauptbahnhof",
+     "category": "Bus stop",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.8140443,
+     "lng": 13.044589
+    },
+    {
+     "name": "Salzburg Hauptbahnhof",
+     "category": "Bus stop",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.813018799999995,
+     "lng": 13.043951199999999
+    },
+    {
+     "name": "Salzburg Hauptbahnhof",
+     "category": "Bus stop",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.8129041,
+     "lng": 13.043888299999999
+    },
+    {
+     "name": "Salzburg Hauptbahnhof",
+     "category": "Building",
+     "address": "Südtiroler Pl. 1, 5020 Salzburg, Austria",
+     "lat": 47.8121614,
+     "lng": 13.0444496
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 11298144
+  },
+  "note": "Letiště Salcburk (SZG)",
+  "target": {
+   "title": "Salzburg Airport (SZG)",
+   "local": "Flughafen Salzburg, Salzburg Airport W. A. Mozart.",
+   "cs": "Letiště Salcburk (SZG)",
+   "type": "International airport",
+   "unnamed": false,
+   "lat": 47.79345507048243,
+   "lng": 13.001830536949397,
+   "sizeKm": 3.609091953525281,
+   "street": "Innsbrucker Bundesstraße",
+   "houseNumber": "105"
+  },
+  "candidates": {
+   "Salzburg Airport (SZG)": [
+    {
+     "name": "Salzburg Airport",
+     "category": "International airport",
+     "address": "Innsbrucker Bundesstraße 95, 5020 Salzburg, Austria",
+     "lat": 47.7916482,
+     "lng": 12.9986641
+    }
+   ],
+   "Flughafen Salzburg, Salzburg Airport W. A. Mozart.": [
+    {
+     "name": "Salzburg Airport",
+     "category": "International airport",
+     "address": "Innsbrucker Bundesstraße 95, 5020 Salzburg, Austria",
+     "lat": 47.7916482,
+     "lng": 12.9986641
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12329999
+  },
+  "note": "Kolegiátní kostel",
+  "target": {
+   "title": "Kollegienkirche, Salzburg",
+   "local": "Kollegienkirche, Universitätskirche",
+   "cs": "Kolegiátní kostel",
+   "type": "Church",
+   "unnamed": false,
+   "lat": 47.799010512105994,
+   "lng": 13.043087437554965,
+   "sizeKm": 0.0972969569603017,
+   "street": "Universitätsplatz",
+   "houseNumber": "20"
+  },
+  "candidates": {
+   "Kollegienkirche, Salzburg": [
+    {
+     "name": "Kollegienkirche",
+     "category": "Catholic church",
+     "address": "Universitätspl. 20, 5020 Salzburg, Austria",
+     "lat": 47.799213099999996,
+     "lng": 13.0431707
+    }
+   ],
+   "Kollegienkirche, Universitätskirche": [
+    {
+     "name": "Kollegienkirche",
+     "category": "Catholic church",
+     "address": "Universitätspl. 20, 5020 Salzburg, Austria",
+     "lat": 47.799213099999996,
+     "lng": 13.0431707
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 11983691
+  },
+  "note": "Museum der Moderne Salzburg",
+  "target": {
+   "title": "Museum der Moderne Salzburg",
+   "local": "Museum der Moderne",
+   "cs": "",
+   "type": "Museum",
+   "unnamed": false,
+   "lat": 47.80090302031137,
+   "lng": 13.038299306041043,
+   "sizeKm": 0.059804487760295164,
+   "street": "Mönchsberg",
+   "houseNumber": "32"
+  },
+  "candidates": {
+   "Museum der Moderne Salzburg": [
+    {
+     "name": "Museum der Moderne",
+     "category": "Modern art museum",
+     "address": "Am Mönchsberg 32, 5020 Salzburg, Austria",
+     "lat": 47.8009123,
+     "lng": 13.038367899999999
+    },
+    {
+     "name": "Museum der Moderne Salzburg",
+     "category": "Modern art museum",
+     "address": "Wiener-Philharmoniker-Gasse 9, 5020 Salzburg, Austria",
+     "lat": 47.7982071,
+     "lng": 13.0432893
+    }
+   ],
+   "Museum der Moderne": [
+    {
+     "name": "Museum der Moderne",
+     "category": "Modern art museum",
+     "address": "Am Mönchsberg 32, 5020 Salzburg, Austria",
+     "lat": 47.8009123,
+     "lng": 13.038367899999999
+    },
+    {
+     "name": "Museum der Moderne Salzburg",
+     "category": "Modern art museum",
+     "address": "Wiener-Philharmoniker-Gasse 9, 5020 Salzburg, Austria",
+     "lat": 47.7982071,
+     "lng": 13.0432893
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 11719137
+  },
+  "note": "Großes Festspielhaus",
+  "target": {
+   "title": "Großes Festspielhaus",
+   "local": "",
+   "cs": "",
+   "type": "Theatre",
+   "unnamed": false,
+   "lat": 47.798707380555115,
+   "lng": 13.040981365041526,
+   "sizeKm": 0.16314700863970652,
+   "street": "Hofstallgasse",
+   "houseNumber": "1"
+  },
+  "candidates": {
+   "Großes Festspielhaus": [
+    {
+     "name": "Great Festival House",
+     "category": "Concert hall",
+     "address": "Hofstallgasse 1, 5020 Salzburg, Austria",
+     "lat": 47.798674999999996,
+     "lng": 13.041074499999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 1227820110
+  },
+  "note": "Schloss Leopoldskron",
+  "target": {
+   "title": "Schloss Leopoldskron",
+   "local": "",
+   "cs": "",
+   "type": "Accommodations - hotel",
+   "unnamed": false,
+   "lat": 47.788447,
+   "lng": 13.038776,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Schloss Leopoldskron": [
+    {
+     "name": "Schloss Leopoldskron",
+     "category": "Hotel",
+     "address": "Leopoldskronstraße 56/58, 5020 Salzburg, Austria",
+     "lat": 47.7882926,
+     "lng": 13.0389307
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 5707044
+  },
+  "note": "Red Bull Arena",
+  "target": {
+   "title": "Red Bull Arena",
+   "local": "",
+   "cs": "",
+   "type": "Football field, stadium",
+   "unnamed": false,
+   "lat": 47.81639554359623,
+   "lng": 12.998243849605423,
+   "sizeKm": 0.3153809778020935,
+   "street": "Stadionstraße",
+   "houseNumber": "6"
+  },
+  "candidates": {
+   "Red Bull Arena": [
+    {
+     "name": "Red Bull Arena",
+     "category": "Stadium",
+     "address": "Stadionstraße 2/3, 5071 Kleßheim, Austria",
+     "lat": 47.8162823,
+     "lng": 12.9982153
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 6459439
+  },
+  "note": "Hotel Sacher Salzburg",
+  "target": {
+   "title": "Hotel Sacher Salzburg",
+   "local": "",
+   "cs": "",
+   "type": "Accommodations - hotel",
+   "unnamed": false,
+   "lat": 47.80220028723955,
+   "lng": 13.043293393067984,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Hotel Sacher Salzburg": [
+    {
+     "name": "Hotel Sacher Salzburg",
+     "category": "Hotel",
+     "address": "Schwarzstraße 5/7, 5020 Salzburg, Austria",
+     "lat": 47.8021621,
+     "lng": 13.043200899999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12906056
+  },
+  "note": "Café Tomaselli",
+  "target": {
+   "title": "Café Tomaselli",
+   "local": "",
+   "cs": "",
+   "type": "Cafe",
+   "unnamed": false,
+   "lat": 47.79922026920431,
+   "lng": 13.044882434271614,
+   "sizeKm": 0,
+   "street": "Old Marketplace",
+   "houseNumber": "9"
+  },
+  "candidates": {
+   "Café Tomaselli": [
+    {
+     "name": "Café Tomaselli",
+     "category": "Cafe",
+     "address": "Alter Markt 9, 5020 Salzburg, Austria",
+     "lat": 47.7992345,
+     "lng": 13.0448653
+    },
+    {
+     "name": "Kiosk Tomaselli",
+     "category": "Cafe",
+     "address": "Residenzpl. 3, 5020 Salzburg, Austria",
+     "lat": 47.798916899999995,
+     "lng": 13.0450895
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 11987944
+  },
+  "note": "Stiegl-Brauwelt",
+  "target": {
+   "title": "Stiegl-Brauwelt",
+   "local": "",
+   "cs": "",
+   "type": "Museum",
+   "unnamed": false,
+   "lat": 47.793871944429114,
+   "lng": 13.020829546171882,
+   "sizeKm": 0.1603868767490778,
+   "street": "Bräuhausstraße",
+   "houseNumber": "9"
+  },
+  "candidates": {
+   "Stiegl-Brauwelt": [
+    {
+     "name": "Stiegl-Brauwelt",
+     "category": "Tourist attraction",
+     "address": "Bräuhausstraße 9, 5020 Salzburg, Austria",
+     "lat": 47.793684899999995,
+     "lng": 13.0214374
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 111064242
+  },
+  "note": "Mirabellgarten",
+  "target": {
+   "title": "Mirabellgarten",
+   "local": "",
+   "cs": "",
+   "type": "Garden, park",
+   "unnamed": false,
+   "lat": 47.80465601729486,
+   "lng": 13.04164366583079,
+   "sizeKm": 0.4157407605283908,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Mirabellgarten": [
+    {
+     "name": "Mirabell Gardens",
+     "category": "Garden",
+     "address": "Mirabellplatz 3, 5020 Salzburg, Austria",
+     "lat": 47.8045848,
+     "lng": 13.042310299999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 1072715455
+  },
+  "note": "Franziskischlössl",
+  "target": {
+   "title": "Franziskischlössl",
+   "local": "",
+   "cs": "",
+   "type": "Historic building",
+   "unnamed": false,
+   "lat": 47.80514849595424,
+   "lng": 13.058964063631011,
+   "sizeKm": 0.030054148961679215,
+   "street": "Stefan-Zweig-Weg",
+   "houseNumber": "9"
+  },
+  "candidates": {
+   "Franziskischlössl": [
+    {
+     "name": "Franziskischlössl",
+     "category": "Castle",
+     "address": "Kapuzinerberg 9, 5020 Salzburg, Austria",
+     "lat": 47.8051172,
+     "lng": 13.0587954
+    },
+    {
+     "name": "THECASTLE - Franziskischlössl",
+     "category": "Restaurant",
+     "address": "Kapuzinerberg 9, 5020 Salzburg, Austria",
+     "lat": 47.805099399999996,
+     "lng": 13.0589844
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12001050
+  },
+  "note": "Wasserspiele Hellbrunn",
+  "target": {
+   "title": "Wasserspiele Hellbrunn",
+   "local": "",
+   "cs": "",
+   "type": "Other place of interest",
+   "unnamed": false,
+   "lat": 47.761767788721265,
+   "lng": 13.060266545224065,
+   "sizeKm": 0,
+   "street": "Fürstenweg",
+   "houseNumber": "37"
+  },
+  "candidates": {
+   "Wasserspiele Hellbrunn": [
+    {
+     "name": "Hellbrunn Palace",
+     "category": "Castle",
+     "address": "Fürstenweg 37, 5020 Salzburg, Austria",
+     "lat": 47.7621308,
+     "lng": 13.060130299999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 13118061
+  },
+  "note": "Augustiner Bräustübl",
+  "target": {
+   "title": "Augustiner Bräustübl",
+   "local": "Müllner Bräustübl",
+   "cs": "",
+   "type": "Pub",
+   "unnamed": false,
+   "lat": 47.80541399273535,
+   "lng": 13.033841131539045,
+   "sizeKm": 0.11514205371782467,
+   "street": "Lindhofstraße",
+   "houseNumber": "7"
+  },
+  "candidates": {
+   "Augustiner Bräustübl": [
+    {
+     "name": "Augustiner Bräu Mülln",
+     "category": "Brewery",
+     "address": "Lindhofstraße 7, 5020 Salzburg, Austria",
+     "lat": 47.805492799999996,
+     "lng": 13.033230699999999
+    },
+    {
+     "name": "Parking Müllner Bräu",
+     "category": "Parking lot",
+     "address": "Lindhofstraße 7, 5020 Salzburg, Austria",
+     "lat": 47.8052461,
+     "lng": 13.0327919
+    },
+    {
+     "name": "Augustiner Braugasthof Krimpelstätter",
+     "category": "Austrian restaurant",
+     "address": "Müllner Hauptstraße 31, 5020 Salzburg, Austria",
+     "lat": 47.8066355,
+     "lng": 13.034341099999999
+    }
+   ],
+   "Müllner Bräustübl": [
+    {
+     "name": "Augustiner Bräu Mülln",
+     "category": "Brewery",
+     "address": "Lindhofstraße 7, 5020 Salzburg, Austria",
+     "lat": 47.805492799999996,
+     "lng": 13.033230699999999
+    },
+    {
+     "name": "Parking Müllner Bräu",
+     "category": "Parking lot",
+     "address": "Lindhofstraße 7, 5020 Salzburg, Austria",
+     "lat": 47.8052461,
+     "lng": 13.0327919
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 94428960
+  },
+  "note": "Sternbräu",
+  "target": {
+   "title": "Sternbräu",
+   "local": "",
+   "cs": "",
+   "type": "Restaurants",
+   "unnamed": false,
+   "lat": 47.80048551748831,
+   "lng": 13.041153325549715,
+   "sizeKm": 0,
+   "street": "Griesgasse",
+   "houseNumber": "23-25"
+  },
+  "candidates": {
+   "Sternbräu": [
+    {
+     "name": "Sternbräu",
+     "category": "Austrian restaurant",
+     "address": "Griesgasse 23, 5020 Salzburg, Austria",
+     "lat": 47.8006515,
+     "lng": 13.041272099999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12673235
+  },
+  "note": "Zwettler's Wirtshaus",
+  "target": {
+   "title": "Zwettler's Wirtshaus",
+   "local": "",
+   "cs": "",
+   "type": "Restaurants",
+   "unnamed": false,
+   "lat": 47.798370176584434,
+   "lng": 13.048563263231216,
+   "sizeKm": 0,
+   "street": "Kaigasse",
+   "houseNumber": "3"
+  },
+  "candidates": {
+   "Zwettler's Wirtshaus": [
+    {
+     "name": "Zwettler's Wirtshaus",
+     "category": "Austrian restaurant",
+     "address": "Kaigasse 3, 5020 Salzburg, Austria",
+     "lat": 47.7983325,
+     "lng": 13.0486525
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 13067972
+  },
+  "note": "Ritzerwirt",
+  "target": {
+   "title": "Ritzerwirt",
+   "local": "Zipfer Bierhaus",
+   "cs": "",
+   "type": "Restaurants",
+   "unnamed": false,
+   "lat": 47.79919428530448,
+   "lng": 13.043895716630034,
+   "sizeKm": 0,
+   "street": "Sigmund-Haffner-Gasse",
+   "houseNumber": "12"
+  },
+  "candidates": {
+   "Ritzerwirt": [
+    {
+     "name": "Ritzerwirt",
+     "category": "Austrian restaurant",
+     "address": "Sigmund-Haffner-Gasse 12, Universitätspl. 19, 5020 Salzburg, Austria",
+     "lat": 47.7991665,
+     "lng": 13.0440572
+    }
+   ],
+   "Zipfer Bierhaus": [
+    {
+     "name": "Zipfer Bierhaus",
+     "category": "Austrian restaurant",
+     "address": "Universitätsplatz 19, Sigmund-Haffner-Gasse 12, 5020 Salzburg, Austria",
+     "lat": 47.7991532,
+     "lng": 13.0440499
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 13118092
+  },
+  "note": "Augustiner Braustübl",
+  "target": {
+   "title": "Augustiner Braustübl",
+   "local": "",
+   "cs": "",
+   "type": "Pub",
+   "unnamed": false,
+   "lat": 47.80519384204889,
+   "lng": 13.03333698349655,
+   "sizeKm": 0.07887360883962236,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Augustiner Braustübl": [
+    {
+     "name": "Augustiner Bräu Mülln",
+     "category": "Brewery",
+     "address": "Lindhofstraße 7, 5020 Salzburg, Austria",
+     "lat": 47.805492799999996,
+     "lng": 13.033230699999999
+    },
+    {
+     "name": "Parking Müllner Bräu",
+     "category": "Parking lot",
+     "address": "Lindhofstraße 7, 5020 Salzburg, Austria",
+     "lat": 47.8052461,
+     "lng": 13.0327919
+    },
+    {
+     "name": "Augustiner Braugasthof Krimpelstätter",
+     "category": "Austrian restaurant",
+     "address": "Müllner Hauptstraße 31, 5020 Salzburg, Austria",
+     "lat": 47.8066355,
+     "lng": 13.034341099999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12582536
+  },
+  "note": "Zum fidelen Affen",
+  "target": {
+   "title": "Zum fidelen Affen",
+   "local": "",
+   "cs": "",
+   "type": "Restaurants",
+   "unnamed": false,
+   "lat": 47.80285767990549,
+   "lng": 13.045519458912793,
+   "sizeKm": 0,
+   "street": "Priesterhausgasse",
+   "houseNumber": "8"
+  },
+  "candidates": {
+   "Zum fidelen Affen": [
+    {
+     "name": "Zum fidelen Affen",
+     "category": "Austrian restaurant",
+     "address": "Priesterhausgasse 8, 5020 Salzburg, Austria",
+     "lat": 47.8028146,
+     "lng": 13.0454227
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12319299
+  },
+  "note": "Kolegiální kostel sv. Petra",
+  "target": {
+   "title": "Stiftskirche St. Peter",
+   "local": "Stiftskirche Sankt Peter",
+   "cs": "Kolegiální kostel sv. Petra",
+   "type": "Church",
+   "unnamed": false,
+   "lat": 47.79698992858975,
+   "lng": 13.044814484524391,
+   "sizeKm": 0.09264433022468463,
+   "street": "St.-Peter-Bezirk",
+   "houseNumber": "1A"
+  },
+  "candidates": {
+   "Stiftskirche St. Peter": [
+    {
+     "name": "St. Peter's Church",
+     "category": "Catholic church",
+     "address": "Sankt-Peter-Bezirk 1, 5020 Salzburg, Austria",
+     "lat": 47.7971606,
+     "lng": 13.044432599999999
+    }
+   ],
+   "Stiftskirche Sankt Peter": [
+    {
+     "name": "St. Peter's Church",
+     "category": "Catholic church",
+     "address": "Sankt-Peter-Bezirk 1, 5020 Salzburg, Austria",
+     "lat": 47.7971606,
+     "lng": 13.044432599999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12358161
+  },
+  "note": "Andräkirche",
+  "target": {
+   "title": "Andräkirche",
+   "local": "Pfarrkirche Salzburg-St. Andrä",
+   "cs": "",
+   "type": "Church",
+   "unnamed": false,
+   "lat": 47.80603551085575,
+   "lng": 13.043846134134744,
+   "sizeKm": 0.09300511551127243,
+   "street": "Mirabellplatz",
+   "houseNumber": "5A"
+  },
+  "candidates": {
+   "Andräkirche": [
+    {
+     "name": "Andräkirche Salzburg",
+     "category": "Catholic church",
+     "address": "Mirabellplatz 5/1, 5020 Salzburg, Austria",
+     "lat": 47.806007199999996,
+     "lng": 13.043566
+    }
+   ],
+   "Pfarrkirche Salzburg-St. Andrä": [
+    {
+     "name": "Andräkirche Salzburg",
+     "category": "Catholic church",
+     "address": "Mirabellplatz 5/1, 5020 Salzburg, Austria",
+     "lat": 47.806007199999996,
+     "lng": 13.043566
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12330295
+  },
+  "note": "Kajetanerkirche, Salzburg",
+  "target": {
+   "title": "Kajetanerkirche, Salzburg",
+   "local": "Kajetanerkirche",
+   "cs": "",
+   "type": "Church",
+   "unnamed": false,
+   "lat": 47.79708246481105,
+   "lng": 13.051333724524916,
+   "sizeKm": 0.041678269559050275,
+   "street": "Kajetanerplatz",
+   "houseNumber": "1"
+  },
+  "candidates": {
+   "Kajetanerkirche, Salzburg": [
+    {
+     "name": "Kajetanerkirche",
+     "category": "Catholic church",
+     "address": "Kajetanerpl., 5020 Salzburg, Austria",
+     "lat": 47.7970161,
+     "lng": 13.0514397
+    }
+   ],
+   "Kajetanerkirche": [
+    {
+     "name": "Kajetanerkirche",
+     "category": "Catholic church",
+     "address": "Kajetanerpl., 5020 Salzburg, Austria",
+     "lat": 47.7970161,
+     "lng": 13.0514397
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 94262069
+  },
+  "note": "Georgskirche",
+  "target": {
+   "title": "Georgskirche",
+   "local": "",
+   "cs": "",
+   "type": "Church",
+   "unnamed": false,
+   "lat": 47.79525956849837,
+   "lng": 13.048118099275595,
+   "sizeKm": 0.02134535653999156,
+   "street": "Mönchsberg",
+   "houseNumber": "34"
+  },
+  "candidates": {
+   "Georgskirche": [
+    {
+     "name": "Kirche St. Georg",
+     "category": "Catholic church",
+     "address": "Festung Hohensalzburg, Mönchsberg 34, 5020 Salzburg, Austria",
+     "lat": 47.7953343,
+     "lng": 13.0481181
+    },
+    {
+     "name": "St. Georgskirche",
+     "category": "Catholic church",
+     "address": "Nonn 49, 83435 Bad Reichenhall-Nonn, Germany",
+     "lat": 47.737924899999996,
+     "lng": 12.869681
+    },
+    {
+     "name": "Filialkirche St. Georg am Georgenberg",
+     "category": "Catholic church",
+     "address": "Georgenberg, 5431 Kuchl, Austria",
+     "lat": 47.6350541,
+     "lng": 13.159648299999999
+    },
+    {
+     "name": "Kostel svatého Jiří",
+     "category": "Catholic church",
+     "address": "hřbitov, K Svatému Jiří, 312 00 Plzeň 4",
+     "lat": 49.763574899999995,
+     "lng": 13.413495399999999
+    },
+    {
+     "name": "Filialkirche zum heiligen Georg in Kirchberg",
+     "category": "Church",
+     "address": "Am Kirchberg 3, 5301 Eugendorf, Austria",
+     "lat": 47.8750368,
+     "lng": 13.1720875
+    },
+    {
+     "name": "Georgskirche",
+     "category": "Catholic church",
+     "address": "4800 Attnang-Puchheim, Austria",
+     "lat": 47.999665,
+     "lng": 13.714613499999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 6708845
+  },
+  "note": "Hettwerbastei",
+  "target": {
+   "title": "Hettwerbastei",
+   "local": "",
+   "cs": "",
+   "type": "Scenic viewpoint",
+   "unnamed": false,
+   "lat": 47.80164934474399,
+   "lng": 13.04618615549123,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Hettwerbastei": [
+    {
+     "name": "Hettwer Bastei (Lodronsche Wehranlage)",
+     "category": "Observation deck",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.801725,
+     "lng": 13.046194999999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 6708416
+  },
+  "note": "Výhled",
+  "target": {
+   "title": "Scenic viewpoint",
+   "local": "",
+   "cs": "Výhled",
+   "type": "Scenic viewpoint",
+   "unnamed": true,
+   "lat": 47.80146033282741,
+   "lng": 13.046565771885952,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Scenic viewpoint": [
+    {
+     "name": "Viewpoint of Old Town",
+     "category": "Scenic spot",
+     "address": "Am Mönchsberg, 5020 Salzburg, Austria",
+     "lat": 47.800013,
+     "lng": 13.0392473
+    },
+    {
+     "name": "Aussicht Kapuzinerberg Nord",
+     "category": "Scenic spot",
+     "address": "Imbergstiege 5, 5020 Salzburg, Austria",
+     "lat": 47.8023513,
+     "lng": 13.0467476
+    },
+    {
+     "name": "Viewpoint",
+     "category": "Scenic spot",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.802941399999995,
+     "lng": 13.0562914
+    },
+    {
+     "name": "View to Fortress Hohensalzburg",
+     "category": "Scenic spot",
+     "address": "Kapuzinerberg 8-10, 5020 Salzburg, Austria",
+     "lat": 47.8017694,
+     "lng": 13.057528099999999
+    },
+    {
+     "name": "Aussichtspunkt",
+     "category": "Scenic spot",
+     "address": "Festungsgasse 10, 5020 Salzburg, Austria",
+     "lat": 47.795896,
+     "lng": 13.0474757
+    },
+    {
+     "name": "Panorama Altstadt yes",
+     "category": "Scenic spot",
+     "address": "Sankt-Peter-Bezirk 10, 5020 Salzburg, Austria",
+     "lat": 47.7972764,
+     "lng": 13.043093299999999
+    },
+    {
+     "name": "Aussichtspunkt des Museums der Moderne",
+     "category": "Scenic spot",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.800558099999996,
+     "lng": 13.038842299999999
+    },
+    {
+     "name": "Aussicht Festung Hohensalzburg",
+     "category": "Observation deck",
+     "address": "Mönchsberg 13, 5020 Salzburg, Austria",
+     "lat": 47.795690099999995,
+     "lng": 13.046319599999999
+    },
+    {
+     "name": "Aussichtspunkt Gaisbergblick",
+     "category": "Scenic spot",
+     "address": "Kapuzinerberg, 5020 Salzburg, Austria",
+     "lat": 47.8052168,
+     "lng": 13.058527999999999
+    },
+    {
+     "name": "Blick auf die Salzburger Altstadt",
+     "category": "Scenic spot",
+     "address": "Arenbergstraße 29B, 5020 Salzburg, Austria",
+     "lat": 47.800708799999995,
+     "lng": 13.0577741
+    },
+    {
+     "name": "Richterhöhe",
+     "category": "Observation deck",
+     "address": "Mönchsberg 17E, 5020 Salzburg, Austria",
+     "lat": 47.793677699999996,
+     "lng": 13.0401449
+    },
+    {
+     "name": "Humboldtterrasse Klausentor",
+     "category": "Scenic spot",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.8031556,
+     "lng": 13.0377823
+    },
+    {
+     "name": "Aussichtspunkt Gaisbergspitze",
+     "category": "Scenic spot",
+     "address": "Gaisberg 32, 5026 Salzburg, Austria",
+     "lat": 47.803340399999996,
+     "lng": 13.110121699999999
+    },
+    {
+     "name": "Mozartplatz",
+     "category": "Tourist attraction",
+     "address": "Mozartpl., 5020 Salzburg, Austria",
+     "lat": 47.7988913,
+     "lng": 13.0477761
+    },
+    {
+     "name": "Mirabell Palace",
+     "category": "Tourist attraction",
+     "address": "Mirabellplatz 4, 5020 Salzburg, Austria",
+     "lat": 47.8054432,
+     "lng": 13.0416942
+    },
+    {
+     "name": "Mozartsteg",
+     "category": "Bridge",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.799856999999996,
+     "lng": 13.0490193
+    },
+    {
+     "name": "Nockstein",
+     "category": "Scenic spot",
+     "address": "5023, Austria",
+     "lat": 47.815708199999996,
+     "lng": 13.119975799999999
+    },
+    {
+     "name": "Fortress Hohensalzburg",
+     "category": "Tourist attraction",
+     "address": "Mönchsberg 34, 5020 Salzburg, Austria",
+     "lat": 47.794948299999994,
+     "lng": 13.0476583
+    },
+    {
+     "name": "Mönchsberg Elevator",
+     "category": "Tourist attraction",
+     "address": "Gstättengasse 13, 5020 Salzburg, Austria",
+     "lat": 47.800874,
+     "lng": 13.0389774
+    },
+    {
+     "name": "Stift Nonnberg",
+     "category": "Tourist attraction",
+     "address": "Nonnberggasse 2, 5020 Salzburg, Austria",
+     "lat": 47.795862899999996,
+     "lng": 13.051158299999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 1129908743
+  },
+  "note": "Výhled",
+  "target": {
+   "title": "Scenic viewpoint",
+   "local": "",
+   "cs": "Výhled",
+   "type": "Scenic viewpoint",
+   "unnamed": true,
+   "lat": 47.79567824456123,
+   "lng": 13.046316158809447,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Scenic viewpoint": [
+    {
+     "name": "Viewpoint of Old Town",
+     "category": "Scenic spot",
+     "address": "Am Mönchsberg, 5020 Salzburg, Austria",
+     "lat": 47.800013,
+     "lng": 13.0392473
+    },
+    {
+     "name": "Aussichtspunkt",
+     "category": "Scenic spot",
+     "address": "Festungsgasse 10, 5020 Salzburg, Austria",
+     "lat": 47.795896,
+     "lng": 13.0474757
+    },
+    {
+     "name": "Aussicht Kapuzinerberg Nord",
+     "category": "Scenic spot",
+     "address": "Imbergstiege 5, 5020 Salzburg, Austria",
+     "lat": 47.8023513,
+     "lng": 13.0467476
+    },
+    {
+     "name": "Panorama Altstadt yes",
+     "category": "Scenic spot",
+     "address": "Sankt-Peter-Bezirk 10, 5020 Salzburg, Austria",
+     "lat": 47.7972764,
+     "lng": 13.043093299999999
+    },
+    {
+     "name": "View to Fortress Hohensalzburg",
+     "category": "Scenic spot",
+     "address": "Kapuzinerberg 8-10, 5020 Salzburg, Austria",
+     "lat": 47.8017694,
+     "lng": 13.057528099999999
+    },
+    {
+     "name": "Aussicht Festung Hohensalzburg",
+     "category": "Observation deck",
+     "address": "Mönchsberg 13, 5020 Salzburg, Austria",
+     "lat": 47.795690099999995,
+     "lng": 13.046319599999999
+    },
+    {
+     "name": "Viewpoint",
+     "category": "Scenic spot",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.802941399999995,
+     "lng": 13.0562914
+    },
+    {
+     "name": "Richterhöhe",
+     "category": "Observation deck",
+     "address": "Mönchsberg 17E, 5020 Salzburg, Austria",
+     "lat": 47.793677699999996,
+     "lng": 13.0401449
+    },
+    {
+     "name": "Aussichtspunkt des Museums der Moderne",
+     "category": "Scenic spot",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.800558099999996,
+     "lng": 13.038842299999999
+    },
+    {
+     "name": "Aussichtspunkt Gaisbergblick",
+     "category": "Scenic spot",
+     "address": "Kapuzinerberg, 5020 Salzburg, Austria",
+     "lat": 47.8052168,
+     "lng": 13.058527999999999
+    },
+    {
+     "name": "Blick auf die Salzburger Altstadt",
+     "category": "Scenic spot",
+     "address": "Arenbergstraße 29B, 5020 Salzburg, Austria",
+     "lat": 47.800708799999995,
+     "lng": 13.0577741
+    },
+    {
+     "name": "Humboldtterrasse Klausentor",
+     "category": "Scenic spot",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.8031556,
+     "lng": 13.0377823
+    },
+    {
+     "name": "Mozartplatz",
+     "category": "Tourist attraction",
+     "address": "Mozartpl., 5020 Salzburg, Austria",
+     "lat": 47.7988913,
+     "lng": 13.0477761
+    },
+    {
+     "name": "Aussichtspunkt Gaisbergspitze",
+     "category": "Scenic spot",
+     "address": "Gaisberg 32, 5026 Salzburg, Austria",
+     "lat": 47.803340399999996,
+     "lng": 13.110121699999999
+    },
+    {
+     "name": "Fortress Hohensalzburg",
+     "category": "Tourist attraction",
+     "address": "Mönchsberg 34, 5020 Salzburg, Austria",
+     "lat": 47.794948299999994,
+     "lng": 13.0476583
+    },
+    {
+     "name": "Mozartsteg",
+     "category": "Bridge",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.799856999999996,
+     "lng": 13.0490193
+    },
+    {
+     "name": "Nockstein",
+     "category": "Scenic spot",
+     "address": "5023, Austria",
+     "lat": 47.815708199999996,
+     "lng": 13.119975799999999
+    },
+    {
+     "name": "Stift Nonnberg",
+     "category": "Tourist attraction",
+     "address": "Nonnberggasse 2, 5020 Salzburg, Austria",
+     "lat": 47.795862899999996,
+     "lng": 13.051158299999999
+    },
+    {
+     "name": "Mönchsberg Elevator",
+     "category": "Tourist attraction",
+     "address": "Gstättengasse 13, 5020 Salzburg, Austria",
+     "lat": 47.800874,
+     "lng": 13.0389774
+    },
+    {
+     "name": "Mirabell Palace",
+     "category": "Tourist attraction",
+     "address": "Mirabellplatz 4, 5020 Salzburg, Austria",
+     "lat": 47.8054432,
+     "lng": 13.0416942
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 1177990548
+  },
+  "note": "Výhled",
+  "target": {
+   "title": "Scenic viewpoint",
+   "local": "",
+   "cs": "Výhled",
+   "type": "Scenic viewpoint",
+   "unnamed": true,
+   "lat": 47.79448575119673,
+   "lng": 13.047189217843995,
+   "sizeKm": 0,
+   "street": "Mönchsberg",
+   "houseNumber": "34"
+  },
+  "candidates": {
+   "Scenic viewpoint": [
+    {
+     "name": "Viewpoint of Old Town",
+     "category": "Scenic spot",
+     "address": "Am Mönchsberg, 5020 Salzburg, Austria",
+     "lat": 47.800013,
+     "lng": 13.0392473
+    },
+    {
+     "name": "Aussichtspunkt",
+     "category": "Scenic spot",
+     "address": "Festungsgasse 10, 5020 Salzburg, Austria",
+     "lat": 47.795896,
+     "lng": 13.0474757
+    },
+    {
+     "name": "Aussicht Kapuzinerberg Nord",
+     "category": "Scenic spot",
+     "address": "Imbergstiege 5, 5020 Salzburg, Austria",
+     "lat": 47.8023513,
+     "lng": 13.0467476
+    },
+    {
+     "name": "Panorama Altstadt yes",
+     "category": "Scenic spot",
+     "address": "Sankt-Peter-Bezirk 10, 5020 Salzburg, Austria",
+     "lat": 47.7972764,
+     "lng": 13.043093299999999
+    },
+    {
+     "name": "View to Fortress Hohensalzburg",
+     "category": "Scenic spot",
+     "address": "Kapuzinerberg 8-10, 5020 Salzburg, Austria",
+     "lat": 47.8017694,
+     "lng": 13.057528099999999
+    },
+    {
+     "name": "Aussicht Festung Hohensalzburg",
+     "category": "Observation deck",
+     "address": "Mönchsberg 13, 5020 Salzburg, Austria",
+     "lat": 47.795690099999995,
+     "lng": 13.046319599999999
+    },
+    {
+     "name": "Viewpoint",
+     "category": "Scenic spot",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.802941399999995,
+     "lng": 13.0562914
+    },
+    {
+     "name": "Richterhöhe",
+     "category": "Observation deck",
+     "address": "Mönchsberg 17E, 5020 Salzburg, Austria",
+     "lat": 47.793677699999996,
+     "lng": 13.0401449
+    },
+    {
+     "name": "Aussichtspunkt des Museums der Moderne",
+     "category": "Scenic spot",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.800558099999996,
+     "lng": 13.038842299999999
+    },
+    {
+     "name": "Aussichtspunkt Gaisbergblick",
+     "category": "Scenic spot",
+     "address": "Kapuzinerberg, 5020 Salzburg, Austria",
+     "lat": 47.8052168,
+     "lng": 13.058527999999999
+    },
+    {
+     "name": "Blick auf die Salzburger Altstadt",
+     "category": "Scenic spot",
+     "address": "Arenbergstraße 29B, 5020 Salzburg, Austria",
+     "lat": 47.800708799999995,
+     "lng": 13.0577741
+    },
+    {
+     "name": "Humboldtterrasse Klausentor",
+     "category": "Scenic spot",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.8031556,
+     "lng": 13.0377823
+    },
+    {
+     "name": "Aussichtspunkt Gaisbergspitze",
+     "category": "Scenic spot",
+     "address": "Gaisberg 32, 5026 Salzburg, Austria",
+     "lat": 47.803340399999996,
+     "lng": 13.110121699999999
+    },
+    {
+     "name": "Mozartplatz",
+     "category": "Tourist attraction",
+     "address": "Mozartpl., 5020 Salzburg, Austria",
+     "lat": 47.7988913,
+     "lng": 13.0477761
+    },
+    {
+     "name": "Fortress Hohensalzburg",
+     "category": "Tourist attraction",
+     "address": "Mönchsberg 34, 5020 Salzburg, Austria",
+     "lat": 47.794948299999994,
+     "lng": 13.0476583
+    },
+    {
+     "name": "Nockstein",
+     "category": "Scenic spot",
+     "address": "5023, Austria",
+     "lat": 47.815708199999996,
+     "lng": 13.119975799999999
+    },
+    {
+     "name": "Stift Nonnberg",
+     "category": "Tourist attraction",
+     "address": "Nonnberggasse 2, 5020 Salzburg, Austria",
+     "lat": 47.795862899999996,
+     "lng": 13.051158299999999
+    },
+    {
+     "name": "Mozartsteg",
+     "category": "Bridge",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.799856999999996,
+     "lng": 13.0490193
+    },
+    {
+     "name": "Mirabell Palace",
+     "category": "Tourist attraction",
+     "address": "Mirabellplatz 4, 5020 Salzburg, Austria",
+     "lat": 47.8054432,
+     "lng": 13.0416942
+    },
+    {
+     "name": "Mönchsberg Elevator",
+     "category": "Tourist attraction",
+     "address": "Gstättengasse 13, 5020 Salzburg, Austria",
+     "lat": 47.800874,
+     "lng": 13.0389774
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 148589248
+  },
+  "note": "Výhled",
+  "target": {
+   "title": "Scenic viewpoint",
+   "local": "",
+   "cs": "Výhled",
+   "type": "Scenic viewpoint",
+   "unnamed": true,
+   "lat": 47.79566424678293,
+   "lng": 13.05150346722644,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Scenic viewpoint": [
+    {
+     "name": "Aussichtspunkt",
+     "category": "Scenic spot",
+     "address": "Festungsgasse 10, 5020 Salzburg, Austria",
+     "lat": 47.795896,
+     "lng": 13.0474757
+    },
+    {
+     "name": "Viewpoint of Old Town",
+     "category": "Scenic spot",
+     "address": "Am Mönchsberg, 5020 Salzburg, Austria",
+     "lat": 47.800013,
+     "lng": 13.0392473
+    },
+    {
+     "name": "View to Fortress Hohensalzburg",
+     "category": "Scenic spot",
+     "address": "Kapuzinerberg 8-10, 5020 Salzburg, Austria",
+     "lat": 47.8017694,
+     "lng": 13.057528099999999
+    },
+    {
+     "name": "Aussicht Kapuzinerberg Nord",
+     "category": "Scenic spot",
+     "address": "Imbergstiege 5, 5020 Salzburg, Austria",
+     "lat": 47.8023513,
+     "lng": 13.0467476
+    },
+    {
+     "name": "Viewpoint",
+     "category": "Scenic spot",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.802941399999995,
+     "lng": 13.0562914
+    },
+    {
+     "name": "Aussicht Festung Hohensalzburg",
+     "category": "Observation deck",
+     "address": "Mönchsberg 13, 5020 Salzburg, Austria",
+     "lat": 47.795690099999995,
+     "lng": 13.046319599999999
+    },
+    {
+     "name": "Panorama Altstadt yes",
+     "category": "Scenic spot",
+     "address": "Sankt-Peter-Bezirk 10, 5020 Salzburg, Austria",
+     "lat": 47.7972764,
+     "lng": 13.043093299999999
+    },
+    {
+     "name": "Blick auf die Salzburger Altstadt",
+     "category": "Scenic spot",
+     "address": "Arenbergstraße 29B, 5020 Salzburg, Austria",
+     "lat": 47.800708799999995,
+     "lng": 13.0577741
+    },
+    {
+     "name": "Richterhöhe",
+     "category": "Observation deck",
+     "address": "Mönchsberg 17E, 5020 Salzburg, Austria",
+     "lat": 47.793677699999996,
+     "lng": 13.0401449
+    },
+    {
+     "name": "Aussichtspunkt des Museums der Moderne",
+     "category": "Scenic spot",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.800558099999996,
+     "lng": 13.038842299999999
+    },
+    {
+     "name": "Aussichtspunkt Gaisbergblick",
+     "category": "Scenic spot",
+     "address": "Kapuzinerberg, 5020 Salzburg, Austria",
+     "lat": 47.8052168,
+     "lng": 13.058527999999999
+    },
+    {
+     "name": "Humboldtterrasse Klausentor",
+     "category": "Scenic spot",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.8031556,
+     "lng": 13.0377823
+    },
+    {
+     "name": "Aussichtspunkt Gaisbergspitze",
+     "category": "Scenic spot",
+     "address": "Gaisberg 32, 5026 Salzburg, Austria",
+     "lat": 47.803340399999996,
+     "lng": 13.110121699999999
+    },
+    {
+     "name": "Mozartplatz",
+     "category": "Tourist attraction",
+     "address": "Mozartpl., 5020 Salzburg, Austria",
+     "lat": 47.7988913,
+     "lng": 13.0477761
+    },
+    {
+     "name": "Fortress Hohensalzburg",
+     "category": "Tourist attraction",
+     "address": "Mönchsberg 34, 5020 Salzburg, Austria",
+     "lat": 47.794948299999994,
+     "lng": 13.0476583
+    },
+    {
+     "name": "Nockstein",
+     "category": "Scenic spot",
+     "address": "5023, Austria",
+     "lat": 47.815708199999996,
+     "lng": 13.119975799999999
+    },
+    {
+     "name": "Mozartsteg",
+     "category": "Bridge",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.799856999999996,
+     "lng": 13.0490193
+    },
+    {
+     "name": "Stift Nonnberg",
+     "category": "Tourist attraction",
+     "address": "Nonnberggasse 2, 5020 Salzburg, Austria",
+     "lat": 47.795862899999996,
+     "lng": 13.051158299999999
+    },
+    {
+     "name": "Mirabell Palace",
+     "category": "Tourist attraction",
+     "address": "Mirabellplatz 4, 5020 Salzburg, Austria",
+     "lat": 47.8054432,
+     "lng": 13.0416942
+    },
+    {
+     "name": "Mönchsberg Elevator",
+     "category": "Tourist attraction",
+     "address": "Gstättengasse 13, 5020 Salzburg, Austria",
+     "lat": 47.800874,
+     "lng": 13.0389774
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 1015281002
+  },
+  "note": "Výhled",
+  "target": {
+   "title": "Scenic viewpoint",
+   "local": "",
+   "cs": "Výhled",
+   "type": "Scenic viewpoint",
+   "unnamed": true,
+   "lat": 47.797945968464816,
+   "lng": 13.044870951064269,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Scenic viewpoint": [
+    {
+     "name": "Viewpoint of Old Town",
+     "category": "Scenic spot",
+     "address": "Am Mönchsberg, 5020 Salzburg, Austria",
+     "lat": 47.800013,
+     "lng": 13.0392473
+    },
+    {
+     "name": "Aussicht Kapuzinerberg Nord",
+     "category": "Scenic spot",
+     "address": "Imbergstiege 5, 5020 Salzburg, Austria",
+     "lat": 47.8023513,
+     "lng": 13.0467476
+    },
+    {
+     "name": "Aussichtspunkt",
+     "category": "Scenic spot",
+     "address": "Festungsgasse 10, 5020 Salzburg, Austria",
+     "lat": 47.795896,
+     "lng": 13.0474757
+    },
+    {
+     "name": "Panorama Altstadt yes",
+     "category": "Scenic spot",
+     "address": "Sankt-Peter-Bezirk 10, 5020 Salzburg, Austria",
+     "lat": 47.7972764,
+     "lng": 13.043093299999999
+    },
+    {
+     "name": "View to Fortress Hohensalzburg",
+     "category": "Scenic spot",
+     "address": "Kapuzinerberg 8-10, 5020 Salzburg, Austria",
+     "lat": 47.8017694,
+     "lng": 13.057528099999999
+    },
+    {
+     "name": "Viewpoint",
+     "category": "Scenic spot",
+     "address": "5020 Salzburg, Austria",
+     "lat": 47.802941399999995,
+     "lng": 13.0562914
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12056236
+  },
+  "note": "JUFA Hotel Salzburg City",
+  "target": {
+   "title": "JUFA Hotel Salzburg City",
+   "local": "",
+   "cs": "",
+   "type": "Accommodations - hotel",
+   "unnamed": false,
+   "lat": 47.794588,
+   "lng": 13.056377,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "JUFA Hotel Salzburg City": [
+    {
+     "name": "JUFA Hotel Salzburg City",
+     "category": "Hotel",
+     "address": "Josef-Preis-Allee 18, 5020 Salzburg, Austria",
+     "lat": 47.7944259,
+     "lng": 13.0565567
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 6475238
+  },
+  "note": "Newly renovated Boutique Hotel Vier Jahreszeiten in the heart of Salzburg",
+  "target": {
+   "title": "Newly renovated Boutique Hotel Vier Jahreszeiten in the heart of Salzburg",
+   "local": "",
+   "cs": "",
+   "type": "Accommodations - hotel",
+   "unnamed": false,
+   "lat": 47.807052,
+   "lng": 13.046241,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Newly renovated Boutique Hotel Vier Jahreszeiten in the heart of Salzburg": [
+    {
+     "name": "Hotel Vier Jahreszeiten",
+     "category": "Hotel",
+     "address": "Hubert-Sattler-Gasse 12, 5020 Salzburg, Austria",
+     "lat": 47.806982999999995,
+     "lng": 13.0463648
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 6476660
+  },
+  "note": "Altstadt Hotel Hofwirt Salzburg",
+  "target": {
+   "title": "Altstadt Hotel Hofwirt Salzburg",
+   "local": "",
+   "cs": "",
+   "type": "Accommodations - hotel",
+   "unnamed": false,
+   "lat": 47.804861,
+   "lng": 13.049856,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Altstadt Hotel Hofwirt Salzburg": [
+    {
+     "name": "Altstadt Hotel Hofwirt",
+     "category": "Hotel",
+     "address": "Schallmooser Hauptstraße 1, 5020 Salzburg, Austria",
+     "lat": 47.80488,
+     "lng": 13.0498231
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 1217274543
+  },
+  "note": "Ubytování - hotel",
+  "target": {
+   "title": "Accommodations - hotel",
+   "local": "",
+   "cs": "Ubytování - hotel",
+   "type": "Accommodations - hotel",
+   "unnamed": true,
+   "lat": 47.8056,
+   "lng": 13.051946,
+   "sizeKm": 0,
+   "street": "Schallmooser Hauptstraße",
+   "houseNumber": "13"
+  },
+  "candidates": {
+   "Accommodations - hotel": [
+    {
+     "name": "YoHo Youth Hostel",
+     "category": "Hostel",
+     "address": "Paracelsusstraße 9, 5020 Salzburg, Austria",
+     "lat": 47.8083727,
+     "lng": 13.047402199999999
+    },
+    {
+     "name": "Hotel Drei Kreuz - Hotel Salzburg",
+     "category": "Hotel",
+     "address": "Vogelweiderstraße 9, 5020 Salzburg, Austria",
+     "lat": 47.8078,
+     "lng": 13.0552
+    },
+    {
+     "name": "Dorint City-Hotel Salzburg",
+     "category": "Hotel",
+     "address": "Sterneckstraße 20, 5020 Salzburg, Austria",
+     "lat": 47.808523099999995,
+     "lng": 13.053949999999999
+    },
+    {
+     "name": "MEININGER Hotel Salzburg City Center",
+     "category": "Hotel",
+     "address": "Fürbergstraße 18-20, 5020 Salzburg, Austria",
+     "lat": 47.8082461,
+     "lng": 13.065592299999999
+    },
+    {
+     "name": "a&o Salzburg Hauptbahnhof",
+     "category": "Hotel",
+     "address": "Fanny-von-Lehnert-Straße 4, 5020 Salzburg, Austria",
+     "lat": 47.815169,
+     "lng": 13.044063999999999
+    },
+    {
+     "name": "Hotel Jedermann",
+     "category": "Hotel",
+     "address": "Rupertgasse 25, 5020 Salzburg, Austria",
+     "lat": 47.8080931,
+     "lng": 13.054594
+    },
+    {
+     "name": "Holiday Inn Salzburg City by IHG",
+     "category": "Hotel",
+     "address": "Sterneckstraße 21, 5020 Salzburg, Austria",
+     "lat": 47.8090565,
+     "lng": 13.0541235
+    },
+    {
+     "name": "Lasserhof Hotel",
+     "category": "Hotel",
+     "address": "Lasserstraße 47, 5020 Salzburg, Austria",
+     "lat": 47.809158,
+     "lng": 13.0455743
+    },
+    {
+     "name": "Altstadt Hotel Hofwirt",
+     "category": "Hotel",
+     "address": "Schallmooser Hauptstraße 1, 5020 Salzburg, Austria",
+     "lat": 47.80488,
+     "lng": 13.0498231
+    },
+    {
+     "name": "Atrium Hotel Salzburg",
+     "category": "Hotel",
+     "address": "Rainerstraße 11, 5020 Salzburg, Austria",
+     "lat": 47.808640999999994,
+     "lng": 13.0412428
+    },
+    {
+     "name": "Amadea",
+     "category": "Hotel",
+     "address": "Vogelweiderstraße 7, 5020 Salzburg, Austria",
+     "lat": 47.807635399999995,
+     "lng": 13.0553201
+    },
+    {
+     "name": "Hotel Modus - Salzburg Stadt",
+     "category": "Hotel",
+     "address": "Paracelsusstraße 12A, 5020 Salzburg, Austria",
+     "lat": 47.8087315,
+     "lng": 13.048355899999999
+    },
+    {
+     "name": "Pension Elisabeth",
+     "category": "Hotel",
+     "address": "Vogelweiderstraße 52, 5020 Salzburg, Austria",
+     "lat": 47.8136248,
+     "lng": 13.054152
+    },
+    {
+     "name": "Berglandhotel",
+     "category": "Hotel",
+     "address": "Rupertgasse 15, 5020 Salzburg, Austria",
+     "lat": 47.8078098,
+     "lng": 13.0538174
+    },
+    {
+     "name": "Limehome Salzburg Sterneckstr.",
+     "category": "Hotel",
+     "address": "Sterneckstraße 55, 5020 Salzburg, Austria",
+     "lat": 47.809982899999994,
+     "lng": 13.063492
+    },
+    {
+     "name": "Hotel Ganslhof",
+     "category": "Hotel",
+     "address": "Vogelweiderstraße 6, 5020 Salzburg, Austria",
+     "lat": 47.8075623,
+     "lng": 13.0556197
+    },
+    {
+     "name": "Hotel Neutor Express Salzburg",
+     "category": "Hotel",
+     "address": "Neutorstraße 9, 5020 Salzburg, Austria",
+     "lat": 47.7974016,
+     "lng": 13.037244399999999
+    },
+    {
+     "name": "B&B HOTEL Salzburg-Nord",
+     "category": "Hotel",
+     "address": "Carl-Zuckmayer-Straße 1, 5020 Salzburg, Austria",
+     "lat": 47.8295138,
+     "lng": 13.0574674
+    },
+    {
+     "name": "Hotel Vier Jahreszeiten",
+     "category": "Hotel",
+     "address": "Hubert-Sattler-Gasse 12, 5020 Salzburg, Austria",
+     "lat": 47.806982999999995,
+     "lng": 13.0463648
+    },
+    {
+     "name": "Numa Salzburg Mozart",
+     "category": "Serviced accommodation",
+     "address": "Franz-Josef-Straße 27, 5020 Salzburg, Austria",
+     "lat": 47.8068032,
+     "lng": 13.0481581
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 1217730751
+  },
+  "note": "Altstadthotel Wolf-Dietrich",
+  "target": {
+   "title": "Altstadthotel Wolf-Dietrich",
+   "local": "",
+   "cs": "",
+   "type": "Accommodations - hotel",
+   "unnamed": false,
+   "lat": 47.804787,
+   "lng": 13.04805,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Altstadthotel Wolf-Dietrich": [
+    {
+     "name": "Hotel Wolf-Dietrich",
+     "category": "Hotel",
+     "address": "Wolf-Dietrich-Straße 7, 5020 Salzburg, Austria",
+     "lat": 47.8046771,
+     "lng": 13.047984399999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 94295713
+  },
+  "note": "Dancing Master's House",
+  "target": {
+   "title": "Dancing Master's House",
+   "local": "Mozart Wohnhaus, Tanzmeisterhaus",
+   "cs": "Mozart Wohnhaus",
+   "type": "Museum",
+   "unnamed": false,
+   "lat": 47.80265056307804,
+   "lng": 13.043770742453715,
+   "sizeKm": 0,
+   "street": "Makartplatz",
+   "houseNumber": "8"
+  },
+  "candidates": {
+   "Dancing Master's House": [
+    {
+     "name": "Mozart Residence",
+     "category": "Museum",
+     "address": "Makartplatz 8, 5020 Salzburg, Austria",
+     "lat": 47.8026282,
+     "lng": 13.043867899999999
+    }
+   ],
+   "Mozart Wohnhaus, Tanzmeisterhaus": [
+    {
+     "name": "Mozart Residence",
+     "category": "Museum",
+     "address": "Makartplatz 8, 5020 Salzburg, Austria",
+     "lat": 47.8026282,
+     "lng": 13.043867899999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 94200466
+  },
+  "note": "Rupertinum Salzburger Landessammlungen",
+  "target": {
+   "title": "Rupertinum Salzburger Landessammlungen",
+   "local": "Rupertinum",
+   "cs": "",
+   "type": "Museum",
+   "unnamed": false,
+   "lat": 47.79819797038408,
+   "lng": 13.043283280268998,
+   "sizeKm": 0.05429974665302146,
+   "street": "Wiener-Philharmoniker-Gasse",
+   "houseNumber": "9"
+  },
+  "candidates": {
+   "Rupertinum Salzburger Landessammlungen": [
+    {
+     "name": "Museum der Moderne Salzburg",
+     "category": "Modern art museum",
+     "address": "Wiener-Philharmoniker-Gasse 9, 5020 Salzburg, Austria",
+     "lat": 47.7982071,
+     "lng": 13.0432893
+    },
+    {
+     "name": "Prunkräume der Residenz zu Salzburg",
+     "category": "Art museum",
+     "address": "Residenzpl. 1, 5020 Salzburg, Austria",
+     "lat": 47.7984906,
+     "lng": 13.0456781
+    },
+    {
+     "name": "220GRAD Rupertinum",
+     "category": "Coffee shop",
+     "address": "Wiener-Philharmoniker-Gasse 9, 5020 Salzburg, Austria",
+     "lat": 47.798217699999995,
+     "lng": 13.0431756
+    },
+    {
+     "name": "Museum der Moderne",
+     "category": "Modern art museum",
+     "address": "Am Mönchsberg 32, 5020 Salzburg, Austria",
+     "lat": 47.8009123,
+     "lng": 13.038367899999999
+    },
+    {
+     "name": "Salzburg Art Association",
+     "category": "Modern art museum",
+     "address": "Hellbrunner Str. 3, 5020 Salzburg, Austria",
+     "lat": 47.7967355,
+     "lng": 13.054598299999999
+    },
+    {
+     "name": "DomQuartier Salzburg",
+     "category": "Art museum",
+     "address": "Residenzpl. 1, 5020 Salzburg, Austria",
+     "lat": 47.7984906,
+     "lng": 13.0456781
+    },
+    {
+     "name": "Dommuseum Salzburg",
+     "category": "Museum",
+     "address": "Residenzplatz 1, Domplatz 1a, 5020 Salzburg, Austria",
+     "lat": 47.7976938,
+     "lng": 13.0461162
+    }
+   ],
+   "Rupertinum": [
+    {
+     "name": "Museum der Moderne Salzburg",
+     "category": "Modern art museum",
+     "address": "Wiener-Philharmoniker-Gasse 9, 5020 Salzburg, Austria",
+     "lat": 47.7982071,
+     "lng": 13.0432893
+    },
+    {
+     "name": "220GRAD Rupertinum",
+     "category": "Coffee shop",
+     "address": "Wiener-Philharmoniker-Gasse 9, 5020 Salzburg, Austria",
+     "lat": 47.798217699999995,
+     "lng": 13.0431756
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 94199869
+  },
+  "note": "DomQuartier Salzburg",
+  "target": {
+   "title": "DomQuartier Salzburg",
+   "local": "DomQuartier",
+   "cs": "",
+   "type": "Museum",
+   "unnamed": false,
+   "lat": 47.79830957542452,
+   "lng": 13.045640828870747,
+   "sizeKm": 0,
+   "street": "Residenzplatz",
+   "houseNumber": "1"
+  },
+  "candidates": {
+   "DomQuartier Salzburg": [
+    {
+     "name": "DomQuartier Salzburg",
+     "category": "Museum",
+     "address": "Residenzpl. 1, 5020 Salzburg, Austria",
+     "lat": 47.7984906,
+     "lng": 13.0456781
+    }
+   ],
+   "DomQuartier": [
+    {
+     "name": "DomQuartier Salzburg",
+     "category": "Museum",
+     "address": "Residenzpl. 1, 5020 Salzburg, Austria",
+     "lat": 47.7984906,
+     "lng": 13.0456781
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12904697
+  },
+  "note": "Kaffee Alchemie",
+  "target": {
+   "title": "Kaffee Alchemie",
+   "local": "",
+   "cs": "",
+   "type": "Cafe",
+   "unnamed": false,
+   "lat": 47.798978535116774,
+   "lng": 13.049473957011031,
+   "sizeKm": 0,
+   "street": "Rudolfskai",
+   "houseNumber": "38"
+  },
+  "candidates": {
+   "Kaffee Alchemie": [
+    {
+     "name": "Kaffee-Alchemie Speciality Coffee -Since 2011-",
+     "category": "Coffee shop",
+     "address": "Rudolfskai 38, 5020 Salzburg, Austria",
+     "lat": 47.7989567,
+     "lng": 13.0494679
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 1128889315
+  },
+  "note": "Ratio Coffee",
+  "target": {
+   "title": "Ratio Coffee",
+   "local": "",
+   "cs": "",
+   "type": "Cafe",
+   "unnamed": false,
+   "lat": 47.80440782907839,
+   "lng": 13.049002474957518,
+   "sizeKm": 0,
+   "street": "Linzer Gasse",
+   "houseNumber": "72a"
+  },
+  "candidates": {
+   "Ratio Coffee": [
+    {
+     "name": "Ratio Coffee Roasters",
+     "category": "Coffee roastery",
+     "address": "Linzer G. 72A, 5020 Salzburg, Austria",
+     "lat": 47.804348999999995,
+     "lng": 13.048961
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12879898
+  },
+  "note": "Café Mozart",
+  "target": {
+   "title": "Café Mozart",
+   "local": "",
+   "cs": "",
+   "type": "Cafe",
+   "unnamed": false,
+   "lat": 47.8000820964886,
+   "lng": 13.042630468345976,
+   "sizeKm": 0,
+   "street": "Getreidegasse",
+   "houseNumber": "22"
+  },
+  "candidates": {
+   "Café Mozart": [
+    {
+     "name": "Café Mozart",
+     "category": "Cafe",
+     "address": "Getreidegasse 22, 5020 Salzburg, Austria",
+     "lat": 47.800092799999994,
+     "lng": 13.0427691
+    },
+    {
+     "name": "Café I Restaurant Classic \"im Mozart Wohnhaus\"",
+     "category": "Cafe",
+     "address": "Makartplatz 8, 5020 Salzburg, Austria",
+     "lat": 47.802639,
+     "lng": 13.043865199999999
+    },
+    {
+     "name": "Cafe Konditorei Fürst",
+     "category": "Pastry shop",
+     "address": "Brodgasse 13, 5020 Salzburg, Austria",
+     "lat": 47.7991606,
+     "lng": 13.045546799999999
+    },
+    {
+     "name": "Café Mozart",
+     "category": "Restaurant",
+     "address": "Staroměstské nám. 481 /22, 110 00 Staré Město",
+     "lat": 50.0868367,
+     "lng": 14.4211099
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12878208
+  },
+  "note": "Afro Cafe",
+  "target": {
+   "title": "Afro Cafe",
+   "local": "",
+   "cs": "",
+   "type": "Cafe",
+   "unnamed": false,
+   "lat": 47.800354089246575,
+   "lng": 13.039709542728076,
+   "sizeKm": 0,
+   "street": "Bürgerspitalplatz",
+   "houseNumber": "5"
+  },
+  "candidates": {
+   "Afro Cafe": [
+    {
+     "name": "nur coffee Salzburg",
+     "category": "Coffee shop",
+     "address": "Bürgerspitalgasse 3, 5020 Salzburg, Austria",
+     "lat": 47.7998894,
+     "lng": 13.0401546
+    },
+    {
+     "name": "Café No5 Salzburg",
+     "category": "Cafe",
+     "address": "Universitätspl. 15, 5020 Salzburg, Austria",
+     "lat": 47.7996692,
+     "lng": 13.043683099999999
+    },
+    {
+     "name": "Coolinarik Café Salzburg",
+     "category": "Cafe",
+     "address": "Münzgasse 1, 5020 Salzburg, Austria",
+     "lat": 47.8006251,
+     "lng": 13.0397695
+    },
+    {
+     "name": "Afro Cafe",
+     "category": "Cafe",
+     "address": "Bürgerspitalpl. 5, 5020 Salzburg, Austria",
+     "lat": 47.8003638,
+     "lng": 13.0397321
+    },
+    {
+     "name": "Afro Coffee on-the-go",
+     "category": "Coffee shop",
+     "address": "Griesgasse 15, 5020 Salzburg, Austria",
+     "lat": 47.8004902,
+     "lng": 13.042867699999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 94662505
+  },
+  "note": "Schatz-Konditorei",
+  "target": {
+   "title": "Schatz-Konditorei",
+   "local": "",
+   "cs": "",
+   "type": "Cafe",
+   "unnamed": false,
+   "lat": 47.799647243351956,
+   "lng": 13.04389898557227,
+   "sizeKm": 0,
+   "street": "Getreidegasse",
+   "houseNumber": "3"
+  },
+  "candidates": {
+   "Schatz-Konditorei": [
+    {
+     "name": "Schatz-Konditorei",
+     "category": "Cafe",
+     "address": "Getreidegasse 3, 5020 Salzburg, Austria",
+     "lat": 47.799639899999995,
+     "lng": 13.0438771
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 12871715
+  },
+  "note": "Café Fingerlos",
+  "target": {
+   "title": "Café Fingerlos",
+   "local": "",
+   "cs": "",
+   "type": "Cafe",
+   "unnamed": false,
+   "lat": 47.80738382380014,
+   "lng": 13.043609893731798,
+   "sizeKm": 0,
+   "street": "Franz-Josef-Straße",
+   "houseNumber": "9"
+  },
+  "candidates": {
+   "Café Fingerlos": [
+    {
+     "name": "Cafe Fingerlos e.U. – J.M. Fingerlos",
+     "category": "Coffee shop",
+     "address": "Franz-Josef-Straße 9, 5020 Salzburg, Austria",
+     "lat": 47.80744,
+     "lng": 13.04349
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 40418130
+  },
+  "note": "Figurenbildstock hl. Johannes Nepomuk, Leopoldskron",
+  "target": {
+   "title": "Figurenbildstock hl. Johannes Nepomuk, Leopoldskron",
+   "local": "Figurenbildstock, hl. Johannes Nepomuk",
+   "cs": "",
+   "type": "Wayside shrine, alcove chapel",
+   "unnamed": false,
+   "lat": 47.78330881859099,
+   "lng": 13.04128123339214,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Figurenbildstock hl. Johannes Nepomuk, Leopoldskron": [
+    {
+     "name": "Johannes Nepomuk Statue",
+     "category": "Historical landmark",
+     "address": "Franz-Josef-Kai, 5020 Salzburg, Austria",
+     "lat": 47.807424,
+     "lng": 13.0357253
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk",
+     "category": "Historical landmark",
+     "address": "Denkmalgeschütztes Objekt, Grazer Str., 4820 Bad Ischl, Austria",
+     "lat": 47.709902299999996,
+     "lng": 13.6211653
+    },
+    {
+     "name": "Nepomuk Statue",
+     "category": "Heritage preservation",
+     "address": "Peter-Kreuder-Weg, 5020 Salzburg, Austria",
+     "lat": 47.783306599999996,
+     "lng": 13.041315599999999
+    },
+    {
+     "name": "Schloss Leopoldskron",
+     "category": "Hotel",
+     "address": "Leopoldskronstraße 56/58, 5020 Salzburg, Austria",
+     "lat": 47.7882926,
+     "lng": 13.0389307
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk",
+     "category": "Memorial",
+     "address": "Böhmer Str. 5, 4190, Austria",
+     "lat": 48.522433199999995,
+     "lng": 14.2934478
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk",
+     "category": "Historical landmark",
+     "address": "3263 Randegg, Austria",
+     "lat": 48.035277,
+     "lng": 14.998728999999999
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk (1706)",
+     "category": "Historical landmark",
+     "address": "Denkmalgeschütztes Objekt, Wiener Str., 4030 Linz, Austria",
+     "lat": 48.246848799999995,
+     "lng": 14.3260189
+    },
+    {
+     "name": "Figurenbildstock hl. Johann Nepomuck",
+     "category": "Historical landmark",
+     "address": "Johann Orth-Allee 16, 4810 Gmunden, Austria",
+     "lat": 47.9105133,
+     "lng": 13.7904922
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk",
+     "category": "Place of worship",
+     "address": "Götzstraße 11, 4820 Bad Ischl, Austria",
+     "lat": 47.714579099999995,
+     "lng": 13.626033699999999
+    }
+   ],
+   "Figurenbildstock, hl. Johannes Nepomuk": [
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk",
+     "category": "Historical landmark",
+     "address": "Denkmalgeschütztes Objekt, Grazer Str., 4820 Bad Ischl, Austria",
+     "lat": 47.709902299999996,
+     "lng": 13.6211653
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk",
+     "category": "Place of worship",
+     "address": "Götzstraße 11, 4820 Bad Ischl, Austria",
+     "lat": 47.714579099999995,
+     "lng": 13.626033699999999
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk",
+     "category": "Historical landmark",
+     "address": "Hoferberg 3, 4400 Steyr, Austria",
+     "lat": 48.038724099999996,
+     "lng": 14.4102467
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk",
+     "category": "Historical landmark",
+     "address": "Rothmühlstraße 5, 2320 Schwechat, Austria",
+     "lat": 48.134727999999996,
+     "lng": 16.4714533
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk",
+     "category": "Memorial",
+     "address": "Böhmer Str. 5, 4190, Austria",
+     "lat": 48.522433199999995,
+     "lng": 14.2934478
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk",
+     "category": "Building",
+     "address": "Ortspl., 4801 Traunkirchen, Austria",
+     "lat": 47.844288399999996,
+     "lng": 13.7899703
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk",
+     "category": "Building",
+     "address": "Ortspl., 4801 Traunkirchen, Austria",
+     "lat": 47.8442904,
+     "lng": 13.7899742
+    },
+    {
+     "name": "Figurenbildstock Hl. Nepomuk",
+     "category": "Historical landmark",
+     "address": "Figur Hl. Johannes Nepomuk, Kirchenpl., 4283 Bad Zell, Austria",
+     "lat": 48.3489954,
+     "lng": 14.6697156
+    },
+    {
+     "name": "Figurenbildstock hl. Johann Nepomuck",
+     "category": "Historical landmark",
+     "address": "Johann Orth-Allee 16, 4810 Gmunden, Austria",
+     "lat": 47.9105133,
+     "lng": 13.7904922
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk",
+     "category": "Tourist attraction",
+     "address": "2824 Seebenstein, Austria",
+     "lat": 47.6994283,
+     "lng": 16.1441718
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk",
+     "category": "Building",
+     "address": "Matzelsdorfer Str., 4493 Losensteinleiten, Austria",
+     "lat": 48.1157488,
+     "lng": 14.357703899999999
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk",
+     "category": "Building",
+     "address": "Schulstraße 3, 4493 Wolfern, Austria",
+     "lat": 48.0819684,
+     "lng": 14.3775458
+    },
+    {
+     "name": "Figure shrine hl. Johannes Nepomuk",
+     "category": "Historical landmark",
+     "address": "Denkmalgeschütztes Objekt, Pfarrkirchnerstraße 1, 4540 Pfarrkirchen bei Bad Hall, Austria",
+     "lat": 48.0295969,
+     "lng": 14.198032
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk (1721)",
+     "category": "Historical landmark",
+     "address": "Denkmalgeschütztes Objekt, Markl, 3841 Markl, Austria",
+     "lat": 48.7662122,
+     "lng": 15.2803677
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk",
+     "category": "Sculpture",
+     "address": "Kahlenberger Str. 1190, 1190 Wien, Austria",
+     "lat": 48.274253099999996,
+     "lng": 16.335327
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk",
+     "category": "Building",
+     "address": "4180 Zwettl an der Rodl, Austria",
+     "lat": 48.4654868,
+     "lng": 14.2714831
+    },
+    {
+     "name": "Figure shrine hl. Johannes Nepomuk",
+     "category": "Historical landmark",
+     "address": "Johannesstraße 45, 7082 Donnerskirchen, Austria",
+     "lat": 47.8979949,
+     "lng": 16.6422632
+    },
+    {
+     "name": "Figure shrine hl. Johannes Nepomuk",
+     "category": "Heritage preservation",
+     "address": "4407 Steyr, Austria",
+     "lat": 48.0675246,
+     "lng": 14.414577399999999
+    },
+    {
+     "name": "Figurenbildstock hl. Johannes Nepomuk (1706)",
+     "category": "Historical landmark",
+     "address": "Denkmalgeschütztes Objekt, Wiener Str., 4030 Linz, Austria",
+     "lat": 48.246848799999995,
+     "lng": 14.3260189
+    },
+    {
+     "name": "Statue of St. John Nepomuk",
+     "category": "Historical landmark",
+     "address": "Hauptstraße 2, 3390 Melk, Austria",
+     "lat": 48.227108,
+     "lng": 15.3298746
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 13149757
+  },
+  "note": "Kärntner Bildstock",
+  "target": {
+   "title": "Kärntner Bildstock",
+   "local": "",
+   "cs": "",
+   "type": "Wayside shrine, alcove chapel",
+   "unnamed": false,
+   "lat": 47.777724962334865,
+   "lng": 13.04948175218098,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Kärntner Bildstock": [
+    {
+     "name": "Kärntner Bildstock",
+     "category": "Chapel",
+     "address": "4400 Steyr, Austria",
+     "lat": 48.0443199,
+     "lng": 14.4223968
+    },
+    {
+     "name": "Bildstock",
+     "category": "Place of worship",
+     "address": "Kärntner Str. 222, 9201, Austria",
+     "lat": 46.624458399999995,
+     "lng": 14.202255399999999
+    },
+    {
+     "name": "Kärntner Bildstock",
+     "category": "Tourist attraction",
+     "address": "Carl-Orff-Straße 9, 85356 Freising-Lerchenfeld, Germany",
+     "lat": 48.3842621,
+     "lng": 11.751481199999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 13139656
+  },
+  "note": "Linden in Freisaal",
+  "target": {
+   "title": "Linden in Freisaal",
+   "local": "",
+   "cs": "",
+   "type": "Wayside shrine, alcove chapel",
+   "unnamed": false,
+   "lat": 47.7888805210875,
+   "lng": 13.05539795089794,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Linden in Freisaal": [
+    {
+     "name": "Schloss Freisaal",
+     "category": "Castle",
+     "address": "Freisaalweg, 5020 Salzburg, Austria",
+     "lat": 47.786946799999996,
+     "lng": 13.057390199999999
+    },
+    {
+     "name": "Walser Lindenhalle",
+     "category": "Caterer",
+     "address": "Wildmoosweg 2, 5071 Wals, Austria",
+     "lat": 47.780478599999995,
+     "lng": 12.9792861
+    },
+    {
+     "name": "Fortress Hohensalzburg",
+     "category": "Historical landmark",
+     "address": "Mönchsberg 34, 5020 Salzburg, Austria",
+     "lat": 47.794948299999994,
+     "lng": 13.0476583
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 1078339808
+  },
+  "note": "Výklenková kaple, kaplička",
+  "target": {
+   "title": "Wayside shrine, alcove chapel",
+   "local": "",
+   "cs": "Výklenková kaple, kaplička",
+   "type": "Wayside shrine, alcove chapel",
+   "unnamed": true,
+   "lat": 47.79062378930952,
+   "lng": 13.04716516178189,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Wayside shrine, alcove chapel": [
+    {
+     "name": "Alba House Wayside Shrine",
+     "category": "Catholic church",
+     "address": "2187 Victory Blvd, Staten Island, NY 10314, United States",
+     "lat": 40.6128001,
+     "lng": -74.1363829
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 1078473681
+  },
+  "note": "Výklenková kaple, kaplička",
+  "target": {
+   "title": "Wayside shrine, alcove chapel",
+   "local": "",
+   "cs": "Výklenková kaple, kaplička",
+   "type": "Wayside shrine, alcove chapel",
+   "unnamed": true,
+   "lat": 47.79081087338875,
+   "lng": 13.043131925223262,
+   "sizeKm": 0.00516848808227078,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Wayside shrine, alcove chapel": [
+    {
+     "name": "Alba House Wayside Shrine",
+     "category": "Catholic church",
+     "address": "2187 Victory Blvd, Staten Island, NY 10314, United States",
+     "lat": 40.6128001,
+     "lng": -74.1363829
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 1078342143
+  },
+  "note": "Bildstock mit Pietà",
+  "target": {
+   "title": "Bildstock mit Pietà",
+   "local": "",
+   "cs": "",
+   "type": "Wayside shrine, alcove chapel",
+   "unnamed": false,
+   "lat": 47.79266629147487,
+   "lng": 13.048942125254657,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Bildstock mit Pietà": [
+    {
+     "name": "Bildstock mit Pieta",
+     "category": "Cultural landmark",
+     "address": "Linsengasse, 97531 Theres-Obertheres, Germany",
+     "lat": 50.0185422,
+     "lng": 10.4455077
+    },
+    {
+     "name": "Bildstock mit Pieta",
+     "category": "Place of worship",
+     "address": "Lange G. 21, 6112 Wattens, Austria",
+     "lat": 47.2889549,
+     "lng": 11.5948719
+    },
+    {
+     "name": "Bildstock mit Pieta",
+     "category": "Cultural landmark",
+     "address": "Q3WH+Q8, 97337 Dettelbach, Germany",
+     "lat": 49.7969904,
+     "lng": 10.077863299999999
+    },
+    {
+     "name": "Bildstock mit Pieta",
+     "category": "Cultural landmark",
+     "address": "Alte Würzburger Str. 17, 97980 Bad Mergentheim-Löffelstelzen, Germany",
+     "lat": 49.5078087,
+     "lng": 9.7876537
+    },
+    {
+     "name": "Bildstock mit Pieta",
+     "category": "Cultural landmark",
+     "address": "Wallgrabenstraße 3, 97922 Lauda-Königshofen, Germany",
+     "lat": 49.5693621,
+     "lng": 9.705498
+    },
+    {
+     "name": "Bildstock mit Pieta",
+     "category": "Place of worship",
+     "address": "Langacker, 6811 Tufers, Austria",
+     "lat": 47.248747699999996,
+     "lng": 9.648842
+    },
+    {
+     "name": "Bildstock mit Pieta",
+     "category": "Cultural landmark",
+     "address": "FW4P+MH, 97990 Weikersheim, Germany",
+     "lat": 49.4566605,
+     "lng": 9.9363996
+    },
+    {
+     "name": "Bildstock mit Pieta",
+     "category": "Place of worship",
+     "address": "Allgäustraße 30, 6912 Hörbranz, Austria",
+     "lat": 47.5436171,
+     "lng": 9.753622199999999
+    },
+    {
+     "name": "Bildstock mit Pieta",
+     "category": "Cultural landmark",
+     "address": "Am Wasserturm 2, 97294 Unterpleichfeld-Burggrumbach, Germany",
+     "lat": 49.870652799999995,
+     "lng": 10.0366573
+    },
+    {
+     "name": "Bildstock mit Pieta",
+     "category": "Cultural landmark",
+     "address": "Rimparer Str. 1, 97230 Estenfeld-Mühlhausen, Germany",
+     "lat": 49.858249799999996,
+     "lng": 10.0102177
+    },
+    {
+     "name": "Bildstock mit Pieta",
+     "category": "Cultural landmark",
+     "address": "Mainbernheimer Str. 2, 97348 Rödelsee, Germany",
+     "lat": 49.727767899999996,
+     "lng": 10.242618799999999
+    },
+    {
+     "name": "Bildstock mit Pieta",
+     "category": "Cultural landmark",
+     "address": "97534 Waigolshausen, Germany",
+     "lat": 49.9654506,
+     "lng": 10.1045514
+    },
+    {
+     "name": "Bildstock mit Pieta",
+     "category": "Cultural landmark",
+     "address": "Ochsenfurter Str. 46A, 97252 Frickenhausen am Main, Germany",
+     "lat": 49.669607199999994,
+     "lng": 10.076731599999999
+    },
+    {
+     "name": "Bildstock Pietà 1735",
+     "category": "Historical landmark",
+     "address": "Kirchrainstraße 12, 63762 Großostheim, Germany",
+     "lat": 49.915866,
+     "lng": 9.0823961
+    },
+    {
+     "name": "Bildstock mit Pieta",
+     "category": "Place of worship",
+     "address": "Büchenbach/ER Markt, Büchenbach, 91056 Erlangen, Germany",
+     "lat": 49.589166,
+     "lng": 10.960061099999999
+    },
+    {
+     "name": "Bildstock mit Pieta",
+     "category": "Cultural landmark",
+     "address": "Steinbacher Str. 26, 97816 Lohr am Main, Germany",
+     "lat": 50.008505199999995,
+     "lng": 9.6063189
+    },
+    {
+     "name": "Bildstock mit Pieta",
+     "category": "Cultural landmark",
+     "address": "Eßleben, 97440 Werneck, Germany",
+     "lat": 49.9375126,
+     "lng": 10.0870026
+    },
+    {
+     "name": "Pietà Icon",
+     "category": "Chapel",
+     "address": "Grabenstraße, 88499 Riedlingen, Germany",
+     "lat": 48.1537855,
+     "lng": 9.473697099999999
+    },
+    {
+     "name": "Bildstock Pietà 1630",
+     "category": "Historical landmark",
+     "address": "63811, Friedhofstraße, 63811 Stockstadt am Main, Germany",
+     "lat": 49.9842434,
+     "lng": 9.059904699999999
+    },
+    {
+     "name": "Bildstock mit Pieta",
+     "category": "Cultural landmark",
+     "address": "97332 Volkach, Germany",
+     "lat": 49.8790425,
+     "lng": 10.2277413
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 1716071
+  },
+  "note": "Farní kostel Panny Marie Sněžné",
+  "target": {
+   "title": "Church of Our Lady of the Snow in Prague",
+   "local": "Farní kostel Panny Marie Sněžné",
+   "cs": "",
+   "type": "Church",
+   "unnamed": false,
+   "lat": 50.0830128065847,
+   "lng": 14.4236112909874,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Church of Our Lady of the Snow in Prague": [
+    {
+     "name": "Church of Our Lady of the Snows",
+     "category": "Catholic church",
+     "address": "Jungmannovo nám. 753/18, 110 00 Nové Město",
+     "lat": 50.0829951,
+     "lng": 14.423577
+    }
+   ],
+   "Farní kostel Panny Marie Sněžné": [
+    {
+     "name": "Church of Our Lady of the Snows",
+     "category": "Catholic church",
+     "address": "Jungmannovo nám. 753/18, 110 00 Nové Město",
+     "lat": 50.0829951,
+     "lng": 14.423577
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 1836527
+  },
+  "note": "Klášterní kostel Panny Marie Vítězné a sv. Antonína Paduánského",
+  "target": {
+   "title": "Church of Our Lady of Victories",
+   "local": "Klášterní kostel Panny Marie Vítězné a sv. Antonína Paduánského",
+   "cs": "",
+   "type": "Church",
+   "unnamed": false,
+   "lat": 50.08569742216136,
+   "lng": 14.403356295078995,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Church of Our Lady of Victories": [
+    {
+     "name": "Church of Our Lady Victorious and The Infant Jesus of Prague",
+     "category": "Catholic church",
+     "address": "Karmelitská 9, 118 00 Praha 1",
+     "lat": 50.0857287,
+     "lng": 14.4035505
+    }
+   ],
+   "Klášterní kostel Panny Marie Vítězné a sv. Antonína Paduánského": [
+    {
+     "name": "Church of Our Lady Victorious and The Infant Jesus of Prague",
+     "category": "Catholic church",
+     "address": "Karmelitská 9, 118 00 Praha 1",
+     "lat": 50.0857287,
+     "lng": 14.4035505
+    },
+    {
+     "name": "Kostel Panny Marie Matky ustavičné pomoci a sv. Kajetána",
+     "category": "Catholic church",
+     "address": "Nerudova 247/22, 118 00 Malá Strana",
+     "lat": 50.0885903,
+     "lng": 14.3997739
+    },
+    {
+     "name": "Virgin Mary under Chain",
+     "category": "Catholic church",
+     "address": "Lázeňská 285, 118 00 Malá Strana",
+     "lat": 50.086548799999996,
+     "lng": 14.406517399999998
+    },
+    {
+     "name": "Our Lady of the Angels",
+     "category": "Catholic church",
+     "address": "Černínská 98, 118 00 Praha 1-Hradčany",
+     "lat": 50.0899189,
+     "lng": 14.390768999999999
+    },
+    {
+     "name": "Church of St. Anthony of Padua",
+     "category": "Catholic church",
+     "address": "Strossmayerovo nám., 170 00 Praha 7-Holešovice",
+     "lat": 50.098773699999995,
+     "lng": 14.4348189
+    },
+    {
+     "name": "klášterní kostel Panny Marie Bolestné",
+     "category": "Church",
+     "address": "Na Slupi 448/1, 128 00 Nové Město",
+     "lat": 50.069251,
+     "lng": 14.4203846
+    },
+    {
+     "name": "Church of the Virgin Mary - At the Theatines",
+     "category": "Catholic church",
+     "address": "Nerudova 247/22, 118 00 Malá Strana",
+     "lat": 50.088566099999994,
+     "lng": 14.399779899999999
+    },
+    {
+     "name": "St. George's Basilica",
+     "category": "Church",
+     "address": "Hradčany, 119 08 Prague 1",
+     "lat": 50.091231099999995,
+     "lng": 14.402393799999999
+    },
+    {
+     "name": "Church of the Assumption of the Virgin Mary On Strahov",
+     "category": "Catholic church",
+     "address": "Strahovské nádvoří 135/12, 118 00 Praha 1-Hradčany",
+     "lat": 50.086942699999994,
+     "lng": 14.389027899999999
+    },
+    {
+     "name": "Klášter Svatého Gabriela",
+     "category": "Historical landmark",
+     "address": "Holečkova 106/10, 150 00 Praha 5-Smíchov",
+     "lat": 50.074902099999996,
+     "lng": 14.3960143
+    },
+    {
+     "name": "St. Thomas Church",
+     "category": "Catholic church",
+     "address": "Josefská 28, 118 00 Malá Strana",
+     "lat": 50.0887459,
+     "lng": 14.405211999999999
+    },
+    {
+     "name": "Klášterní kaple panny Marie andělské",
+     "category": "Catholic church",
+     "address": "Radimova 33/2, 169 00 Praha 6",
+     "lat": 50.088359999999994,
+     "lng": 14.3782193
+    },
+    {
+     "name": "Holy Trinity Church",
+     "category": "Catholic church",
+     "address": "Spálená 81, 110 00 Nové Město",
+     "lat": 50.079601499999995,
+     "lng": 14.4199095
+    },
+    {
+     "name": "St. Nicholas Church (Malá Strana)",
+     "category": "Catholic church",
+     "address": "Malostranské nám., 118 00 Malá Strana",
+     "lat": 50.088037299999996,
+     "lng": 14.402780799999999
+    },
+    {
+     "name": "Poutní kostel Panny Marie Vítězné na Bílé hoře",
+     "category": "Church",
+     "address": "Karlovarská 3/6, Praha 17 17, 163 00 Praha",
+     "lat": 50.0760474,
+     "lng": 14.321942
+    },
+    {
+     "name": "St. George's Convent, Prague",
+     "category": "Monastery",
+     "address": "nám. U Svatého Jiří 33/5, 119 00 Praha 1-Hradčany",
+     "lat": 50.0913519,
+     "lng": 14.402614499999999
+    },
+    {
+     "name": "Church of Our Lady before Týn",
+     "category": "Catholic church",
+     "address": "Staroměstské nám., 110 00 Staré Město",
+     "lat": 50.0877486,
+     "lng": 14.4225397
+    },
+    {
+     "name": "Church of St. Benedict",
+     "category": "Catholic church",
+     "address": "3, Hradčanské nám. 184, Hradčany, 118 00 Praha 1",
+     "lat": 50.0890018,
+     "lng": 14.3958424
+    },
+    {
+     "name": "Klášter bosých karmelitánů",
+     "category": "Religious destination",
+     "address": "Karmelitská 7, 118 00 Malá Strana",
+     "lat": 50.085551599999995,
+     "lng": 14.4037011
+    },
+    {
+     "name": "St. Vitus Cathedral",
+     "category": "Cathedral",
+     "address": "III. nádvoří 48/2, 119 01 Praha 1-Hradčany",
+     "lat": 50.090891799999994,
+     "lng": 14.4005114
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 1702793
+  },
+  "note": "Farní kostel sv. Jiljí",
+  "target": {
+   "title": "St. Giles' Church",
+   "local": "Farní kostel sv. Jiljí",
+   "cs": "",
+   "type": "Church",
+   "unnamed": false,
+   "lat": 50.0850279365567,
+   "lng": 14.4186556156972,
+   "sizeKm": 0,
+   "street": "Zlatá",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "St. Giles' Church": [
+    {
+     "name": "Church of St Giles",
+     "category": "Catholic church",
+     "address": "Husova 234/8, 110 00 Staré Město",
+     "lat": 50.0850234,
+     "lng": 14.4186109
+    },
+    {
+     "name": "The Baroque Refectory at the Dominican Convent of St. Giles",
+     "category": "Live music venue",
+     "address": "Jilská 234/5, 110 00 Staré Město",
+     "lat": 50.0856631,
+     "lng": 14.419033299999999
+    },
+    {
+     "name": "St. Nicholas Church",
+     "category": "Church",
+     "address": "Staroměstské nám. 1101, 110 00 Staré Město",
+     "lat": 50.0879273,
+     "lng": 14.4199135
+    },
+    {
+     "name": "Church of St. Salvator",
+     "category": "Catholic church",
+     "address": "Křižovnická 1040/4, 110 00 Staré Město",
+     "lat": 50.0861636,
+     "lng": 14.4145454
+    },
+    {
+     "name": "The Bethlehem Chapel",
+     "category": "Chapel",
+     "address": "Betlémské nám. 255/4, 110 00 Staré Město",
+     "lat": 50.0842339,
+     "lng": 14.4174002
+    },
+    {
+     "name": "St. George's Basilica",
+     "category": "Church",
+     "address": "Hradčany, 119 08 Prague 1",
+     "lat": 50.091231099999995,
+     "lng": 14.402393799999999
+    },
+    {
+     "name": "Kostel svatého Martina ve zdi",
+     "category": "Protestant church",
+     "address": "Martinská 8, 110 00 Staré Město",
+     "lat": 50.083129899999996,
+     "lng": 14.419846199999999
+    },
+    {
+     "name": "Saint Giles Church, Nymburk",
+     "category": "Church",
+     "address": "Kostelní nám. 1751/9, 288 02 Nymburk 2",
+     "lat": 50.185901199999996,
+     "lng": 15.0436169
+    },
+    {
+     "name": "Virgin Mary under Chain",
+     "category": "Catholic church",
+     "address": "Lázeňská 285, 118 00 Malá Strana",
+     "lat": 50.086548799999996,
+     "lng": 14.406517399999998
+    },
+    {
+     "name": "St. Nicholas Church (Malá Strana)",
+     "category": "Catholic church",
+     "address": "Malostranské nám., 118 00 Malá Strana",
+     "lat": 50.088037299999996,
+     "lng": 14.402780799999999
+    },
+    {
+     "name": "Klášter dominikánů Praha",
+     "category": "Convent",
+     "address": "Jalovcová 234/2, 190 00 Staré Město",
+     "lat": 50.0854455,
+     "lng": 14.418458099999999
+    },
+    {
+     "name": "Famous Organ Concerts",
+     "category": "Church",
+     "address": "Kostel sv. Františka z Assisi, Křižovnické nám. 3, 110 00 Josefov",
+     "lat": 50.0863757,
+     "lng": 14.414313
+    },
+    {
+     "name": "St. Giles Church",
+     "category": "Catholic church",
+     "address": "Baliestraat 2, 8000 Brugge, Belgium",
+     "lat": 51.2148414,
+     "lng": 3.2268573999999997
+    },
+    {
+     "name": "St. Peter at Poříčí",
+     "category": "Church",
+     "address": "Biskupská, 110 00 Petrská čtvrť",
+     "lat": 50.0912097,
+     "lng": 14.4342063
+    },
+    {
+     "name": "St Giles in the Fields",
+     "category": "Anglican church",
+     "address": "60 St Giles High St, London WC2H 8LG, United Kingdom",
+     "lat": 51.515356399999995,
+     "lng": -0.12851379999999998
+    },
+    {
+     "name": "St Giles' Church, Oxford",
+     "category": "Anglican church",
+     "address": "10 Woodstock Rd, Oxford OX2 6HT, United Kingdom",
+     "lat": 51.7592023,
+     "lng": -1.2604319
+    },
+    {
+     "name": "St Giles Cripplegate",
+     "category": "Anglican church",
+     "address": "Fore St, Barbican, London EC2Y 8DA, United Kingdom",
+     "lat": 51.5187013,
+     "lng": -0.09387859999999999
+    },
+    {
+     "name": "St Giles' Church, Stoke Poges",
+     "category": "Church",
+     "address": "Church Ln, Stoke Poges, Slough SL2 4PG, United Kingdom",
+     "lat": 51.535070399999995,
+     "lng": -0.5948318
+    },
+    {
+     "name": "St. Giles Church",
+     "category": "Church",
+     "address": "Wimborne St Giles, Wimborne BH21 5LZ, United Kingdom",
+     "lat": 50.907091799999996,
+     "lng": -1.9559691
+    },
+    {
+     "name": "St Giles on the Hill",
+     "category": "Anglican church",
+     "address": "75 Upper St Giles St, Norwich NR2 1AB, United Kingdom",
+     "lat": 52.6295005,
+     "lng": 1.2872579
+    }
+   ],
+   "Farní kostel sv. Jiljí": [
+    {
+     "name": "Church of St Giles",
+     "category": "Catholic church",
+     "address": "Husova 234/8, 110 00 Staré Město",
+     "lat": 50.0850234,
+     "lng": 14.4186109
+    },
+    {
+     "name": "Farní úřad u kostela sv. Jiljí (u dominikánů)",
+     "category": "Church",
+     "address": "Husova 8, 110 00 Staré Město",
+     "lat": 50.0853429,
+     "lng": 14.4183472
+    },
+    {
+     "name": "Římskokatolická farnost u sv. Jiljí",
+     "category": "Religious institution",
+     "address": "Husova 234, 110 00 Staré Město",
+     "lat": 50.085316,
+     "lng": 14.4183883
+    },
+    {
+     "name": "Římskokatolická farnost u kostela sv. Jindřicha a sv. Kunhuty Praha-Nové Město",
+     "category": "Parish",
+     "address": "Jindřišská 973/30, 110 00 Nové Město",
+     "lat": 50.0848799,
+     "lng": 14.430377499999999
+    },
+    {
+     "name": "Kostel svatého Jiljí",
+     "category": "Church",
+     "address": "Libeř 26, 252 41 Libeř",
+     "lat": 49.9210338,
+     "lng": 14.4787477
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 1836578
+  },
+  "note": "Kostel Nejsvětějšího Salvátora",
+  "target": {
+   "title": "St. Salvator Church",
+   "local": "Kostel Nejsvětějšího Salvátora",
+   "cs": "",
+   "type": "Church",
+   "unnamed": false,
+   "lat": 50.0861663945777,
+   "lng": 14.4150381788347,
+   "sizeKm": 0,
+   "street": "Karlova",
+   "houseNumber": "6"
+  },
+  "candidates": {
+   "St. Salvator Church": [
+    {
+     "name": "Church of St. Salvator",
+     "category": "Catholic church",
+     "address": "Křižovnická 1040/4, 110 00 Staré Město",
+     "lat": 50.0861636,
+     "lng": 14.4145454
+    },
+    {
+     "name": "Kostel U Salvátora",
+     "category": "Evangelical church",
+     "address": "Salvátorská 1045, 110 00 Staré Město",
+     "lat": 50.0890594,
+     "lng": 14.4205217
+    }
+   ],
+   "Kostel Nejsvětějšího Salvátora": [
+    {
+     "name": "Church of St. Salvator",
+     "category": "Catholic church",
+     "address": "Křižovnická 1040/4, 110 00 Staré Město",
+     "lat": 50.0861636,
+     "lng": 14.4145454
+    },
+    {
+     "name": "Church of St. Salvator",
+     "category": "Church",
+     "address": "Klášterská 779, 110 00 Staré Město",
+     "lat": 50.0924917,
+     "lng": 14.424777599999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 1702796
+  },
+  "note": "Bazilika sv. Jiří",
+  "target": {
+   "title": "St. George's Basilica",
+   "local": "Bazilika sv. Jiří",
+   "cs": "",
+   "type": "Church",
+   "unnamed": false,
+   "lat": 50.09121625040541,
+   "lng": 14.402540119983197,
+   "sizeKm": 0,
+   "street": "Jiřská",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "St. George's Basilica": [
+    {
+     "name": "St. George's Basilica",
+     "category": "Church",
+     "address": "Hradčany, 119 08 Prague 1",
+     "lat": 50.091231099999995,
+     "lng": 14.402393799999999
+    }
+   ],
+   "Bazilika sv. Jiří": [
+    {
+     "name": "St. George's Basilica",
+     "category": "Church",
+     "address": "Hradčany, 119 08 Prague 1",
+     "lat": 50.091231099999995,
+     "lng": 14.402393799999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 1702846
+  },
+  "note": "Farní kostel sv. Tomáše",
+  "target": {
+   "title": "St Thomas' Church",
+   "local": "Farní kostel sv. Tomáše",
+   "cs": "",
+   "type": "Church",
+   "unnamed": false,
+   "lat": 50.0887052696376,
+   "lng": 14.4056271811095,
+   "sizeKm": 0,
+   "street": "Letenská",
+   "houseNumber": "22"
+  },
+  "candidates": {
+   "St Thomas' Church": [
+    {
+     "name": "St. Thomas Church",
+     "category": "Catholic church",
+     "address": "Josefská 28, 118 00 Malá Strana",
+     "lat": 50.0887459,
+     "lng": 14.405211999999999
+    }
+   ],
+   "Farní kostel sv. Tomáše": [
+    {
+     "name": "St. Thomas Church",
+     "category": "Catholic church",
+     "address": "Josefská 28, 118 00 Malá Strana",
+     "lat": 50.0887459,
+     "lng": 14.405211999999999
+    },
+    {
+     "name": "Římskokatolická farnost u katedrály sv. Víta, Václava a Vojtěcha Praha - Hradčany",
+     "category": "Religious organization",
+     "address": "Třetí nádvoří Pražského hradu 48, 119 00 Praha 1-Hradčany",
+     "lat": 50.090435199999995,
+     "lng": 14.4000586
+    },
+    {
+     "name": "Church of St. Salvator",
+     "category": "Catholic church",
+     "address": "Křižovnická 1040/4, 110 00 Staré Město",
+     "lat": 50.0861636,
+     "lng": 14.4145454
+    },
+    {
+     "name": "Farní kostel sv. Vojtěcha",
+     "category": "Catholic church",
+     "address": "U Meteoru 599, 180 00 Praha 8",
+     "lat": 50.108866199999994,
+     "lng": 14.4713883
+    },
+    {
+     "name": "Kostel Panny Marie Matky ustavičné pomoci a sv. Kajetána",
+     "category": "Catholic church",
+     "address": "Nerudova 247/22, 118 00 Malá Strana",
+     "lat": 50.0885903,
+     "lng": 14.3997739
+    },
+    {
+     "name": "Church of St. Thomas",
+     "category": "Catholic church",
+     "address": "Kostel, Moravské nám. 1, 602 00 Brno-střed",
+     "lat": 49.197964,
+     "lng": 16.6077924
+    },
+    {
+     "name": "Římskokatolická Farnost U Kostela Sv. Jiří Praha",
+     "category": null,
+     "address": "Platnéřská 191/6, 110 00 Josefov",
+     "lat": 50.0872749,
+     "lng": 14.4147702
+    },
+    {
+     "name": "Římskokatolická farnost u kostela Nejsvětější Trojice Praha - Košíře",
+     "category": "Catholic church",
+     "address": "Strahovské nádvoří 132, 118 00 Praha 1-Strahov",
+     "lat": 50.0861185,
+     "lng": 14.3887817
+    },
+    {
+     "name": "Church of Saint Adalbert",
+     "category": "Catholic church",
+     "address": "Vojtěšská 214, 110 00 Nové Město",
+     "lat": 50.078598,
+     "lng": 14.415186799999999
+    },
+    {
+     "name": "Kostel svatého Gotharda",
+     "category": "Catholic church",
+     "address": "Krupkovo nám. 32, 160 00 Praha 6-Bubeneč",
+     "lat": 50.104081099999995,
+     "lng": 14.408171099999999
+    },
+    {
+     "name": "Římskokatolická farnost u kostela sv. Jindřicha a sv. Kunhuty Praha-Nové Město",
+     "category": "Parish",
+     "address": "Jindřišská 973/30, 110 00 Nové Město",
+     "lat": 50.0848799,
+     "lng": 14.430377499999999
+    },
+    {
+     "name": "Church of Saint Bartholomew",
+     "category": "Catholic church",
+     "address": "Bartolomějská 291, 110 00 Staré Město",
+     "lat": 50.082947399999995,
+     "lng": 14.4173461
+    },
+    {
+     "name": "Kostel svatého Martina ve zdi",
+     "category": "Protestant church",
+     "address": "Martinská 8, 110 00 Staré Město",
+     "lat": 50.083129899999996,
+     "lng": 14.419846199999999
+    },
+    {
+     "name": "St. Voršily",
+     "category": "Catholic church",
+     "address": "Mikulandská 120/8, 110 00 Nové Město",
+     "lat": 50.0813329,
+     "lng": 14.415625799999999
+    },
+    {
+     "name": "Virgin Mary under Chain",
+     "category": "Catholic church",
+     "address": "Lázeňská 285, 118 00 Malá Strana",
+     "lat": 50.086548799999996,
+     "lng": 14.406517399999998
+    },
+    {
+     "name": "Church of Our Lady of the Snows",
+     "category": "Catholic church",
+     "address": "Jungmannovo nám. 753/18, 110 00 Nové Město",
+     "lat": 50.0829951,
+     "lng": 14.423577
+    },
+    {
+     "name": "Church of Our Lady Victorious and The Infant Jesus of Prague",
+     "category": "Catholic church",
+     "address": "Karmelitská 9, 118 00 Praha 1",
+     "lat": 50.0857287,
+     "lng": 14.4035505
+    },
+    {
+     "name": "Svatý Kosma a Damián",
+     "category": "Place of worship",
+     "address": "Vyšehradská 320, 128 00 Nové Město",
+     "lat": 50.0724508,
+     "lng": 14.416887899999999
+    },
+    {
+     "name": "Roman Catholic parish at the church of St. Gotthard",
+     "category": "Church",
+     "address": "Krupkovo nám. 32/6, 160 00 Praha 6-Bubeneč",
+     "lat": 50.1042224,
+     "lng": 14.408615999999999
+    },
+    {
+     "name": "Kaple svaté Máří Magdaleny",
+     "category": "Church",
+     "address": "nábř. E. Beneše 337, 118 00 Praha 1-Holešovice",
+     "lat": 50.093526,
+     "lng": 14.415951999999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "firm",
+   "id": 2004407
+  },
+  "note": "U Matěje Kotrby - Restaurace a Bar",
+  "target": {
+   "title": "U Matěje Kotrby - Restaurace a Bar",
+   "local": "",
+   "cs": "",
+   "type": "Restaurants",
+   "unnamed": false,
+   "lat": 50.0794641667,
+   "lng": 14.4166202778,
+   "sizeKm": 0,
+   "street": "Křemencova",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "U Matěje Kotrby - Restaurace a Bar": [
+    {
+     "name": "U Matěje Kotrby Restaurant and Bar",
+     "category": "Czech restaurant",
+     "address": "Křemencova 1738/17, 110 00 Nové Město",
+     "lat": 50.0793973,
+     "lng": 14.4166873
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "firm",
+   "id": 13371124
+  },
+  "note": "Max's Steakhouse",
+  "target": {
+   "title": "Max's Steakhouse",
+   "local": "",
+   "cs": "",
+   "type": "Restaurants",
+   "unnamed": false,
+   "lat": 50.0806225,
+   "lng": 14.4179172222,
+   "sizeKm": 0,
+   "street": "Ostrovní",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Max's Steakhouse": [
+    {
+     "name": "Max's Steakhouse",
+     "category": "Steak house",
+     "address": "Ostrovní 1447/26, 110 00 Nové Město",
+     "lat": 50.0805839,
+     "lng": 14.4179742
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "firm",
+   "id": 330234
+  },
+  "note": "KFC",
+  "target": {
+   "title": "KFC",
+   "local": "",
+   "cs": "",
+   "type": "Restaurants",
+   "unnamed": false,
+   "lat": 50.08793999,
+   "lng": 14.4183007071,
+   "sizeKm": 0,
+   "street": "Kaprova",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "KFC": [
+    {
+     "name": "KFC",
+     "category": "Fast food restaurant",
+     "address": "Kaprova 14, 110 00 Josefov",
+     "lat": 50.087900399999995,
+     "lng": 14.4183361
+    },
+    {
+     "name": "KFC",
+     "category": "Restaurant",
+     "address": "Národní 961, 110 00 Staré Město",
+     "lat": 50.0822868,
+     "lng": 14.4183104
+    },
+    {
+     "name": "KFC",
+     "category": "Restaurant",
+     "address": "Václavské nám. 56, 110 00 Nové Město",
+     "lat": 50.0800917,
+     "lng": 14.4286324
+    },
+    {
+     "name": "KFC",
+     "category": "Restaurant",
+     "address": "Náměstí Republiky 1, 110 00 Petrská čtvrť",
+     "lat": 50.089444199999996,
+     "lng": 14.429779799999999
+    },
+    {
+     "name": "KFC",
+     "category": "Restaurant",
+     "address": "Jugoslávská 8, 120 00 Nové Město",
+     "lat": 50.0752715,
+     "lng": 14.431634899999999
+    },
+    {
+     "name": "KFC Praha Václavské náměstí",
+     "category": "Fast food restaurant",
+     "address": "Václavské nám. 40, Praha 1, 110 00, 110 00 Praha 1",
+     "lat": 50.081407,
+     "lng": 14.426702599999999
+    },
+    {
+     "name": "KFC",
+     "category": "Fast food restaurant",
+     "address": "Plzeňská 2, 150 00 Praha 5-Smíchov",
+     "lat": 50.0722336,
+     "lng": 14.403748199999999
+    },
+    {
+     "name": "KFC Praha Bubny",
+     "category": "Fast food restaurant",
+     "address": "Nádraží, 170 00 Praha 7-Bubny",
+     "lat": 50.099464,
+     "lng": 14.4400783
+    },
+    {
+     "name": "KFC",
+     "category": "Restaurant",
+     "address": "Veletržní 24, 170 00 Praha 7-Holešovice",
+     "lat": 50.102192699999996,
+     "lng": 14.430150099999999
+    },
+    {
+     "name": "KFC",
+     "category": "Fast food restaurant",
+     "address": "Vítězné nám. 576, 160 00 Praha 6",
+     "lat": 50.099828099999996,
+     "lng": 14.396379
+    },
+    {
+     "name": "KFC",
+     "category": "Restaurant",
+     "address": "Na Poříčí 46, 110 00 Nové Město",
+     "lat": 50.090333699999995,
+     "lng": 14.4365755
+    },
+    {
+     "name": "KFC Praha Nový Smíchov",
+     "category": "Restaurant",
+     "address": "Plzeňská 8, 150 00 Praha 5-Smíchov",
+     "lat": 50.0729025,
+     "lng": 14.402093899999999
+    },
+    {
+     "name": "KFC Praha Quadrio",
+     "category": "Takeout restaurant",
+     "address": "Spálená 2121/22, 110 00 Nové Město",
+     "lat": 50.0814885,
+     "lng": 14.420006299999999
+    },
+    {
+     "name": "KFC",
+     "category": "Restaurant",
+     "address": "Evropská 686/3, 160 00 Praha 6",
+     "lat": 50.096847499999996,
+     "lng": 14.3544211
+    },
+    {
+     "name": "KFC",
+     "category": "Restaurant",
+     "address": "Vinohradská 151, 130 00 Praha 3-Žižkov",
+     "lat": 50.0782336,
+     "lng": 14.4616385
+    },
+    {
+     "name": "KFC D0 Jinočany DT",
+     "category": "Takeout restaurant",
+     "address": "Mezi Stromy 512, 252 25 Jinočany",
+     "lat": 50.0311161,
+     "lng": 14.2793149
+    },
+    {
+     "name": "KFC",
+     "category": "Restaurant",
+     "address": "Studentská 1709/131, 323 00 Plzeň 1",
+     "lat": 49.7739702,
+     "lng": 13.348663199999999
+    },
+    {
+     "name": "KFC D5 Shell DT",
+     "category": "Restaurant",
+     "address": "km D5, odpočívka D5, Borek 59, 337 01 Rokycany",
+     "lat": 49.7578056,
+     "lng": 13.617364199999999
+    },
+    {
+     "name": "KFC Praha Slivenec DT",
+     "category": "Fast food restaurant",
+     "address": "K Barrandovu 1231, 154 00 Slivenec",
+     "lat": 50.0199481,
+     "lng": 14.3477278
+    },
+    {
+     "name": "KFC Praha Kačerov DT",
+     "category": "Restaurant",
+     "address": "Ke Garážím 1557/4, 141 00 Praha 4",
+     "lat": 50.0406525,
+     "lng": 14.4671877
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "firm",
+   "id": 13100048
+  },
+  "note": "Café Louvre",
+  "target": {
+   "title": "Café Louvre",
+   "local": "",
+   "cs": "",
+   "type": "Restaurants",
+   "unnamed": false,
+   "lat": 50.0821005556,
+   "lng": 14.4187238889,
+   "sizeKm": 0,
+   "street": "Národní",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Café Louvre": [
+    {
+     "name": "Café Louvre",
+     "category": "Cafe",
+     "address": "Národní 22, 110 00 Nové Město",
+     "lat": 50.0820693,
+     "lng": 14.4186192
+    },
+    {
+     "name": "Gallery Cafe Louvre",
+     "category": "Function room facility",
+     "address": "Národní 22/110 00, 110 00 Nové Město",
+     "lat": 50.0820748,
+     "lng": 14.4186497
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "firm",
+   "id": 12707625
+  },
+  "note": "Brasileiro U Zelené žáby",
+  "target": {
+   "title": "Brasileiro U Zelené žáby",
+   "local": "",
+   "cs": "",
+   "type": "Restaurants",
+   "unnamed": false,
+   "lat": 50.0874194444,
+   "lng": 14.4193702778,
+   "sizeKm": 0,
+   "street": "U Radnice",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Brasileiro U Zelené žáby": [
+    {
+     "name": "Brasileiro U Zelené žáby",
+     "category": "Brazilian restaurant",
+     "address": "U Radnice 13/8, 110 00 Staré Město",
+     "lat": 50.087428599999996,
+     "lng": 14.4194418
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "firm",
+   "id": 13043215
+  },
+  "note": "Špejle Jindřišská",
+  "target": {
+   "title": "Špejle Jindřišská",
+   "local": "",
+   "cs": "",
+   "type": "Restaurants",
+   "unnamed": false,
+   "lat": 50.0837797222,
+   "lng": 14.4283736111,
+   "sizeKm": 0,
+   "street": "Jindřišská",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Špejle Jindřišská": [
+    {
+     "name": "Špejle Jindřišská",
+     "category": "Bistro",
+     "address": "Jindřišská 937/16, 110 00 Nové Město",
+     "lat": 50.0837854,
+     "lng": 14.4283795
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 1979187
+  },
+  "note": "Vyhlídka Panny Marie z exilu",
+  "target": {
+   "title": "Vyhlídka Panny Marie z exilu",
+   "local": "",
+   "cs": "",
+   "type": "Scenic viewpoint",
+   "unnamed": false,
+   "lat": 50.08561309232337,
+   "lng": 14.391069095581766,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Vyhlídka Panny Marie z exilu": [
+    {
+     "name": "Our Lady of Exile",
+     "category": "Monument",
+     "address": "Strahovské nádvoří, 118 00 Praha 1",
+     "lat": 50.0856168,
+     "lng": 14.3910389
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 2259769
+  },
+  "note": "Vyhlídkové místo Strahov",
+  "target": {
+   "title": "Vyhlídkové místo Strahov",
+   "local": "",
+   "cs": "",
+   "type": "Scenic viewpoint",
+   "unnamed": false,
+   "lat": 50.0779314525,
+   "lng": 14.3899415787,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Vyhlídkové místo Strahov": [
+    {
+     "name": "Lookout with Vineyard",
+     "category": "Scenic spot",
+     "address": "Strahovské nádvoří, Strahov, 118 00 Praha 1-Hradčany-Praha 1",
+     "lat": 50.087027299999995,
+     "lng": 14.3903336
+    },
+    {
+     "name": "Vyhlídka Strahov",
+     "category": "Park",
+     "address": "Šermířská 2385, 169 00 Praha 6-Břevnov",
+     "lat": 50.078297799999994,
+     "lng": 14.3928318
+    },
+    {
+     "name": "Ventilation tower Strahov tunnel",
+     "category": "Tourist attraction",
+     "address": "169 00 Prague 6",
+     "lat": 50.0782089,
+     "lng": 14.389552499999999
+    },
+    {
+     "name": "Vyhlídková terasa (Vyhlídka)",
+     "category": "Tourist attraction",
+     "address": "Petřínské sady 242, 150 00 Praha 5-Smíchov",
+     "lat": 50.080215499999994,
+     "lng": 14.4010521
+    },
+    {
+     "name": "Vyhlídka",
+     "category": "Scenic spot",
+     "address": "Petřín, 118 00 Praha 1",
+     "lat": 50.0820911,
+     "lng": 14.397683899999999
+    },
+    {
+     "name": "Vyhlídka - Střelecký Ostrov",
+     "category": "Scenic spot",
+     "address": "U Sovových mlýnů 503/2, 118 00 Praha 1-Malá Strana",
+     "lat": 50.083315899999995,
+     "lng": 14.409934199999999
+    },
+    {
+     "name": "Vyhlidka u jezírka",
+     "category": "Scenic spot",
+     "address": "Petrin, 150 00 Prague 5",
+     "lat": 50.0794758,
+     "lng": 14.3988801
+    },
+    {
+     "name": "Vyhlídka pod Petřínem",
+     "category": "Tourist attraction",
+     "address": "Lobkovická zahrada, 118 00 Praha 1",
+     "lat": 50.085484,
+     "lng": 14.3987394
+    },
+    {
+     "name": "Strahov Monastery",
+     "category": "Tourist attraction",
+     "address": "Strahovské nádvoří 1/132, 118 00 Praha 1-Strahov",
+     "lat": 50.0861478,
+     "lng": 14.389251499999999
+    },
+    {
+     "name": "Vyhlídkové místo",
+     "category": "Scenic spot",
+     "address": "Unnamed Road, Praha 5",
+     "lat": 50.047725,
+     "lng": 14.4038358
+    },
+    {
+     "name": "Great Strahov Stadium",
+     "category": "Tourist attraction",
+     "address": "Vaníčkova 100/6, 169 00 Praha 6-Strahov",
+     "lat": 50.0804993,
+     "lng": 14.387747
+    },
+    {
+     "name": "Prospect at Hanavský Pavilon",
+     "category": "Tourist attraction",
+     "address": "Letenské sady 173, 170 00 Praha 7-Letná",
+     "lat": 50.093548899999995,
+     "lng": 14.412692
+    },
+    {
+     "name": "Vyhlídka Na Opyši",
+     "category": "Observation deck",
+     "address": "Jiřská, 119 00 Malá Strana",
+     "lat": 50.091667,
+     "lng": 14.405759699999999
+    },
+    {
+     "name": "Vyhlídkové místo",
+     "category": "Scenic spot",
+     "address": "152 00 Prague 5",
+     "lat": 50.0435036,
+     "lng": 14.3845941
+    },
+    {
+     "name": "Petrin Tower",
+     "category": "Tourist attraction",
+     "address": "Petřínské sady 633, 118 00 Praha 1-Malá Strana",
+     "lat": 50.083527,
+     "lng": 14.3950836
+    },
+    {
+     "name": "Petrin Hill",
+     "category": "Tourist attraction",
+     "address": "Petřínské sady 1, 118 00 Praha 1-Strahov",
+     "lat": 50.0815434,
+     "lng": 14.3969205
+    },
+    {
+     "name": "Velká strahovská zahrada",
+     "category": "Garden",
+     "address": "Strahovské nádvoří 118 00, 118 00 Praha 1-Hradčany",
+     "lat": 50.0865655,
+     "lng": 14.3922183
+    },
+    {
+     "name": "Dobeška viewpoint",
+     "category": "Tourist attraction",
+     "address": "U Pražských lomů, 147 00 Praha 4",
+     "lat": 50.042441499999995,
+     "lng": 14.413662899999999
+    },
+    {
+     "name": "Lavičky a vyhlídka",
+     "category": "Park",
+     "address": "Petrin, 150 00 Prague 5",
+     "lat": 50.079865299999994,
+     "lng": 14.401646399999999
+    },
+    {
+     "name": "Vyhlídkové místo",
+     "category": "Hiking area",
+     "address": "Unnamed Road,152 00, 152 00 Praha 5",
+     "lat": 50.0401837,
+     "lng": 14.3553754
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 2343366
+  },
+  "note": "Vyhlídka s vinicí",
+  "target": {
+   "title": "Vyhlídka s vinicí",
+   "local": "",
+   "cs": "",
+   "type": "Scenic viewpoint",
+   "unnamed": false,
+   "lat": 50.086999767797224,
+   "lng": 14.390308120346106,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Vyhlídka s vinicí": [
+    {
+     "name": "Lookout with Vineyard",
+     "category": "Scenic spot",
+     "address": "Strahovské nádvoří, Strahov, 118 00 Praha 1-Hradčany-Praha 1",
+     "lat": 50.087027299999995,
+     "lng": 14.3903336
+    },
+    {
+     "name": "Vinice Lookout",
+     "category": "Tourist attraction",
+     "address": "250 82 Úvaly",
+     "lat": 50.077798099999995,
+     "lng": 14.7303406
+    },
+    {
+     "name": "Vyhlídka",
+     "category": "Scenic spot",
+     "address": "Petřín, 118 00 Praha 1",
+     "lat": 50.0820911,
+     "lng": 14.397683899999999
+    },
+    {
+     "name": "Vyhlídková terasa (Vyhlídka)",
+     "category": "Observation deck",
+     "address": "Petřínské sady 242, 150 00 Praha 5-Smíchov",
+     "lat": 50.080215499999994,
+     "lng": 14.4010521
+    },
+    {
+     "name": "Hřeben Dívčích hradů",
+     "category": "Observation deck",
+     "address": "152 00 Prague 5",
+     "lat": 50.0464638,
+     "lng": 14.3973683
+    },
+    {
+     "name": "Vyhlídka Grébovka",
+     "category": "Scenic spot",
+     "address": "Havlíčkovy sady 58, 120 00 Praha 2-Vinohrady",
+     "lat": 50.069212199999996,
+     "lng": 14.4454658
+    },
+    {
+     "name": "Dobeška viewpoint",
+     "category": "Vista point",
+     "address": "U Pražských lomů, 147 00 Praha 4",
+     "lat": 50.042441499999995,
+     "lng": 14.413662899999999
+    },
+    {
+     "name": "Vyhlídka Havránka",
+     "category": "Scenic spot",
+     "address": "Pod Havránkou 137, 171 00 Praha-Troja",
+     "lat": 50.1197637,
+     "lng": 14.4219882
+    },
+    {
+     "name": "Vinice sv. Kláry - Vonná stezka",
+     "category": "Tourist attraction",
+     "address": "171 00 Troja",
+     "lat": 50.1177247,
+     "lng": 14.4136373
+    },
+    {
+     "name": "Modřanské výhledy",
+     "category": "Scenic spot",
+     "address": "28, Nad Vinicí 750, Modřany, 143 00 Praha 12",
+     "lat": 50.0118291,
+     "lng": 14.4041956
+    },
+    {
+     "name": "Vyhlídka Strahov",
+     "category": "Park",
+     "address": "Šermířská 2385, 169 00 Praha 6-Břevnov",
+     "lat": 50.078297799999994,
+     "lng": 14.3928318
+    },
+    {
+     "name": "Rozhledna Skulptura",
+     "category": "Scenic spot",
+     "address": "Praha-Troja 147, 171 00 Praha",
+     "lat": 50.1207305,
+     "lng": 14.4167122
+    },
+    {
+     "name": "Zavadilka",
+     "category": "Observation deck",
+     "address": "Na Špitálce 160 00, 160 00 Praha 6",
+     "lat": 50.1104749,
+     "lng": 14.3809949
+    },
+    {
+     "name": "Prosecká vyhlídka",
+     "category": "Observation deck",
+     "address": "38, Na Vyhlídce 395, Prosek, 190 00 Praha 9",
+     "lat": 50.116977,
+     "lng": 14.4884726
+    },
+    {
+     "name": "Zámky viewpoint",
+     "category": "Scenic spot",
+     "address": "181 00 Prague 8",
+     "lat": 50.143981499999995,
+     "lng": 14.4002131
+    },
+    {
+     "name": "Vyhlídka Švábiny",
+     "category": "Vista point",
+     "address": "312 00 Pilsen 4",
+     "lat": 49.7436891,
+     "lng": 13.4288422
+    },
+    {
+     "name": "Vyhlídka na Vinici",
+     "category": "Hiking area",
+     "address": "10166, 250 82 Úvaly",
+     "lat": 50.0788404,
+     "lng": 14.7380947
+    },
+    {
+     "name": "The Vrtba Garden",
+     "category": "Historical landmark",
+     "address": "Karmelitská 25, 118 00 Malá Strana",
+     "lat": 50.086644,
+     "lng": 14.402878399999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 1979228
+  },
+  "note": "Vyhlídka",
+  "target": {
+   "title": "Scenic viewpoint",
+   "local": "",
+   "cs": "Vyhlídka",
+   "type": "Scenic viewpoint",
+   "unnamed": true,
+   "lat": 50.08005354737858,
+   "lng": 14.40097078483039,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Scenic viewpoint": [
+    {
+     "name": "Vyhlídka - Střelecký Ostrov",
+     "category": "Scenic spot",
+     "address": "U Sovových mlýnů 503/2, 118 00 Praha 1-Malá Strana",
+     "lat": 50.083315899999995,
+     "lng": 14.409934199999999
+    },
+    {
+     "name": "Lookout with Vineyard",
+     "category": "Scenic spot",
+     "address": "Strahovské nádvoří, Strahov, 118 00 Praha 1-Hradčany-Praha 1",
+     "lat": 50.087027299999995,
+     "lng": 14.3903336
+    },
+    {
+     "name": "Vyhlídka",
+     "category": "Scenic spot",
+     "address": "Petřín, 118 00 Praha 1",
+     "lat": 50.0820911,
+     "lng": 14.397683899999999
+    },
+    {
+     "name": "Prague View Point",
+     "category": "Scenic spot",
+     "address": "Na Opyši 3, 119 00 Praha 1-Hradčany",
+     "lat": 50.091875099999996,
+     "lng": 14.4059058
+    },
+    {
+     "name": "Charles Bridge Viewpoint",
+     "category": "Scenic spot",
+     "address": "Smetanovo nábř. 331, 110 00 Staré Město",
+     "lat": 50.0835156,
+     "lng": 14.4131281
+    },
+    {
+     "name": "View point",
+     "category": "Scenic spot",
+     "address": "Mánesův most 1, 110 00 Staré Město",
+     "lat": 50.0897399,
+     "lng": 14.4142812
+    },
+    {
+     "name": "Vltava Castle viewpoint",
+     "category": "Tourist attraction",
+     "address": "Alšovo nábř. 110/00, 110 00 Staré Město",
+     "lat": 50.087924799999996,
+     "lng": 14.4139982
+    },
+    {
+     "name": "Lesser Town Bridge Tower",
+     "category": "Scenic spot",
+     "address": "57, Malá Strana, 118 00 Praha",
+     "lat": 50.0873231,
+     "lng": 14.406859899999999
+    },
+    {
+     "name": "Vyhlídka Sacré Coeur",
+     "category": "Scenic spot",
+     "address": "Park Sacré Coeur, Kartouzská 10, 150 00 Praha 5-Smíchov",
+     "lat": 50.0732587,
+     "lng": 14.3995727
+    },
+    {
+     "name": "St Nicholas Bell Tower",
+     "category": "Scenic spot",
+     "address": "Malostranské nám. 556/29, 110 00 Malá Strana",
+     "lat": 50.0879517,
+     "lng": 14.4036458
+    },
+    {
+     "name": "Masarykova vyhlídka",
+     "category": "Tourist attraction",
+     "address": "Královská obora, 118 00 Praha 1-Hradčany",
+     "lat": 50.091632999999995,
+     "lng": 14.395118
+    },
+    {
+     "name": "Viewpoint Chotkovy sady",
+     "category": "Observation deck",
+     "address": "Letná, 118 00 Prague 1",
+     "lat": 50.093697299999995,
+     "lng": 14.408889499999999
+    },
+    {
+     "name": "Viewpoint",
+     "category": "Park",
+     "address": "Petrin, 169 00 Prague 6",
+     "lat": 50.0799648,
+     "lng": 14.3925127
+    },
+    {
+     "name": "Petrin Hill",
+     "category": "Tourist attraction",
+     "address": "Petřínské sady 1, 118 00 Praha 1-Strahov",
+     "lat": 50.0815434,
+     "lng": 14.3969205
+    },
+    {
+     "name": "Petrin Tower",
+     "category": "Tourist attraction",
+     "address": "Petřínské sady 633, 118 00 Praha 1-Malá Strana",
+     "lat": 50.083527,
+     "lng": 14.3950836
+    },
+    {
+     "name": "Old Town Bridge Tower",
+     "category": "Scenic spot",
+     "address": "Karlův most, 110 00 Praha 1",
+     "lat": 50.0862306,
+     "lng": 14.4136141
+    },
+    {
+     "name": "Vyhlídka na Letné",
+     "category": "Observation deck",
+     "address": "nábř. E. Beneše 1550, 118 00 Praha 7-Holešovice",
+     "lat": 50.093885099999994,
+     "lng": 14.4140719
+    },
+    {
+     "name": "Letná Viewpoint",
+     "category": "Observation deck",
+     "address": "Letenské sady 170 00, 170 00 Praha 7-Holešovice",
+     "lat": 50.0958536,
+     "lng": 14.4254257
+    },
+    {
+     "name": "Kinsky Garden",
+     "category": "Tourist attraction",
+     "address": "Petrin, 150 00 Prague 5",
+     "lat": 50.079558,
+     "lng": 14.398720299999999
+    },
+    {
+     "name": "Staré Purkrabství",
+     "category": "Tourist attraction",
+     "address": "Vyšehrad 161, 128 00 Praha 2",
+     "lat": 50.0629844,
+     "lng": 14.4173952
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 1979192
+  },
+  "note": "Výhled",
+  "target": {
+   "title": "Scenic viewpoint",
+   "local": "",
+   "cs": "Výhled",
+   "type": "Scenic viewpoint",
+   "unnamed": true,
+   "lat": 50.0868841941,
+   "lng": 14.3905750166,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Scenic viewpoint": [
+    {
+     "name": "Lookout with Vineyard",
+     "category": "Scenic spot",
+     "address": "Strahovské nádvoří, Strahov, 118 00 Praha 1-Hradčany-Praha 1",
+     "lat": 50.087027299999995,
+     "lng": 14.3903336
+    },
+    {
+     "name": "Vyhlídka - Střelecký Ostrov",
+     "category": "Scenic spot",
+     "address": "U Sovových mlýnů 503/2, 118 00 Praha 1-Malá Strana",
+     "lat": 50.083315899999995,
+     "lng": 14.409934199999999
+    },
+    {
+     "name": "Prague View Point",
+     "category": "Scenic spot",
+     "address": "Na Opyši 3, 119 00 Praha 1-Hradčany",
+     "lat": 50.091875099999996,
+     "lng": 14.4059058
+    },
+    {
+     "name": "Masarykova vyhlídka",
+     "category": "Tourist attraction",
+     "address": "Královská obora, 118 00 Praha 1-Hradčany",
+     "lat": 50.091632999999995,
+     "lng": 14.395118
+    },
+    {
+     "name": "Vyhlídka",
+     "category": "Scenic spot",
+     "address": "Petřín, 118 00 Praha 1",
+     "lat": 50.0820911,
+     "lng": 14.397683899999999
+    },
+    {
+     "name": "View point",
+     "category": "Scenic spot",
+     "address": "Mánesův most 1, 110 00 Staré Město",
+     "lat": 50.0897399,
+     "lng": 14.4142812
+    },
+    {
+     "name": "Charles Bridge Viewpoint",
+     "category": "Scenic spot",
+     "address": "Smetanovo nábř. 331, 110 00 Staré Město",
+     "lat": 50.0835156,
+     "lng": 14.4131281
+    },
+    {
+     "name": "Vltava Castle viewpoint",
+     "category": "Tourist attraction",
+     "address": "Alšovo nábř. 110/00, 110 00 Staré Město",
+     "lat": 50.087924799999996,
+     "lng": 14.4139982
+    },
+    {
+     "name": "Viewpoint Chotkovy sady",
+     "category": "Observation deck",
+     "address": "Letná, 118 00 Prague 1",
+     "lat": 50.093697299999995,
+     "lng": 14.408889499999999
+    },
+    {
+     "name": "St Nicholas Bell Tower",
+     "category": "Scenic spot",
+     "address": "Malostranské nám. 556/29, 110 00 Malá Strana",
+     "lat": 50.0879517,
+     "lng": 14.4036458
+    },
+    {
+     "name": "Petrin Tower",
+     "category": "Tourist attraction",
+     "address": "Petřínské sady 633, 118 00 Praha 1-Malá Strana",
+     "lat": 50.083527,
+     "lng": 14.3950836
+    },
+    {
+     "name": "Lesser Town Bridge Tower",
+     "category": "Scenic spot",
+     "address": "57, Malá Strana, 118 00 Praha",
+     "lat": 50.0873231,
+     "lng": 14.406859899999999
+    },
+    {
+     "name": "Vyhlídka na Letné",
+     "category": "Observation deck",
+     "address": "nábř. E. Beneše 1550, 118 00 Praha 7-Holešovice",
+     "lat": 50.093885099999994,
+     "lng": 14.4140719
+    },
+    {
+     "name": "Plečnikova Vyhlídka",
+     "category": "Observation deck",
+     "address": "Thunovská 180, 118 00 Malá Strana",
+     "lat": 50.0899079,
+     "lng": 14.401848699999999
+    },
+    {
+     "name": "Vyhlídka Sacré Coeur",
+     "category": "Scenic spot",
+     "address": "Park Sacré Coeur, Kartouzská 10, 150 00 Praha 5-Smíchov",
+     "lat": 50.0732587,
+     "lng": 14.3995727
+    },
+    {
+     "name": "Viewpoint",
+     "category": "Park",
+     "address": "Petrin, 169 00 Prague 6",
+     "lat": 50.0799648,
+     "lng": 14.3925127
+    },
+    {
+     "name": "Petrin Hill",
+     "category": "Tourist attraction",
+     "address": "Petřínské sady 1, 118 00 Praha 1-Strahov",
+     "lat": 50.0815434,
+     "lng": 14.3969205
+    },
+    {
+     "name": "Old Town Bridge Tower",
+     "category": "Scenic spot",
+     "address": "Karlův most, 110 00 Praha 1",
+     "lat": 50.0862306,
+     "lng": 14.4136141
+    },
+    {
+     "name": "Letná Viewpoint",
+     "category": "Observation deck",
+     "address": "Letenské sady 170 00, 170 00 Praha 7-Holešovice",
+     "lat": 50.0958536,
+     "lng": 14.4254257
+    },
+    {
+     "name": "Prag Aussichtspunkt",
+     "category": "Scenic spot",
+     "address": "Letenský profil, nábř. E. Beneše, 170 00 Praha 7-Letná",
+     "lat": 50.0939305,
+     "lng": 14.4141666
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 2609291
+  },
+  "note": "Vyhlídka Vrtbovská zahrada",
+  "target": {
+   "title": "Vyhlídka Vrtbovská zahrada",
+   "local": "",
+   "cs": "",
+   "type": "Scenic viewpoint",
+   "unnamed": false,
+   "lat": 50.08631503702005,
+   "lng": 14.402052376092115,
+   "sizeKm": 0,
+   "street": "",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Vyhlídka Vrtbovská zahrada": [
+    {
+     "name": "The Vrtba Garden",
+     "category": "Historical landmark",
+     "address": "Karmelitská 25, 118 00 Malá Strana",
+     "lat": 50.086644,
+     "lng": 14.402878399999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "osm",
+   "id": 127606554
+  },
+  "note": "Rozhledna (user bug)",
+  "target": {
+   "title": "Observation tower, lookout tower",
+   "local": "",
+   "cs": "Rozhledna",
+   "type": "Observation tower, lookout tower",
+   "unnamed": true,
+   "lat": 47.75740882160422,
+   "lng": 13.064425497291662,
+   "sizeKm": 0.008522044294817305,
+   "street": "Hellbrunner Straße",
+   "houseNumber": "60"
+  },
+  "candidates": {
+   "Observation tower, lookout tower": [
+    {
+     "name": "Goethe's Lookout Tower",
+     "category": "Observation deck",
+     "address": "Goethova vyhlídka 244/2, 360 01 Karlovy Vary 1",
+     "lat": 50.2240429,
+     "lng": 12.9031778
+    }
+   ]
+  },
+  "expect": "TODO"
+ },
+ {
+  "ref": {
+   "source": "base",
+   "id": 2590670
+  },
+  "note": "Zlatá ulička ticket office",
+  "target": {
+   "title": "Prodej vstupenek Pražský hrad – Zlatá ulička",
+   "local": "",
+   "cs": "",
+   "type": "Ticket sales",
+   "unnamed": false,
+   "lat": 50.09181868368938,
+   "lng": 14.403750579804182,
+   "sizeKm": 0,
+   "street": "Golden Lane",
+   "houseNumber": ""
+  },
+  "candidates": {
+   "Prodej vstupenek Pražský hrad – Zlatá ulička": [
+    {
+     "name": "Golden Lane",
+     "category": "Historical landmark",
+     "address": "Pražský hrad Hrad III, nádvoří, 119 00 Praha 1",
+     "lat": 50.092049499999995,
+     "lng": 14.4040813
+    },
+    {
+     "name": "Ticketportal CZ (PLG Czech Republic, s.r.o.)",
+     "category": "Event ticket seller",
+     "address": "Italská 2581/67, 120 00 Praha 2-Vinohrady",
+     "lat": 50.0844648,
+     "lng": 14.4396417
+    },
+    {
+     "name": "Prague Castle",
+     "category": "Castle",
+     "address": "Hradčany, 119 08 Prague 1",
+     "lat": 50.0910966,
+     "lng": 14.4016165
+    },
+    {
+     "name": "Church of St. Rochus",
+     "category": "Historical landmark",
+     "address": "Strahovské nádvoří 136, 118 00 Praha 1-Hradčany",
+     "lat": 50.0866548,
+     "lng": 14.387912499999999
+    },
+    {
+     "name": "Prague Castle Riding School",
+     "category": "Tourist attraction",
+     "address": "U Prašného mostu 3, 118 00 Praha 1-Hradčany",
+     "lat": 50.092354,
+     "lng": 14.398242999999999
+    },
+    {
+     "name": "Prague Ticket Shop",
+     "category": "Event ticket seller",
+     "address": "Staroměstské nám. 604/14, 110 00 Staré Město",
+     "lat": 50.0875753,
+     "lng": 14.4220086
+    },
+    {
+     "name": "Prague Music",
+     "category": "Event ticket seller",
+     "address": "Municipal house, Náměstí Republiky 1090/5, 111 21 Staré Město",
+     "lat": 50.0876661,
+     "lng": 14.42816
+    },
+    {
+     "name": "Swapper s.r.o.",
+     "category": "Event ticket seller",
+     "address": "Školská 660/3, 110 00 Nové Město",
+     "lat": 50.077768299999995,
+     "lng": 14.4239848
+    },
+    {
+     "name": "Dvořákova Praha",
+     "category": "Event ticket seller",
+     "address": "Maiselova 25/4, 110 00, Malá Strana, 118 00 Praha 1",
+     "lat": 50.086112899999996,
+     "lng": 14.4043418
+    },
+    {
+     "name": "Ticketmaster Česká Republika, a.s.",
+     "category": "Event ticket seller",
+     "address": "Jungmannova 26/15, 110 00 Nové Město",
+     "lat": 50.080684,
+     "lng": 14.4222839
+    },
+    {
+     "name": "GoOut (PLG Czech Republic, s.r.o.)",
+     "category": "Event ticket seller",
+     "address": "Italská 2581/67, 120 00 Praha 2-Vinohrady",
+     "lat": 50.0840938,
+     "lng": 14.439893
+    },
+    {
+     "name": "White Tower | Prague",
+     "category": "Historical landmark",
+     "address": "Zlatá ulička u Daliborky 28, 119 00 Praha 1-Hradčany",
+     "lat": 50.091975899999994,
+     "lng": 14.4033558
+    },
+    {
+     "name": "Imperial Stables",
+     "category": "Historical landmark",
+     "address": "Druhé nádvoří Pražského hradu, 119 00 Praha 1-Hradčany",
+     "lat": 50.0907554,
+     "lng": 14.3988456
+    },
+    {
+     "name": "Prague Nightlife Ticket",
+     "category": "Event ticket seller",
+     "address": "Týnská 4, 110 00 Staré Město",
+     "lat": 50.0880296,
+     "lng": 14.423108
+    },
+    {
+     "name": "Old Royal Palace",
+     "category": "Historical landmark",
+     "address": "Třetí nádvoří Pražského hradu 48, 119 00 Praha 1-Hradčany",
+     "lat": 50.0906905,
+     "lng": 14.401145999999999
+    },
+    {
+     "name": "ColosseumTicket",
+     "category": "Event ticket seller",
+     "address": "Radlická 150 00/3301, 5 Praha 5",
+     "lat": 50.0633584,
+     "lng": 14.4043923
+    },
+    {
+     "name": "Story of Prague Castle",
+     "category": "Tourist attraction",
+     "address": "nám. U Svatého Jiří, 119 00 Praha 1-Hradčany",
+     "lat": 50.0907481,
+     "lng": 14.401836999999999
+    },
+    {
+     "name": "Zlatá Edice",
+     "category": "Event ticket seller",
+     "address": "Jungmannova 25, 110 00 Nové Město",
+     "lat": 50.080531699999995,
+     "lng": 14.4221981
+    },
+    {
+     "name": "Kunsthalle Praha",
+     "category": "Tourist attraction",
+     "address": "Klárov 1/5, 118 00 Malá Strana",
+     "lat": 50.0923112,
+     "lng": 14.4095655
+    },
+    {
+     "name": "St. George's Basilica",
+     "category": "Historical landmark",
+     "address": "Hradčany, 119 08 Prague 1",
+     "lat": 50.091231099999995,
+     "lng": 14.402393799999999
+    }
+   ]
+  },
+  "expect": "TODO"
+ }
+]
