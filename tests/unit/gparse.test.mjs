@@ -97,9 +97,9 @@ test('normalizePlace: place without reviews/photos → empty arrays, no throw', 
 test('matchPlace: near similar name beats far exact name; the far one alone is no match', () => {
   const far = { name: 'Café Slavia', lat: 50.2, lng: 14.9 };
   const near = { name: 'Kavárna Slavia', lat: 50.0815, lng: 14.4134 };
-  assert.equal(G.matchPlace([far, near], { name: 'Kavárna Slavia', lat: 50.0816, lng: 14.4135 }).place.name, 'Kavárna Slavia');
-  assert.equal(G.matchPlace([far, { ...near, name: 'Slavia' }], { name: 'Café Slavia', lat: 50.0816, lng: 14.4135 }).place.name, 'Slavia');
-  assert.equal(G.matchPlace([far], { name: 'Café Slavia', lat: 50.0816, lng: 14.4135 }), null);
+  assert.equal(G.matchPlace([far, near], { title: 'Kavárna Slavia', lat: 50.0816, lng: 14.4135 }).place.name, 'Kavárna Slavia');
+  assert.equal(G.matchPlace([far, { ...near, name: 'Slavia' }], { title: 'Café Slavia', lat: 50.0816, lng: 14.4135 }).place.name, 'Slavia');
+  assert.equal(G.matchPlace([far], { title: 'Café Slavia', lat: 50.0816, lng: 14.4135 }), null);
 });
 
 test('photoUrl appends size suffix', () => {
@@ -133,6 +133,7 @@ test('normalizePlace: website and phone from the Pražský hrad place', () => {
 test('hostOf strips www, path and tracking params; phoneKey keeps the last 9 digits', () => {
   assert.equal(G.hostOf('https://www.zoopraha.cz?utm_source=x'), 'zoopraha.cz');
   assert.equal(G.hostOf('nonsense'), '');
+  assert.equal(G.hostOf('www.Example.com/page?utm_source=mapy.com'), 'example.com', 'mapy.com may leave out the scheme');
   assert.equal(G.phoneKey('+420 224 372 423'), G.phoneKey('224372423'));
   assert.equal(G.phoneKey('+420 224 372 423'), '224372423');
 });

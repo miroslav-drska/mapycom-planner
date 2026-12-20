@@ -105,4 +105,4 @@
 ## Notes (filled during execution)
 
 - Baseline accuracy (Task 2, current matchPlace, re-recorded golden set; expect items are names or `{ name, maxKm }`): 96/102 correct, 3 wrong-place (Rupertinum → "220GRAD Rupertinum" café; Wasserspiele Hellbrunn → Hellbrunn Palace; Linden in Freisaal → Schloss Freisaal), 3 missed (2 unnamed viewpoints labelled to a pin on the point; Zlatá ulička ticket office → Golden Lane). Todo invariants for Task 3: queries 3+4 alone match 48 candidates outside expect; cross-match test (city word counts as a name word).
-- After: …
+- After (Task 3, contact evidence + aliases + query kinds + kinds of place): 99/102 correct, 0 wrong-place, 3 missed (the same 2 unnamed viewpoints and Zlatá ulička ticket office → Golden Lane). Rupertinum now → "Museum der Moderne Salzburg" (website + same address); Wasserspiele Hellbrunn and Linden in Freisaal → no match. Both Task 3 invariants pass (queries 3+4 alone: 0 matches outside expect; no cross-place matches).

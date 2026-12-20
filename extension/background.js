@@ -76,9 +76,9 @@ async function fetchPlaceNow({ target, isStale }) {
   const stopIfStale = () => { if (isStale()) throw new LookupError('stale'); };
   const seen = [];
   const matches = [];
-  for (const { q, zoom } of GParse.lookupQueries(target)) {
+  for (const { q, zoom, kind } of GParse.lookupQueries(target)) {
     const places = await searchPlaces(q, target.lat, target.lng, lang, stopIfStale, zoom);
-    const match = GParse.matchPlace(places, target);
+    const match = GParse.matchPlace(places, target, kind);
     matches.push(match);
     seen.push(...places);
     if (GParse.settled(match, target)) break; // else the next query may find a closer, better match

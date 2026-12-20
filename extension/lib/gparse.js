@@ -126,9 +126,25 @@
     };
   }
 
-  /** Registrable-ish host: lowercase, no www., no path or tracking params; '' if not a URL. */
+  /**
+   * Registrable-ish host: lowercase, no www., no path or tracking params; '' if not a URL.
+   * mapy.com sometimes gives a bare "example.com/page": read as https.
+   */
   function hostOf(url) {
-    try { return new URL(String(url)).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; }
+    const u = toUrl(url);
+    return u ? u.hostname.toLowerCase().replace(/^www\./, '') : '';
+  }
+
+  function toUrl(url) {
+    let s = String(url || '').trim();
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(s) && /^[\w-]+(\.[\w-]+)+(?:[/?#:]|$)/.test(s)) s = `https://${s}`;
+    try { return new URL(s); } catch { return null; }
+  }
+
+  /** The page within the site, lowercase, without a trailing slash or index file ('' for the home page). */
+  function pathOf(url) {
+    const u = toUrl(url);
+    return u ? decodeURIComponent(u.pathname).toLowerCase().replace(/\/(?:index\.\w+)?$/, '') : '';
   }
 
   /** Last 9 digits of a phone number, so +420 224 372 423 equals 224372423. */
@@ -161,80 +177,219 @@
 
   // ---------- matching a Google result to the mapy.com place ----------
   // Better nothing than a wrong place. A Google candidate is the mapy.com place when it is near the
-  // mapy.com point (how near depends on the place's size) and either
-  //   - its name has the words that name the place (in English, the local language or Czech), or
-  //   - it is at the same street address, or
-  //   - it is the one place Google found right on the point (≤ 50 m, nothing else nearby).
+  // mapy.com point (how near depends on the place's size), its name does not say it is another kind of place
+  // or something inside the place ("Café Sacher" in Hotel Sacher), and either
+  //   - it has the place's website or phone (unless other candidates share them), or
+  //   - its name has the words that name the place (English, local, Czech names and aliases; not the city), or
+  //   - it is Google's single answer to the name, close by, or
+  //   - it is at the same street address and of the same kind, or
+  //   - it is the one place Google found right on the point (≤ 50 m, nothing else nearby), sharing a name word.
+  // Address and point searches find neighbours, so their results need the whole name, a contact or the address.
 
   const STOP = new Set(['sv', 'sva', 'svate', 'svateho', 'svaty', 'svata', 'svatej', 'st', 'saint', 'and', 'the', 'of',
     'na', 'nad', 'pod', 've', 'do', 'ze', 'pri', 'der', 'die', 'das', 'am', 'im', 'an', 'bei', 'von', 'zum', 'zur', 'in',
-    'at', 'on', 'au', 'de', 'la', 'le', 'du', 'des', 'di', 'del', 'und', 'et']);
-  /** Words that say what kind of place it is, not which one (English, German, Czech). */
-  const GENERIC = new Set(`
-    church chapel cathedral basilica abbey monastery convent friary castle palace chateau fortress fort tower
-    lookout observation viewpoint museum gallery theatre theater opera hall hotel hostel inn guesthouse
-    restaurant cafe coffee bar pub bistro brewery winery station airport park garden gardens square street
-    bridge gate monument memorial statue fountain lake pond reservoir river mountain hill peak cave zoo
-    school university hospital pharmacy shop store market stadium arena pool spa beach center centre house
-    building ruins ruin cemetery
-    kirche kapelle dom munster kloster stift abtei burg schloss festung turm aussichtsturm aussichtswarte
-    museum galerie theater hotel gasthof gasthaus pension wirtshaus cafe konditorei brauerei bahnhof
-    hauptbahnhof flughafen park garten platz strasse brucke tor denkmal brunnen see teich berg hohle schule
-    universitat apotheke stadion bad haus friedhof
-    kostel kaple chram katedrala bazilika klaster opatstvi hrad zamek zricenina pevnost tvrz vez rozhledna
-    vyhlidka muzeum galerie divadlo hotel penzion restaurace hostinec hospoda kavarna cukrarna pivovar
-    nadrazi stanice letiste zahrada namesti ulice most brana pomnik socha kasna jezero rybnik nadrz reka hora
-    vrch kopec jeskyne skola univerzita nemocnice lekarna obchod trh stadion koupaliste dum budova hrbitov
-  `.trim().split(/\s+/));
+    'at', 'on', 'au', 'de', 'la', 'le', 'du', 'des', 'di', 'del', 'und', 'et', 'our']);
+  /**
+   * Kinds of place, each with the words that say it (English, German, Czech, without accents). A name made
+   * of these says what kind of place it is, not which one. A word may say two kinds (an inn eats and sleeps).
+   */
+  const KINDS = {
+    castle: 'castle palace chateau fortress fort palais residence residenz rezidence schloss burg festung hrad zamek pevnost tvrz',
+    church: 'church chapel cathedral basilica shrine parish kirche kapelle dom munster kostel kaple chram katedrala bazilika farni farnost',
+    abbey: 'abbey monastery convent friary kloster stift abtei klaster opatstvi',
+    lookout: 'lookout observation viewpoint view aussichtsturm aussichtswarte aussicht aussichtspunkt blick rozhledna vyhlidka',
+    tower: 'tower turm aussichtsturm aussichtswarte vez rozhledna',
+    museum: 'museum gallery galerie muzeum',
+    stage: 'theatre theater opera hall saal divadlo',
+    cinema: 'cinema kino',
+    hotel: 'hotel hostel inn guesthouse gasthof gasthaus pension penzion',
+    food: 'restaurant cafe coffee bar pub bistro brewery winery inn konditorei brauerei wirtshaus gasthof gasthaus kaffee restaurace hostinec hospoda kavarna cukrarna pivovar',
+    station: 'station airport terminal stop tram subway metro bahnhof hauptbahnhof flughafen nadrazi stanice letiste',
+    garden: 'park garden gardens garten zahrada',
+    street: 'square street lane platz strasse gasse namesti ulice',
+    bridge: 'bridge brucke steg most',
+    gate: 'gate tor brana',
+    monument: 'monument memorial statue sculpture fountain shrine denkmal brunnen pomnik socha kasna',
+    water: 'lake pond reservoir river see teich jezero rybnik nadrz reka',
+    mountain: 'mountain hill peak berg hora vrch kopec',
+    cave: 'cave hohle jeskyne',
+    zoo: 'zoo',
+    school: 'school university schule universitat skola univerzita',
+    care: 'hospital pharmacy apotheke nemocnice lekarna',
+    shop: 'shop store market obchod trh',
+    stadium: 'stadium arena stadion',
+    bath: 'pool spa beach bad koupaliste',
+    house: 'house building center centre haus dum budova',
+    ruin: 'ruins ruin zricenina',
+    cemetery: 'cemetery friedhof hrbitov',
+  };
+  const KIND_OF = new Map();
+  for (const [kind, list] of Object.entries(KINDS)) {
+    for (const w of list.split(' ')) KIND_OF.set(w, [...(KIND_OF.get(w) || []), kind]);
+  }
+  /** Words that end German compounds with the kind of place: Andräkirche, Mirabellgarten, Mozartplatz, Figurenbildstock. */
+  const KIND_ENDINGS = 'kirche kapelle garten platz strasse gasse haus turm theater kino cafe brucke steg brunnen bahnhof museum saal kloster schloss'
+    .split(' ').map((e) => [e, KIND_OF.get(e)]).concat([['bildstock', ['monument', 'church']]]);
+  /** Words that say what kind of place it is, not which one; also "main" and "old town". */
+  const GENERIC = new Set([...KIND_OF.keys(), ...'main central hlavni zentral altstadt place misto'.split(' ')]);
+  /** Kinds of place that hold other places (a palace's fountains, a castle's lime trees). */
+  const COMPLEX = new Set(['castle', 'abbey', 'garden', 'zoo', 'cemetery', 'station', 'school', 'care']
+    .flatMap((k) => KINDS[k].split(' ')));
+  /** The kinds of place a name or a Google category says ("Café Sacher" → food, "Andräkirche" → church). */
+  function kindsOf(text, city = []) {
+    const out = new Set();
+    for (const w of words(text)) {
+      if (hasWord(city, w, false)) continue;
+      for (const k of KIND_OF.get(w) || []) out.add(k);
+      if (!KIND_OF.has(w)) {
+        for (const [g, ks] of KIND_OF) { // kostela, restaurants, vyhlídkové
+          const p = commonPrefix(w, g);
+          if (g.length >= 4 && w.length - g.length <= 2 && (p === g.length || (g.length >= 6 && p >= g.length - 1))) ks.forEach((k) => out.add(k));
+        }
+      }
+      for (const [e, ks] of KIND_ENDINGS) if (w.length >= e.length + 3 && w.endsWith(e)) ks.forEach((k) => out.add(k));
+    }
+    return out;
+  }
+  const overlaps = (a, b) => [...a].some((k) => b.has(k));
+  /** Both say a kind of place and the kinds differ: "Café Sacher" is not "Hotel Sacher". */
+  const otherKind = (theirs, ours) => theirs.size > 0 && ours.size > 0 && !overlaps(theirs, ours);
+  /** It says a kind of place ours is not: a part or a business of it ("Schloss Hellbrunn Garten", "THECASTLE"). */
+  const moreKinds = (theirs, ours) => ours.size > 0 && [...theirs].some((k) => !ours.has(k));
+
+  /** "in", "im", "v", "u", "at", "bei": "Orangerie im Mirabellgarten", "Lanová dráha v Zoo Praha". */
+  const LOCATIVE = new Set(['in', 'im', 'v', 've', 'u', 'at', 'bei', 'inside']);
+  /** Something located in the mapy.com place, named "<its own name> in <our name>". */
+  function locatedIn(labels, candidateName) {
+    if (labels.some((l) => [...tokens(l)].some((t) => LOCATIVE.has(t)))) return false;
+    const toks = [...tokens(candidateName)];
+    const i = toks.findIndex((t) => LOCATIVE.has(t));
+    if (i <= 0) return false;
+    const mine = labels.flatMap(words);
+    const own = (list) => list.filter((t) => t.length > 1 && !STOP.has(t));
+    const before = own(toks.slice(0, i)), after = own(toks.slice(i + 1));
+    return before.length > 0 && !before.some((t) => hasWord(mine, t)) && after.some((t) => hasWord(mine, t));
+  }
+
   const AREA = /park|reserv|rezerv|chko|chráněn|jezero|nádrž|plocha|rybník|přehrad|letiště|obec|město|městys|vesnic|osada|ostrov|řeka|údolí|pohoří|les\b|oblast|region|kraj|areál|airport|lake|reservoir|pond|body of water|village|town|city|island|river|valley|forest|area|range|flughafen|see\b|teich|dorf|stadt|insel|fluss|tal\b|gebirge|wald/i;
   const MOUNTAIN = /hora|vrch|kopec|štít|mountain|peak|summit|hill|berg|gipfel/i;
 
   const words = (s) => [...tokens(s)].filter((t) => t.length > 1 && !STOP.has(t));
   const commonPrefix = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return i; };
   /**
-   * Same word, allowing endings and compounds: kleť ~ kleti, pražský ~ pražského, mirabell ~ mirabellgarten
-   * (not mikuláše ~ mikulov, hrad ~ hradčany).
+   * Same word, allowing endings and (unless compound = false) compounds: kleť ~ kleti, pražský ~ pražského,
+   * mirabell ~ mirabellgarten (not mikuláše ~ mikulov, hrad ~ hradčany).
    */
-  function sameWord(a, b) {
+  function sameWord(a, b, compound = true) {
     if (a === b) return true;
     const short = Math.min(a.length, b.length);
     if (short < 4) return false;
     const p = commonPrefix(a, b);
     if (Math.abs(a.length - b.length) <= 3 && p >= Math.max(4, short - 1)) return true;
-    return short >= 6 && p === short; // German compound: the whole shorter word starts the longer one
+    return compound && short >= 6 && p === short; // German compound: the whole shorter word starts the longer one
   }
+  const hasWord = (list, w, compound) => list.some((x) => sameWord(w, x, compound));
 
-  /** The names to compare with: a typed search, or the English, local and Czech names. */
+  /** The names to compare with: a typed search, or the English, local and Czech names and mapy.com's aliases. */
   function labelsOf(target) {
     if (target.query) return [target.query];
     if (target.unnamed) return [];
-    return [target.title, target.local, target.cs].filter(Boolean).map(cleanName);
+    const out = [];
+    for (const name of [target.title, target.local, target.cs, ...(target.aliases || [])].filter(Boolean)) {
+      const label = cleanName(name);
+      if (!out.some((x) => words(x).join(' ') === words(label).join(' '))) out.push(label);
+    }
+    return out;
   }
 
-  /** Words of a name that say which place it is ("Hohensalzburg Fortress" → hohensalzburg). */
-  function nameWords(label, target) {
+  /**
+   * Words of a name that say which place it is ("Hohensalzburg Fortress" → hohensalzburg): not the kind of
+   * place, not the city ("Hotel Sacher Salzburg" → sacher, "Zoo Praha" → plain). A name that is only the
+   * city's name ("Hallstatt") keeps it, flagged cityOnly.
+   * city: the city's words — mapy.com's (English) city and the localities in Google's addresses ("1020 Wien").
+   */
+  function nameWords(label, target, city) {
     const kind = words(target.type);
-    return words(label).filter((w) => !GENERIC.has(w) && !kind.some((k) => sameWord(w, k)));
+    const all = words(label);
+    const own = all.filter((w) => !GENERIC.has(w) && !hasWord(kind, w));
+    const which = own.filter((w) => !hasWord(city, w));
+    const cityOnly = !which.length && own.length === all.length;
+    return { need: cityOnly ? own : which, cityOnly };
+  }
+
+  /** The city's words: mapy.com's city and the place names after a postcode in Google's addresses ("5020 Salzburg"). */
+  function cityWords(target, places) {
+    const out = words(target.city);
+    for (const p of places) {
+      const m = String(p.address || '').match(/(?:^|[\s,])(?:\d{4,5}|\d{3} \d{2}) (\p{L}+)/u);
+      if (m) out.push(...words(m[1]));
+    }
+    return [...new Set(out)];
   }
 
   /**
    * Share of a name's words found in the candidate's name, best over all names (0..1).
    * plain: the best name is made only of kind-of-place words ("Nádraží", a street) — then only an exact
    * name close by counts (see matchPlace).
+   * extra: the candidate has a distinctive word none of the names has ("Aycanicook Altstadt").
+   * strict (results of an address or point search, not of a name search): only whole words — no compounds,
+   * no street-name words ("Mirabellplatz 4" ≠ Mirabell) — and only names that are more than a kind of place
+   * or the city (everything around the point is called "… Hallstatt").
+   * A compound that ends in another kind of place is another place: "Mozartplatz" (a square) does not name
+   * "Café Mozart". ours: the mapy.com place's kinds (see kindsOf).
    */
-  function nameEvidence(target, candidateName) {
-    const theirs = words(candidateName);
+  function nameEvidence(target, candidateName, { strict = false, city = words(target.city), ours = new Set() } = {}) {
+    const theirs = words(candidateName).filter((t) => !otherKind(kindsOf(t), ours) || KIND_OF.has(t));
+    const street = strict ? words(target.street) : [];
+    const labels = labelsOf(target);
     let best = { share: 0, plain: false };
-    for (const label of labelsOf(target)) {
-      let need = nameWords(label, target);
+    for (const label of labels) {
+      let { need, cityOnly } = nameWords(label, target, city);
+      need = need.filter((w) => !hasWord(street, w, false));
       const plain = !need.length;
+      if (strict && (plain || cityOnly)) continue;
       if (plain) need = words(label);
       if (!need.length) continue;
-      const share = need.filter((w) => theirs.some((t) => sameWord(w, t))).length / need.length;
+      const share = need.filter((w) => hasWord(theirs, w, !strict)).length / need.length;
       if (share > best.share || (share === best.share && best.plain && !plain)) best = { share, plain };
     }
-    return best;
+    const mine = labels.flatMap(words);
+    const extra = words(candidateName).some((t) => !GENERIC.has(t) && !hasWord(city, t, false) && !hasWord(mine, t));
+    return { ...best, extra };
   }
+
+  /**
+   * Another place named after part of the name: the candidate's distinctive words are all in the mapy.com
+   * name, the mapy.com name has more, and the candidate adds a kind of place the mapy.com place is not
+   * ("Schloss Freisaal" for "Linden in Freisaal", "Hellbrunn Palace" for "Wasserspiele Hellbrunn").
+   * complexOnly: count only kinds that hold other places (a "Nepomuk Statue" on the very spot of a
+   * Nepomuk shrine is the shrine; Hellbrunn Palace's pin by its fountains is not the fountains).
+   */
+  function namesOtherPlace(target, candidateName, city = words(target.city), complexOnly = false) {
+    const labels = labelsOf(target);
+    if (!labels.length) return false;
+    const mine = labels.flatMap(words);
+    const theirs = words(candidateName);
+    const which = theirs.filter((w) => !GENERIC.has(w) && !hasWord(city, w));
+    if (!which.length || !which.every((w) => hasWord(mine, w))) return false;
+    const kind = [...mine, ...words(target.type)];
+    return theirs.some((w) => (complexOnly ? COMPLEX : GENERIC).has(w) && !hasWord(kind, w));
+  }
+
+  /**
+   * "Mirabellplatz 4", "Südtiroler Pl. 1", "22" without a category (or "Building"), or a name that is the start
+   * of its own address ("Aviatická 1017/2" a "Room" at "Aviatická 1017/2, 161 00 Praha 6"): an address, not a place.
+   */
+  const isBuilding = (category) => /^\s*building\s*$/i.test(category || '');
+  function isAddressPin(place) {
+    const name = String(place.name || '').trim();
+    if (!/^(?:.*\s)?\d+[a-z]?(?:[/-]\d+[a-z]?)?$/i.test(name)) return false;
+    return !place.category || isBuilding(place.category) || ` ${streetKey(place.address)}`.startsWith(` ${streetKey(name)}`);
+  }
+
+  /** Hosts many unrelated places link to: never evidence (social networks, encyclopedias, booking sites). */
+  const GENERIC_HOSTS = ['facebook.com', 'instagram.com', 'wikipedia.org', 'google.com', 'booking.com', 'tripadvisor.com'];
+  const genericHost = (h) => GENERIC_HOSTS.some((g) => h === g || h.endsWith(`.${g}`));
 
   /** Does the candidate's Google category share a word with mapy.com's kind of place? */
   const sameKind = (target, category) => {
@@ -296,14 +451,16 @@
   }
 
   /**
-   * What to search Google Maps (in English) for, in order, at most 4: [{ q, zoom }].
+   * What to search Google Maps (in English) for, in order, at most 4: [{ q, zoom, kind }].
+   * kind tells matchPlace what the results are: 'name' (searched by the place's name), 'address',
+   * 'point' (whatever is at the point) or 'typed' (the user's own search).
    * 1. title + city (the title alone when it names the city), 2. the local name, 3. the street address,
    * 4. the kind of place zoomed right in at the point (finds what Google calls it, whatever the name).
    * An unnamed place gets only 4; a typed search is used alone.
    */
   function lookupQueries(target) {
-    if (target.query) return [{ q: String(target.query).trim(), zoom: 17 }];
-    const kind = { q: String(target.type || '').trim() || 'point of interest', zoom: 20 };
+    if (target.query) return [{ q: String(target.query).trim(), zoom: 17, kind: 'typed' }];
+    const kind = { q: String(target.type || '').trim() || 'point of interest', zoom: 20, kind: 'point' };
     if (target.unnamed) return [kind];
     const city = String(target.city || '').trim();
     const withCity = (s) => {
@@ -314,19 +471,21 @@
     const title = target.title ? cleanName(target.title) : '';
     const local = target.local ? cleanName(target.local) : '';
     const out = [];
-    const add = (q, zoom) => { if (q && !out.some((x) => x.q === q)) out.push({ q, zoom }); };
-    add(title && withCity(title), 17);
-    if (local !== title) add(local, 17);
-    if (target.street && target.houseNumber) add(city ? `${target.street} ${target.houseNumber}, ${city}` : `${target.street} ${target.houseNumber}`, 19);
-    add(kind.q, kind.zoom);
+    const add = (q, zoom, k) => { if (q && !out.some((x) => x.q === q)) out.push({ q, zoom, kind: k }); };
+    add(title && withCity(title), 17, 'name');
+    if (local !== title) add(local, 17, 'name');
+    if (target.street && target.houseNumber) {
+      add(city ? `${target.street} ${target.houseNumber}, ${city}` : `${target.street} ${target.houseNumber}`, 19, 'address');
+    }
+    add(kind.q, kind.zoom, kind.kind);
     return out.slice(0, 4);
   }
 
   /**
-   * Good enough to stop searching? A match by name close to the point; otherwise the next query may
+   * Good enough to stop searching? A match by name, contact or Google's own answer close to the point; otherwise the next query may
    * find something better (the first search for "Kleť" finds the peak 0.8 km away, the second the tower).
    */
-  const settled = (match, target) => !!match && (match.how === 'name' || match.how === 'resolved')
+  const settled = (match, target) => !!match && ['name', 'resolved', 'contact'].includes(match.how)
     && match.distanceKm <= Math.max(0.15, 0.1 * matchRadiusKm(target));
 
   /** The best of several matches (one per query). */
@@ -334,46 +493,104 @@
 
   /**
    * The candidate that is the mapy.com place, or null.
-   * target: see targetFrom (+ query when the user typed a search) → { place, distanceKm, how, score } | null
-   * how: 'name' | 'resolved' (Google's only answer, close by) | 'address' | 'point' (alone on the spot)
+   * target: see targetFrom (+ query when the user typed a search); kind: which search found the places
+   * (see lookupQueries) → { place, distanceKm, how, score } | null
+   * how: 'contact' (same website or phone) | 'name' | 'resolved' (Google's only answer to a name search,
+   * close by) | 'address' | 'point' (alone on the spot)
    */
-  function matchPlace(places, target) {
+  function matchPlace(places, target, kind = target.query ? 'typed' : 'name') {
     if (!Number.isFinite(target.lat) || !Number.isFinite(target.lng)) return null;
+    const byName = kind === 'name' || kind === 'typed';
     const radius = matchRadiusKm(target);
     const label = labelsOf(target)[0] || target.type || '';
     const near = places
-      .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng))
+      .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng) && !isAddressPin(p))
       .map((place) => ({ place, d: distanceKm(target.lat, target.lng, place.lat, place.lng) }))
       .filter((c) => c.d <= radius)
       .sort((a, b) => a.d - b.d);
-    const atAddress = near.filter((c) => sameAddress(target, c.place.address));
+    const city = cityWords(target, near.map((c) => c.place));
+    const ours = new Set([...kindsOf(labelsOf(target).join(' '), city), ...kindsOf(target.type)]);
+    const said = kindsOf(labelsOf(target).join(' '), city); // the kinds the mapy.com names say
+    // A candidate whose own name says a kind of place the mapy.com place is not, or that it is in the mapy.com
+    // place, is another place, whatever else it shares ("Café Sacher" in Hotel Sacher, "Kirche St. Georg" in
+    // the fortress, "Steintheater Hellbrunn", "Schloss Hellbrunn Garten", "Orangerie im Mirabellgarten").
+    const evidence = (name, strict = false) => nameEvidence(target, name, { strict, city, ours });
+    const other = (name, complexOnly) => moreKinds(kindsOf(name, city), ours) || locatedIn(labelsOf(target), name)
+      || (evidence(name).share < 1 && namesOtherPlace(target, name, city, complexOnly));
+    const sorted = (c) => overlaps(kindsOf(c.place.category), ours) || sameKind(target, c.place.category);
+    const confirms = (c) => {
+      const theirs = new Set([...kindsOf(c.place.name, city), ...kindsOf(c.place.category)]);
+      return !otherKind(kindsOf(c.place.category), ours) && (!said.size || overlaps(theirs, ours));
+    };
+    const atAddress = near.filter((c) => !isBuilding(c.place.category) && sameAddress(target, c.place.address));
+    const contact = contactProof(places, near, atAddress, target, evidence);
     let best = null, bestScore = -Infinity;
     const consider = (c, score, how) => {
       if (score > bestScore) { best = { place: c.place, distanceKm: c.d, how, score }; bestScore = score; }
     };
     // Google opened one place for the name instead of a list: it resolved the name itself
     // ("Wiener Riesenrad" → "Viennese Giant Ferris Wheel"). Trusted when it is close by.
-    if (places.length === 1 && near.length === 1 && !target.unnamed && !target.query
-      && near[0].d <= Math.max(0.15, 0.3 * radius)) {
+    if (kind === 'name' && places.length === 1 && near.length === 1 && !target.unnamed && !target.query
+      && near[0].d <= Math.max(0.15, 0.3 * radius) && !other(near[0].place.name)) {
       consider(near[0], 8 + (sameKind(target, near[0].place.category) ? 0.3 : 0) - near[0].d, 'resolved');
     }
     for (const c of near) {
-      const { share, plain } = nameEvidence(target, c.place.name);
+      if (other(c.place.name)) continue;
+      const { share, plain, extra } = evidence(c.place.name, !byName);
       const sim = nameSimilarity(c.place.name, label);
-      const kind = sameKind(target, c.place.category) ? 0.3 : 0;
-      // Close by, half the words will do ("… Pražský hrad – Zlatá ulička" ≠ "Pražské Jezulátko");
+      const sorts = sameKind(target, c.place.category) ? 0.3 : 0;
+      // Close by, half the words will do ("… Pražský hrad – Zlatá ulička" ≠ "Pražské Jezulátko") unless the
+      // candidate has words of its own too ("Hellbrunner Adventzauber" ≠ "Wasserspiele Hellbrunn");
       // over a wide radius all of them must be there (the airport ≠ a parish "… Václava … Praha").
+      // Address and point searches bring back neighbours: there the whole name must be there.
       // Distance weighs more than wording: "Parking Sky Walk" 1 km away ≠ "Stezka v oblacích" on the spot.
-      const named = plain ? share === 1 && c.d <= 0.3 : share >= (radius > 1.5 ? 1 : 0.5);
-      if (named) consider(c, 10 + share + 0.5 * sim + kind - (2 * c.d) / radius, 'name');
-      else if (!target.unnamed && c.d <= 0.2 && atAddress.length === 1 && atAddress[0] === c) consider(c, 5 + kind - c.d, 'address');
+      // A weak name (part of it, or only kind words) must not be another kind of place by Google's category
+      // ("Salzburg Hauptbahnhof" ≠ the hostel "a&o Salzburg Hauptbahnhof"). A whole name next to words of the
+      // candidate's own must also say the kind the mapy.com name says ("Café Mozart" ≠ "Mozart's Birthplace").
+      const named = (plain ? share === 1 && c.d <= 0.3 : share >= (radius > 1.5 || !byName ? 1 : 0.5) && (share === 1 || !extra))
+        && (plain || share < 1 ? !otherKind(kindsOf(c.place.category), ours) : !extra || confirms(c));
+      if (contact.has(c)) consider(c, 12 + sorts - c.d / radius, 'contact');
+      else if (named) consider(c, 10 + share + 0.5 * sim + sorts - (2 * c.d) / radius, 'name');
+      else if (!target.unnamed && c.d <= 0.2 && atAddress.length === 1 && atAddress[0] === c && sorted(c)) {
+        consider(c, 5 + sorts - c.d, 'address');
+      }
     }
-    // Right on the point and alone there: Google's own answer to the place's name, just translated
-    // differently ("Great Festival House" for "Großes Festspielhaus").
-    if (!best && !target.unnamed && !target.query && near.length && near[0].d <= 0.05 && (near.length === 1 || near[1].d > 0.15)) {
+    // Right on the point and alone there, sharing a name word: Google's own answer to the place's name, just
+    // worded differently ("Nepomuk Statue" for "Figurenbildstock hl. Johannes Nepomuk").
+    if (!best && kind === 'name' && !target.unnamed && !target.query && near.length && near[0].d <= 0.05
+      && (near.length === 1 || near[1].d > 0.15) && evidence(near[0].place.name).share > 0
+      && !other(near[0].place.name, true)) {
       consider(near[0], 0, 'point');
     }
     return best;
+  }
+
+  /**
+   * Candidates that have the mapy.com place's website or phone (a Set of near entries). A website host or
+   * phone that two candidates share (a city tourism site, a switchboard) proves nothing — unless only one of
+   * them is at the mapy.com street address. A website that is a page deep in a site (salzburg.info/…/mirabell)
+   * counts only for that page. A phone also needs a shared name word or ≤ 200 m.
+   */
+  function contactProof(places, near, atAddress, target, evidence) {
+    const sites = (target.websites || []).map((u) => ({ host: hostOf(u), path: pathOf(u) }))
+      .filter((x) => x.host && !genericHost(x.host));
+    const phones = new Set((target.phones || []).map(phoneKey).filter((k) => k.length === 9));
+    const proof = new Set();
+    if (!sites.length && !phones.size) return proof;
+    const home = (path) => !path || /^\/[a-z]{2}(?:[-_][a-z]{2})?$/.test(path); // the home page, maybe in a language
+    const hostIn = (p) => hostOf(p.website);
+    const phoneIn = (p) => (p.phone ? phoneKey(p.phone) : '');
+    const unique = (c, keyOf) => places.filter((p) => keyOf(p) === keyOf(c.place)).length === 1
+      || (atAddress.includes(c) && atAddress.filter((x) => keyOf(x.place) === keyOf(c.place)).length === 1);
+    for (const c of near) {
+      const host = hostIn(c.place);
+      const site = !!host && sites.some((x) => x.host === host && (home(x.path) || x.path === pathOf(c.place.website)))
+        && unique(c, hostIn);
+      const phone = phones.has(phoneIn(c.place)) && unique(c, phoneIn)
+        && (c.d <= 0.2 || evidence(c.place.name).share > 0);
+      if (site || phone) proof.add(c);
+    }
+    return proof;
   }
 
   /**

@@ -27,8 +27,8 @@ const accepts = (expect, m) => !!m && Array.isArray(expect) && expect.some((x) =
 /** What the background does: try each query in turn, stop when settled, take the best match. */
 function resolve(entry, candidatesByQuery = entry.candidates) {
   const matches = [];
-  for (const { q } of G.lookupQueries(entry.target)) {
-    const m = G.matchPlace(candidatesByQuery[q] || [], entry.target);
+  for (const { q, kind } of G.lookupQueries(entry.target)) {
+    const m = G.matchPlace(candidatesByQuery[q] || [], entry.target, kind);
     matches.push(m);
     if (G.settled(m, entry.target)) break;
   }
@@ -61,8 +61,9 @@ test('Lipno reservoir is found', () => {
   assert.ok(accepts(lipno.expect, m), m && m.place.name);
 });
 
-// Baseline of the current matcher (Task 2). Task 3 must not do worse — raise these as it improves.
-const BASELINE = { correct: 96, wrongPlace: 3 }; // measured 2026-12-20: 96/102 correct, 3 wrong-place, 3 missed
+// Ratchet: the matcher must not do worse — raise these as it improves.
+// Task 2 baseline: 96/102 correct, 3 wrong-place, 3 missed. Task 3 (2026-12-20): 99/102 correct, 0 wrong-place, 3 missed.
+const BASELINE = { correct: 99, wrongPlace: 0 };
 
 test('golden: accuracy over the labelled set never falls below the baseline', () => {
   const unlabelled = golden.filter((e) => e.expect === 'TODO').map((e) => e.note);
@@ -85,15 +86,14 @@ test('golden: accuracy over the labelled set never falls below the baseline', ()
   assert.ok(correct >= BASELINE.correct, `correct ${correct} < baseline ${BASELINE.correct}`);
 });
 
-// todo (Task 3): the address query (zoom 19) and the kind-of-place query at the point (zoom 20) bring back
-// address pins and neighbours that the current matcher accepts confidently ("Mirabellplatz 4" via
-// mirabell ~ mirabellplatz, "Aviatická 1017/2" as Google's resolved answer).
-test('golden: queries 3 and 4 alone never match a candidate outside expect', { todo: 'Task 3: address pins and neighbours' }, () => {
+// The address query (zoom 19) and the kind-of-place query at the point (zoom 20) bring back address pins
+// and neighbours ("Mirabellplatz 4" via mirabell ~ mirabellplatz, "Aviatická 1017/2" as a single answer).
+test('golden: queries 3 and 4 alone never match a candidate outside expect', () => {
   const bad = [];
   for (const e of golden) {
-    for (const { q, zoom } of G.lookupQueries(e.target)) {
-      if (zoom < 19) continue; // only the address (19) and the point (20) queries
-      const m = G.matchPlace(e.candidates[q] || [], e.target);
+    for (const { q, kind } of G.lookupQueries(e.target)) {
+      if (kind !== 'address' && kind !== 'point') continue;
+      const m = G.matchPlace(e.candidates[q] || [], e.target, kind);
       if (m && !accepts(e.expect, m)) bad.push(`${e.note} | ${q} → ${m.place.name} (${m.how}, ${m.distanceKm.toFixed(2)} km)`);
     }
   }
@@ -101,9 +101,9 @@ test('golden: queries 3 and 4 alone never match a candidate outside expect', { t
   assert.deepEqual(bad, []);
 });
 
-// todo (Task 3): with the city in the queries, Salzburg places share many results, and the current matcher
-// treats the city word as a name word ("Hotel Sacher Salzburg" ~ "Toy Museum Salzburg" 0.4 km away).
-test('golden: no place is matched to something from another place\'s Google results', { todo: 'Task 3: city words must not prove a name' }, () => {
+// With the city in the queries, Salzburg places share many results; the city word must not count as a name
+// word ("Hotel Sacher Salzburg" ~ "Toy Museum Salzburg" 0.4 km away).
+test('golden: no place is matched to something from another place\'s Google results', () => {
   // Neighbours legitimately share results (Prague Castle shows up for Zlatá ulička and for "Hrad" near
   // Karlštejn), so a cross match is allowed only when Google also listed that same pin for the place itself.
   const key = (c) => `${c.name}@${c.lat.toFixed(4)},${c.lng.toFixed(4)}`;
@@ -167,24 +167,24 @@ test('word forms match: "Kleť" ~ "Kleti", "Pražský" ~ "Pražského", but not 
 
 test('lookupQueries: title + city first; the title alone when it already names the city', () => {
   const karlstejn = { title: 'Karlštejn Castle', local: '', type: 'Castle', city: 'Karlštejn' };
-  assert.deepEqual(G.lookupQueries(karlstejn)[0], { q: 'Karlštejn Castle', zoom: 17 });
+  assert.deepEqual(G.lookupQueries(karlstejn)[0], { q: 'Karlštejn Castle', zoom: 17, kind: 'name' });
   const mirabell = { title: 'Mirabell Palace', local: 'Schloss Mirabell', type: 'Palace', city: 'Salzburg' };
   assert.deepEqual(G.lookupQueries(mirabell).slice(0, 2), [
-    { q: 'Mirabell Palace, Salzburg', zoom: 17 }, { q: 'Schloss Mirabell', zoom: 17 },
+    { q: 'Mirabell Palace, Salzburg', zoom: 17, kind: 'name' }, { q: 'Schloss Mirabell', zoom: 17, kind: 'name' },
   ]);
-  assert.deepEqual(G.lookupQueries({ title: 'Sněžka (1603 m)', type: 'Mountain, summit' })[0], { q: 'Sněžka', zoom: 17 });
+  assert.deepEqual(G.lookupQueries({ title: 'Sněžka (1603 m)', type: 'Mountain, summit' })[0], { q: 'Sněžka', zoom: 17, kind: 'name' });
 });
 
 test('lookupQueries: street address at zoom 19, then the kind of place right at the point (zoom 20)', () => {
   const zoo = { title: 'Prague Zoo', local: 'Zoo Praha', type: 'Zoo', city: 'Prague', street: 'U trojského zámku', houseNumber: '120/3' };
   assert.deepEqual(G.lookupQueries(zoo), [
-    { q: 'Prague Zoo', zoom: 17 },
-    { q: 'Zoo Praha', zoom: 17 },
-    { q: 'U trojského zámku 120/3, Prague', zoom: 19 },
-    { q: 'Zoo', zoom: 20 },
+    { q: 'Prague Zoo', zoom: 17, kind: 'name' },
+    { q: 'Zoo Praha', zoom: 17, kind: 'name' },
+    { q: 'U trojského zámku 120/3, Prague', zoom: 19, kind: 'address' },
+    { q: 'Zoo', zoom: 20, kind: 'point' },
   ]);
   const noType = G.lookupQueries({ title: 'Hotel Jalta', type: '', city: 'Prague', street: 'Václavské náměstí' });
-  assert.deepEqual(noType, [{ q: 'Hotel Jalta, Prague', zoom: 17 }, { q: 'point of interest', zoom: 20 }], 'no house number → no address query');
+  assert.deepEqual(noType, [{ q: 'Hotel Jalta, Prague', zoom: 17, kind: 'name' }, { q: 'point of interest', zoom: 20, kind: 'point' }], 'no house number → no address query');
 });
 
 test('lookupQueries: never more than 4, deduped by query text', () => {
@@ -200,9 +200,9 @@ test('lookupQueries: never more than 4, deduped by query text', () => {
 
 test('lookupQueries: an unnamed place is searched by its kind at the point; a typed search is used alone', () => {
   assert.deepEqual(G.lookupQueries({ title: 'Lookout tower', type: 'Lookout tower', unnamed: true, city: 'Salzburg' }),
-    [{ q: 'Lookout tower', zoom: 20 }]);
+    [{ q: 'Lookout tower', zoom: 20, kind: 'point' }]);
   assert.deepEqual(G.lookupQueries({ title: 'Rozhledna', type: 'Rozhledna', city: 'Salzburg', query: ' Aussichtsturm Gaisberg ' }),
-    [{ q: 'Aussichtsturm Gaisberg', zoom: 17 }]);
+    [{ q: 'Aussichtsturm Gaisberg', zoom: 17, kind: 'typed' }]);
 });
 
 test('searchUrl: zoom defaults to 17; English stays English', () => {
@@ -217,4 +217,115 @@ test('a typed search matches against the typed words and allows at least 5 km', 
   const m = G.matchPlace([{ name: 'Aussichtsturm Gaisberg', lat: 47.7914, lng: 13.0897 }], target);
   assert.equal(m.place.name, 'Aussichtsturm Gaisberg');
   assert.equal(G.matchPlace([{ name: 'Aussichtsturm Kobenzl', lat: 47.84, lng: 13.1 }], target), null, '> 5 km');
+});
+
+// ---------- Task 3: contact evidence, aliases, query kinds ----------
+
+// 0.001° of latitude ≈ 0.111 km. A far second result keeps Google's single "resolved" answer out of the way.
+const FAR = { name: 'Pošta', category: 'Post office', lat: 50.05, lng: 14 };
+const kmNorth = (km) => 50 + km / 111.2;
+
+test('contact: a differently named candidate 0.4 km away with the same website host is the place', () => {
+  const target = { title: 'Kavárna Slavia', type: 'Café', lat: 50, lng: 14, websites: ['https://www.cafeslavia.cz/?utm_source=mapy.com'] };
+  const m = G.matchPlace([{ name: 'Slavia Prague', category: 'Coffee shop', lat: kmNorth(0.4), lng: 14, website: 'http://cafeslavia.cz/en/' }, FAR], target);
+  assert.equal(m.how, 'contact');
+  assert.equal(m.place.name, 'Slavia Prague');
+  assert.ok(G.settled(m, target) === false, 'contact 0.4 km away is not close enough to stop');
+  const close = G.matchPlace([{ name: 'Slavia Prague', lat: kmNorth(0.05), lng: 14, website: 'https://cafeslavia.cz/' }, FAR], target);
+  assert.ok(G.settled(close, target), 'settled treats contact like name');
+});
+
+test('contact: scheme-less mapy.com websites count; contact beats a name match', () => {
+  const target = { title: 'Rupertinum', type: 'Museum', lat: 50, lng: 14, websites: ['museumdermoderne.at'] };
+  const m = G.matchPlace([
+    { name: '220GRAD Rupertinum', category: 'Coffee shop', lat: kmNorth(0.01), lng: 14, website: 'https://www.220grad.com/' },
+    { name: 'Museum der Moderne Salzburg', category: 'Museum', lat: kmNorth(0.02), lng: 14, website: 'http://www.museumdermoderne.at/' },
+    FAR,
+  ], target);
+  assert.equal(m.how, 'contact');
+  assert.equal(m.place.name, 'Museum der Moderne Salzburg');
+});
+
+test('contact: a website host on two candidates is not proof (unless the address picks one)', () => {
+  const target = { title: 'Mirabell Palace', type: 'Chateau', lat: 50, lng: 14, websites: ['https://www.example-castle.at/'] };
+  const a = { name: 'Alpha', lat: kmNorth(0.3), lng: 14, website: 'https://example-castle.at/a' };
+  const b = { name: 'Beta', lat: kmNorth(0.5), lng: 14, website: 'https://www.example-castle.at/b' };
+  assert.equal(G.matchPlace([a, b, FAR], target), null);
+  const at = { ...target, street: 'Hauptstraße', houseNumber: '5' };
+  const m = G.matchPlace([{ ...a, address: 'Hauptstraße 5, 5020 Salzburg' }, { ...b, address: 'Hauptstraße 5, 5020 Salzburg', website: null }, { ...b, name: 'Gamma', address: 'Nebenweg 1' }, FAR], at);
+  assert.equal(m && m.how, 'contact', 'two at the address, one of them with the website');
+  assert.equal(m.place.name, 'Alpha');
+});
+
+test('contact: generic hosts (facebook, instagram, wikipedia, google, booking, tripadvisor) are ignored', () => {
+  for (const site of ['https://www.facebook.com/slavia', 'https://instagram.com/slavia', 'https://en.wikipedia.org/wiki/Slavia',
+    'https://sites.google.com/view/slavia', 'https://www.booking.com/hotel/slavia', 'https://www.tripadvisor.com/slavia']) {
+    const target = { title: 'Kavárna Slavia', type: 'Café', lat: 50, lng: 14, websites: [site] };
+    assert.equal(G.matchPlace([{ name: 'Other', lat: kmNorth(0.4), lng: 14, website: site }, FAR], target), null, site);
+  }
+});
+
+test('contact: a shared phone needs a shared name word or ≤ 0.2 km', () => {
+  const target = { title: 'Kavárna Slavia', type: 'Café', lat: 50, lng: 14, phones: ['+420 224 218 493'] };
+  const at = (km, name = 'Tourist Information') => [{ name, lat: kmNorth(km), lng: 14, phone: '420224218493' }, FAR];
+  assert.equal(G.matchPlace(at(0.5), target), null, 'no name word, 0.5 km');
+  assert.equal(G.matchPlace(at(0.15), target).how, 'contact', '0.15 km');
+  assert.equal(G.matchPlace(at(0.5, 'Slavia Bistro'), target).how, 'contact', 'a shared name word lets the phone count at 0.5 km');
+  const two = [{ name: 'A', lat: kmNorth(0.1), lng: 14, phone: '224218493' }, { name: 'B', lat: kmNorth(0.15), lng: 14, phone: '224218493' }, FAR];
+  assert.equal(G.matchPlace(two, target), null, 'the same phone on two candidates (a switchboard) proves nothing');
+});
+
+test('labelsOf includes mapy.com aliases: "Giant Ferris Wheel" names the Wiener Riesenrad', () => {
+  const target = { title: 'Wiener Riesenrad', type: 'Observation wheel', city: 'Vienna', lat: 50, lng: 14, aliases: ['Giant Ferris Wheel'] };
+  const m = G.matchPlace([{ name: 'Viennese Giant Ferris Wheel', category: 'Ferris wheel', lat: kmNorth(0.1), lng: 14 }, FAR], target);
+  assert.equal(m.how, 'name');
+  const mirabell = { title: 'Mirabell Palace', type: 'Chateau', lat: 50, lng: 14, aliases: ['Schloss Mirabell'] };
+  assert.equal(G.matchPlace([{ name: 'Schloss Mirabell', lat: kmNorth(0.1), lng: 14 }, FAR], mirabell).how, 'name');
+});
+
+test('city words do not name a place: "Hotel Sacher Salzburg" ≠ "Toy Museum Salzburg"', () => {
+  const sacher = { title: 'Hotel Sacher Salzburg', type: 'Hotel', city: 'Salzburg', lat: 50, lng: 14 };
+  assert.equal(G.matchPlace([{ name: 'Toy Museum Salzburg', lat: kmNorth(0.4), lng: 14 }, FAR], sacher), null);
+  assert.equal(G.matchPlace([{ name: 'Salzburger Weihnachtsmuseum', lat: kmNorth(0.4), lng: 14 }, FAR], sacher), null, 'nor its adjective');
+  assert.equal(G.matchPlace([{ name: 'Sacher', category: 'Hotel', lat: kmNorth(0.1), lng: 14 }, FAR], sacher).how, 'name');
+  const town = { title: 'Hallstatt', type: 'Village', city: 'Hallstatt', lat: 50, lng: 14, sizeKm: 2 };
+  assert.equal(G.matchPlace([{ name: 'Hallstatt', lat: kmNorth(0.05), lng: 14 }, FAR], town).how, 'name', 'a place named only by its city keeps that name');
+});
+
+test('a bare street address is never a place', () => {
+  const target = { title: 'Mirabell Palace', type: 'Chateau', city: 'Salzburg', lat: 50, lng: 14, street: 'Mirabellplatz', houseNumber: '4' };
+  for (const [name, category] of [['Mirabellplatz 4', 'Building'], ['Mirabellplatz 4', null], ['Aviatická 1017/2', null], ['Südtiroler Pl. 1', ''], ['22', null]]) {
+    const pin = { name, category, address: 'Mirabellplatz 4, 5020 Salzburg', lat: kmNorth(0.01), lng: 14 };
+    for (const kind of ['name', 'address', 'point']) assert.equal(G.matchPlace([pin], target, kind), null, `${name} (${kind})`);
+  }
+});
+
+test('query kinds: Google\'s single answer counts only for a name search', () => {
+  const target = { title: 'Großes Festspielhaus', type: 'Concert hall', city: 'Salzburg', lat: 50, lng: 14 };
+  const one = [{ name: 'Felsenreitschule', category: 'Concert hall', lat: kmNorth(0.08), lng: 14 }];
+  assert.equal(G.matchPlace(one, target, 'name').how, 'resolved');
+  assert.equal(G.matchPlace(one, target, 'address'), null);
+  assert.equal(G.matchPlace(one, target, 'point'), null);
+});
+
+test('query kinds: address and point results need the whole name, without compounds or street words', () => {
+  const mirabell = { title: 'Mirabell', type: 'Garden', city: 'Salzburg', lat: 50, lng: 14 };
+  const garden = [{ name: 'Mirabellgarten', category: 'Garden', lat: kmNorth(0.1), lng: 14 }, FAR];
+  assert.equal(G.matchPlace(garden, mirabell, 'name').how, 'name', 'a name search may use compounds');
+  assert.equal(G.matchPlace(garden, mirabell, 'point'), null);
+  const spejle = { title: 'Špejle Jindřišská', type: 'Restaurants', city: 'Prague', lat: 50, lng: 14, street: 'Jindřišská', houseNumber: '937/16' };
+  const neighbour = [{ name: 'Restaurace Tiskárna Jindřišská', category: 'Restaurant', lat: kmNorth(0.07), lng: 14 }, FAR];
+  assert.equal(G.matchPlace(neighbour, spejle, 'point'), null, 'the street name is not the place\'s name');
+  const mozart = { title: "Mozart's birthplace", type: 'Museum', city: 'Salzburg', lat: 50, lng: 14 };
+  assert.equal(G.matchPlace([{ name: 'Casa Mozart', category: 'Building', lat: kmNorth(0.01), lng: 14 }, FAR], mozart, 'address'), null, 'half a name');
+  assert.equal(G.matchPlace([{ name: "Mozart's Birthplace", category: 'Museum', lat: kmNorth(0.01), lng: 14 }, FAR], mozart, 'point').how, 'name');
+});
+
+test('a bigger place named after part of the name is another place: "Schloss Freisaal" ≠ "Linden in Freisaal"', () => {
+  const linden = { title: 'Linden in Freisaal', type: 'Wayside shrine, alcove chapel', city: 'Salzburg', lat: 50, lng: 14 };
+  assert.equal(G.matchPlace([{ name: 'Schloss Freisaal', category: 'Castle', lat: kmNorth(0.27), lng: 14 }, FAR], linden), null);
+  const games = { title: 'Wasserspiele Hellbrunn', type: 'Other place of interest', city: 'Salzburg', lat: 50, lng: 14 };
+  assert.equal(G.matchPlace([{ name: 'Hellbrunn Palace', category: 'Castle', lat: kmNorth(0.04), lng: 14 }], games), null, 'not even as the single answer');
+  const abbey = { title: 'Nonnberg Abbey', type: 'Monastery', city: 'Salzburg', lat: 50, lng: 14 };
+  assert.equal(G.matchPlace([{ name: 'Stift Nonnberg', category: 'Abbey', lat: kmNorth(0.03), lng: 14 }, FAR], abbey).how, 'name', 'same name, same kind');
 });
