@@ -59,7 +59,7 @@
     maps.rel = 'noopener noreferrer';
     photos.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); openModal('photos'); });
     reviews.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); openModal('reviews'); });
-    maps.addEventListener('click', () => { const p = currentPlace(); if (p) maps.href = mapsSearchUrl(p); });
+    maps.addEventListener('click', () => { const p = currentPlace(); if (p) maps.href = row.dataset.gxHref || mapsSearchUrl(p); });
     row.append(photos, reviews, maps);
     return row;
   }
@@ -75,6 +75,7 @@
     if (k === rowKey && row.dataset.gxKey === k) return;
     rowKey = k;
     row.dataset.gxKey = k;
+    delete row.dataset.gxHref;
     setRowState(row, 'loading');
     let res;
     try {
@@ -111,6 +112,9 @@
       set(reviews, count > 0, count > 0 ? `★ Google reviews (${count.toLocaleString()})` : '★ Google reviews',
         count > 0 ? '' : 'Google Maps has no reviews of this place');
       row.dataset.gxState = 'ok';
+      // Point the Google Maps link at the matched place, not at a search for mapy.com's name.
+      const url = res.place.mapsUrl;
+      if (url) { row.dataset.gxHref = url + (/[?&]hl=/.test(url) ? '' : (url.includes('?') ? '&' : '?') + 'hl=en'); row.querySelector('[data-gx=maps]').href = row.dataset.gxHref; }
     } else if (res && (res.error === 'no_match' || res.error === 'not_found')) {
       const tip = 'Not on Google Maps — nothing matching this place at this spot';
       set(photos, false, '📷 Google photos', tip);
@@ -143,7 +147,7 @@
       row = buildRow();
       if (actions) actions.after(row); else anchorParent.append(row);
     }
-    const href = mapsSearchUrl(place);
+    const href = (row.dataset.gxKey === placeKey(place) && row.dataset.gxHref) || mapsSearchUrl(place);
     const link = row.querySelector('[data-gx=maps]');
     if (link.href !== href) link.href = href;
     lookUpForRow(place, row);

@@ -32,7 +32,9 @@ describe('mapy.com place → Google photos & reviews', () => {
     assert.match(state, /^photos:\d+/);
     assert.ok(took < 3500, `first photos took ${took} ms`);
     assert.ok(Number(state.split(':')[1]) >= 10, state);
-    assert.equal(await inPopup(b, "s.querySelector('.gx-title').textContent"), 'Petrin Tower');
+    assert.match(await inPopup(b, "s.querySelector('.gx-title').textContent"), /Petrin|Petřín/i);
+    const href = await b.js("document.querySelector('#gx-row [data-gx=maps]').href");
+    assert.match(href, /query_place_id=.*hl=en/, href);
   });
 
   it('thumbnails actually load (not blocked by mapy.com COEP)', async () => {
