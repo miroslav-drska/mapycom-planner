@@ -1,0 +1,512 @@
+[
+{
+"source": "firm",
+"id": 2430742,
+"note": "Hrad Karlštejn"
+},
+{
+"source": "base",
+"id": 2020135,
+"note": "Sněžka (1603 m)"
+},
+{
+"source": "firm",
+"id": 2248568,
+"note": "Letiště Václava Havla Praha (PRG)"
+},
+{
+"source": "base",
+"id": 1712618,
+"note": "Vodní nádrž Lipno I"
+},
+{
+"source": "pubt",
+"id": 15212548,
+"note": "Praha hlavní nádraží ♿"
+},
+{
+"source": "firm",
+"id": 13297682,
+"note": "Petřínská rozhledna"
+},
+{
+"source": "base",
+"id": 1712819,
+"note": "Propast Macocha"
+},
+{
+"source": "firm",
+"id": 406461,
+"note": "Zoo Praha"
+},
+{
+"source": "osm",
+"id": 77974,
+"note": "Hallstatt"
+},
+{
+"source": "osm",
+"id": 129825802,
+"note": "Schönbrunn"
+},
+{
+"source": "base",
+"id": 2111697,
+"note": "Hotel Jalta"
+},
+{
+"source": "base",
+"id": 1713064,
+"note": "Poutní areál Svatá Hora Příbram"
+},
+{
+"source": "base",
+"id": 1835985,
+"note": "Rozhledna Kleť (Josefova věž)"
+},
+{
+"source": "firm",
+"id": 2432939,
+"note": "Hrad Bezděz"
+},
+{
+"source": "base",
+"id": 1833389,
+"note": "Pravčická brána"
+},
+{
+"source": "firm",
+"id": 13350066,
+"note": "Stezka v oblacích Dolní Morava"
+},
+{
+"source": "base",
+"id": 1702822,
+"note": "Filiální kostel sv. Mikuláše"
+},
+{
+"source": "area",
+"id": 26574,
+"note": "Národní park Šumava"
+},
+{
+"source": "osm",
+"id": 12027890,
+"note": "Eiffelova věž"
+},
+{
+"source": "base",
+"id": 2031983,
+"note": "Plešné jezero"
+},
+{
+"source": "stre",
+"id": 131217,
+"note": "Nádraží"
+},
+{
+"source": "osm",
+"id": 12033846,
+"note": "Obří kolo ve Vídni"
+},
+{
+"source": "osm",
+"id": 1060571898,
+"note": "Pevnost Hohensalzburg"
+},
+{
+"source": "osm",
+"id": 1059827597,
+"note": "Mozartův rodný dům"
+},
+{
+"source": "osm",
+"id": 12082289,
+"note": "Zámek Mirabell"
+},
+{
+"source": "osm",
+"id": 94267438,
+"note": "Katedrála svatého Ruperta a Virgila"
+},
+{
+"source": "osm",
+"id": 1060500051,
+"note": "Benediktinské opatství Nonnberg"
+},
+{
+"source": "osm",
+"id": 12045277,
+"note": "Zámek Hellbrunn"
+},
+{
+"source": "osm",
+"id": 11996501,
+"note": "Salzburg Zoo"
+},
+{
+"source": "osm",
+"id": 1054925017,
+"note": "Haus der Natur Salzburg"
+},
+{
+"source": "osm",
+"id": 13308580,
+"note": "Hornorakouské předhůří"
+},
+{
+"source": "osm",
+"id": 12312734,
+"note": "Františkánský kostel"
+},
+{
+"source": "osm",
+"id": 18962114,
+"note": "Augustiner Brewery Mülln"
+},
+{
+"source": "pubt",
+"id": 32591228,
+"note": "Salzburg Hauptbahnhof"
+},
+{
+"source": "osm",
+"id": 11298144,
+"note": "Letiště Salcburk (SZG)"
+},
+{
+"source": "osm",
+"id": 12329999,
+"note": "Kolegiátní kostel"
+},
+{
+"source": "osm",
+"id": 11983691,
+"note": "Museum der Moderne Salzburg"
+},
+{
+"source": "osm",
+"id": 11719137,
+"note": "Großes Festspielhaus"
+},
+{
+"source": "osm",
+"id": 1227820110,
+"note": "Schloss Leopoldskron"
+},
+{
+"source": "osm",
+"id": 5707044,
+"note": "Red Bull Arena"
+},
+{
+"source": "osm",
+"id": 6459439,
+"note": "Hotel Sacher Salzburg"
+},
+{
+"source": "osm",
+"id": 12906056,
+"note": "Café Tomaselli"
+},
+{
+"source": "osm",
+"id": 11987944,
+"note": "Stiegl-Brauwelt"
+},
+{
+"source": "osm",
+"id": 111064242,
+"note": "Mirabellgarten"
+},
+{
+"source": "osm",
+"id": 1072715455,
+"note": "Franziskischlössl"
+},
+{
+"source": "osm",
+"id": 12001050,
+"note": "Wasserspiele Hellbrunn"
+},
+{
+"source": "osm",
+"id": 13118061,
+"note": "Augustiner Bräustübl"
+},
+{
+"source": "osm",
+"id": 94428960,
+"note": "Sternbräu"
+},
+{
+"source": "osm",
+"id": 12673235,
+"note": "Zwettler's Wirtshaus"
+},
+{
+"source": "osm",
+"id": 13067972,
+"note": "Ritzerwirt"
+},
+{
+"source": "osm",
+"id": 13118092,
+"note": "Augustiner Braustübl"
+},
+{
+"source": "osm",
+"id": 12582536,
+"note": "Zum fidelen Affen"
+},
+{
+"source": "osm",
+"id": 12319299,
+"note": "Kolegiální kostel sv. Petra"
+},
+{
+"source": "osm",
+"id": 12358161,
+"note": "Andräkirche"
+},
+{
+"source": "osm",
+"id": 12330295,
+"note": "Kajetanerkirche, Salzburg"
+},
+{
+"source": "osm",
+"id": 94262069,
+"note": "Georgskirche"
+},
+{
+"source": "osm",
+"id": 6708845,
+"note": "Hettwerbastei"
+},
+{
+"source": "osm",
+"id": 6708416,
+"note": "Výhled"
+},
+{
+"source": "osm",
+"id": 1129908743,
+"note": "Výhled"
+},
+{
+"source": "osm",
+"id": 1177990548,
+"note": "Výhled"
+},
+{
+"source": "osm",
+"id": 148589248,
+"note": "Výhled"
+},
+{
+"source": "osm",
+"id": 1015281002,
+"note": "Výhled"
+},
+{
+"source": "osm",
+"id": 12056236,
+"note": "JUFA Hotel Salzburg City"
+},
+{
+"source": "osm",
+"id": 6475238,
+"note": "Newly renovated Boutique Hotel Vier Jahreszeiten in the heart of Salzburg"
+},
+{
+"source": "osm",
+"id": 6476660,
+"note": "Altstadt Hotel Hofwirt Salzburg"
+},
+{
+"source": "osm",
+"id": 1217274543,
+"note": "Ubytování - hotel"
+},
+{
+"source": "osm",
+"id": 1217730751,
+"note": "Altstadthotel Wolf-Dietrich"
+},
+{
+"source": "osm",
+"id": 94295713,
+"note": "Dancing Master's House"
+},
+{
+"source": "osm",
+"id": 94200466,
+"note": "Rupertinum Salzburger Landessammlungen"
+},
+{
+"source": "osm",
+"id": 94199869,
+"note": "DomQuartier Salzburg"
+},
+{
+"source": "osm",
+"id": 12904697,
+"note": "Kaffee Alchemie"
+},
+{
+"source": "osm",
+"id": 1128889315,
+"note": "Ratio Coffee"
+},
+{
+"source": "osm",
+"id": 12879898,
+"note": "Café Mozart"
+},
+{
+"source": "osm",
+"id": 12878208,
+"note": "Afro Cafe"
+},
+{
+"source": "osm",
+"id": 94662505,
+"note": "Schatz-Konditorei"
+},
+{
+"source": "osm",
+"id": 12871715,
+"note": "Café Fingerlos"
+},
+{
+"source": "osm",
+"id": 40418130,
+"note": "Figurenbildstock hl. Johannes Nepomuk, Leopoldskron"
+},
+{
+"source": "osm",
+"id": 13149757,
+"note": "Kärntner Bildstock"
+},
+{
+"source": "osm",
+"id": 13139656,
+"note": "Linden in Freisaal"
+},
+{
+"source": "osm",
+"id": 1078339808,
+"note": "Výklenková kaple, kaplička"
+},
+{
+"source": "osm",
+"id": 1078473681,
+"note": "Výklenková kaple, kaplička"
+},
+{
+"source": "osm",
+"id": 1078342143,
+"note": "Bildstock mit Pietà"
+},
+{
+"source": "base",
+"id": 1716071,
+"note": "Farní kostel Panny Marie Sněžné"
+},
+{
+"source": "base",
+"id": 1836527,
+"note": "Klášterní kostel Panny Marie Vítězné a sv. Antonína Paduánského"
+},
+{
+"source": "base",
+"id": 1702793,
+"note": "Farní kostel sv. Jiljí"
+},
+{
+"source": "base",
+"id": 1836578,
+"note": "Kostel Nejsvětějšího Salvátora"
+},
+{
+"source": "base",
+"id": 1702796,
+"note": "Bazilika sv. Jiří"
+},
+{
+"source": "base",
+"id": 1702846,
+"note": "Farní kostel sv. Tomáše"
+},
+{
+"source": "firm",
+"id": 2004407,
+"note": "U Matěje Kotrby - Restaurace a Bar"
+},
+{
+"source": "firm",
+"id": 13371124,
+"note": "Max's Steakhouse"
+},
+{
+"source": "firm",
+"id": 330234,
+"note": "KFC"
+},
+{
+"source": "firm",
+"id": 13100048,
+"note": "Café Louvre"
+},
+{
+"source": "firm",
+"id": 12707625,
+"note": "Brasileiro U Zelené žáby"
+},
+{
+"source": "firm",
+"id": 13043215,
+"note": "Špejle Jindřišská"
+},
+{
+"source": "base",
+"id": 1979187,
+"note": "Vyhlídka Panny Marie z exilu"
+},
+{
+"source": "base",
+"id": 2259769,
+"note": "Vyhlídkové místo Strahov"
+},
+{
+"source": "base",
+"id": 2343366,
+"note": "Vyhlídka s vinicí"
+},
+{
+"source": "base",
+"id": 1979228,
+"note": "Vyhlídka"
+},
+{
+"source": "base",
+"id": 1979192,
+"note": "Výhled"
+},
+{
+"source": "base",
+"id": 2609291,
+"note": "Vyhlídka Vrtbovská zahrada"
+},
+{
+"source": "osm",
+"id": 127606554,
+"note": "Rozhledna (user bug)"
+},
+{
+"source": "base",
+"id": 2590670,
+"note": "Zlatá ulička ticket office"
+}
+]

@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "Mapy.com – Google photos & reviews",
+  "short_name": "Mapy Google Extras",
+  "version": "1.2.0",
+  "description": "Adds buttons to mapy.com place details that show the place's Google Maps photos and reviews in a gallery.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "mapy-google-extras@local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent"
+        ]
+      }
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://mapy.com/*",
+    "https://*.mapy.com/*",
+    "https://mapy.cz/*",
+    "https://*.mapy.cz/*",
+    "https://www.google.com/*",
+    "https://consent.google.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "lib/frpc.js",
+      "lib/mapy.js",
+      "lib/gparse.js",
+      "lib/throttle.js",
+      "lib/cache.js",
+      "background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mapy.com/*",
+        "https://*.mapy.com/*",
+        "https://mapy.cz/*",
+        "https://*.mapy.cz/*"
+      ],
+      "js": [
+        "lib/gparse.js",
+        "lib/mapy.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
