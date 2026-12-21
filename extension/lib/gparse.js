@@ -183,7 +183,8 @@
   //   - its name has the words that name the place (English, local, Czech names and aliases; not the city), or
   //   - it is Google's single answer to the name, close by, or
   //   - it is at the same street address and of the same kind, or
-  //   - it is the one place Google found right on the point (≤ 50 m, nothing else nearby), sharing a name word.
+  //   - it is the one place Google found right on the point (≤ 50 m, nothing else nearby), sharing a name word, or
+  //   - for a place mapy.com names only by its kind, it is the one pin on the point named by that kind (+ city).
   // Address and point searches find neighbours, so their results need the whole name, a contact or the address.
 
   const STOP = new Set(['sv', 'sva', 'svate', 'svateho', 'svaty', 'svata', 'svatej', 'st', 'saint', 'and', 'the', 'of',
@@ -470,13 +471,13 @@
    * 'point' (whatever is at the point) or 'typed' (the user's own search).
    * 1. title + city (the title alone when it names the city), 2. the local name, 3. the street address,
    * 4. the kind of place zoomed right in at the point (finds what Google calls it, whatever the name).
-   * An unnamed place gets only 4, and only with a website or phone (nothing else can match it there);
-   * a typed search is used alone.
+   * An unnamed place gets only 4 (its website or phone, or a pin on the spot named only by its kind, can
+   * match it there: see matchPlace); a typed search is used alone.
    */
   function lookupQueries(target) {
     if (target.query) return [{ q: String(target.query).trim(), zoom: 17, kind: 'typed' }];
     const kind = { q: String(target.type || '').trim() || 'point of interest', zoom: 20, kind: 'point' };
-    if (target.unnamed) return (target.websites || []).length || (target.phones || []).length ? [kind] : [];
+    if (target.unnamed) return [kind];
     const city = String(target.city || '').trim();
     const withCity = (s) => {
       if (!city) return s;
@@ -590,6 +591,22 @@
       && (near.length === 1 || near[1].d > 0.15) && evidence(near[0].place.name).share > 0
       && !other(near[0].place.name, true)) {
       consider(near[0], 0, 'point');
+    }
+    // An unnamed place ("Skatepark", its name is only its kind): the one pin right on the point whose name is
+    // only that kind and the city ("Skatepark Bad Ischl"), unless Google says it is another kind of place.
+    if (!best && kind === 'point' && target.unnamed && !target.query) {
+      const kindWords = words(target.type);
+      const kindOnly = (c) => {
+        const own = words(c.place.name).filter((w) => !hasWord(city, w, false));
+        return own.length > 0 && own.every((w) => hasWord(kindWords, w, false));
+      };
+      const named = near.filter((c) => c.d <= 0.15 && kindOnly(c));
+      const c = named[0];
+      const theirs = kindsOf(c && c.place.category); // a kind ours is not, even when ours is unknown ("Skatepark")
+      if (named.length === 1 && c.d <= Math.max(0.05, Math.min(0.15, target.sizeKm / 2))
+        && (!theirs.size || overlaps(theirs, ours))) {
+        consider(c, 0, 'point');
+      }
     }
     return best;
   }

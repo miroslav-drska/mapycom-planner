@@ -4,8 +4,8 @@
  */
 'use strict';
 
-const CACHE_KEY = 'gx-cache-4'; // bumped whenever matching changes: older entries may be the wrong place
-browser.storage.local.remove(['gx-cache', 'gx-cache-2', 'gx-cache-3']).catch(() => {});
+const CACHE_KEY = 'gx-cache-5'; // bumped whenever matching changes: older entries may be the wrong place
+browser.storage.local.remove(['gx-cache', 'gx-cache-2', 'gx-cache-3', 'gx-cache-4']).catch(() => {});
 const CACHE_MAX = 200;
 const MIN_GAP_MS = 1500;
 const FETCH_TIMEOUT_MS = 15000;

@@ -193,8 +193,7 @@ test('lookupQueries: never more than 4, deduped by query text', () => {
   assert.deepEqual(qs.map((x) => x.q), ['Zoo', 'A 1']);
   for (const e of golden) {
     const list = G.lookupQueries(e.target);
-    const searchable = !e.target.unnamed || (e.target.websites || []).length || (e.target.phones || []).length;
-    assert.ok(list.length >= (searchable ? 1 : 0) && list.length <= 4, e.note);
+    assert.ok(list.length >= 1 && list.length <= 4, e.note);
     assert.equal(new Set(list.map((x) => x.q)).size, list.length, e.note);
   }
 });
@@ -203,7 +202,7 @@ test('lookupQueries: an unnamed place is searched by its kind at the point; a ty
   const tower = { title: 'Lookout tower', type: 'Lookout tower', unnamed: true, city: 'Salzburg' };
   assert.deepEqual(G.lookupQueries({ ...tower, websites: ['https://gaisberg.at'] }), [{ q: 'Lookout tower', zoom: 20, kind: 'point' }]);
   assert.deepEqual(G.lookupQueries({ ...tower, phones: ['+43 662 123456'] }), [{ q: 'Lookout tower', zoom: 20, kind: 'point' }]);
-  assert.deepEqual(G.lookupQueries(tower), [], 'no website or phone: the point search could match nothing, so it is skipped');
+  assert.deepEqual(G.lookupQueries(tower), [{ q: 'Lookout tower', zoom: 20, kind: 'point' }], 'no website or phone: still searched (see the skatepark)');
   assert.deepEqual(G.lookupQueries({ title: 'Rozhledna', type: 'Rozhledna', city: 'Salzburg', query: ' Aussichtsturm Gaisberg ' }),
     [{ q: 'Aussichtsturm Gaisberg', zoom: 17, kind: 'typed' }]);
 });
@@ -397,4 +396,40 @@ test('city + kind names need all their words and none of the candidate\'s own', 
   assert.equal(G.matchPlace(at('Toy Museum Salzburg', 'Museum'), museum), null, 'a word of its own: another museum');
   assert.equal(G.matchPlace(at('Salzburg Card Office', 'Tourist information center'), museum), null, 'the city alone');
   assert.equal(G.matchPlace(at('Salzburg Museum', 'Museum'), museum)?.how, 'name');
+});
+
+// ---------- unnamed places: mapy.com's name is only the kind of place ("Skatepark") ----------
+
+// mapy.com osm:138364268 and what Google answered (2026-12-21) to "Skatepark" at the point, zoom 20.
+const SKATEPARK = { title: 'Skatepark', local: '', cs: '', type: 'Skatepark', unnamed: true, lat: 47.704993051165445,
+  lng: 13.611249746439796, sizeKm: 0.053, street: '', houseNumber: '', websites: [], phones: [], city: 'Bad Ischl', aliases: [] };
+const SKATEPARK_GOOGLE = [
+  { name: 'Skatepark Bad Ischl', category: 'Roller skating rink', address: 'Kaltenbachstraße 318, 4820 Bad Ischl, Austria', lat: 47.7050537, lng: 13.6112861 },
+  { name: 'Pumptrack Bad Ischl', category: 'Athletic field', address: 'Kaltenbachstraße 25, 4820 Bad Ischl, Austria', lat: 47.7058366, lng: 13.6108153 },
+  { name: 'Skatepark Bad Ischl', category: 'Hotel', address: 'Voglhuberstraße 10, 4820 Bad Ischl, Austria', lat: 47.7122587, lng: 13.6250288 },
+  { name: 'Skatepark St. Wolfgang', category: 'Gym', address: '5360, Austria', lat: 47.7299982, lng: 13.4836682 },
+];
+
+test('lookupQueries: an unnamed place without website or phone is still searched by its kind at the point', () => {
+  assert.deepEqual(G.lookupQueries(SKATEPARK), [{ q: 'Skatepark', zoom: 20, kind: 'point' }]);
+});
+
+test('an unnamed place matches the one pin on its point named only by its kind and city (Skatepark Bad Ischl)', () => {
+  const m = G.matchPlace(SKATEPARK_GOOGLE, SKATEPARK, 'point');
+  assert.equal(m?.place.name, 'Skatepark Bad Ischl');
+  assert.equal(m.place.category, 'Roller skating rink');
+  assert.equal(m.how, 'point');
+  assert.ok(m.distanceKm < 0.05);
+});
+
+test('an unnamed place gets no match from a point pin that is farther, named otherwise, another kind or not alone', () => {
+  const [skate, pump] = SKATEPARK_GOOGLE;
+  const north = (p, km) => ({ ...p, lat: SKATEPARK.lat + km / 111.2, lng: SKATEPARK.lng });
+  assert.equal(G.matchPlace([north(skate, 0.12), pump], SKATEPARK, 'point'), null, '120 m away');
+  assert.equal(G.matchPlace([{ ...skate, name: 'Skatepark Kaltenbach' }, pump], SKATEPARK, 'point'), null, 'a word of its own');
+  assert.equal(G.matchPlace([{ ...skate, name: 'Pumptrack Bad Ischl' }], SKATEPARK, 'point'), null, 'not the kind');
+  assert.equal(G.matchPlace([{ ...skate, category: 'Hotel' }], SKATEPARK, 'point'), null, 'Google says another kind of place');
+  assert.equal(G.matchPlace([skate, north({ ...skate, name: 'Skatepark' }, 0.08)], SKATEPARK, 'point'), null, 'two skateparks: which one?');
+  assert.equal(G.matchPlace(SKATEPARK_GOOGLE, SKATEPARK, 'name'), null, 'only the point search');
+  assert.equal(G.matchPlace(SKATEPARK_GOOGLE, { ...SKATEPARK, unnamed: false }, 'point'), null, 'named places keep their rules');
 });
