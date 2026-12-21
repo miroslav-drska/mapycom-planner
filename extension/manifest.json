@@ -6,10 +6,13 @@
   "description": "Adds buttons to mapy.com place details that show the place's Google Maps photos and reviews in a gallery.",
   "browser_specific_settings": {
     "gecko": {
-      "id": "mapy-google-extras@local",
+      "id": "mapy-google-extras@miroslav-drska.github.io",
       "strict_min_version": "142.0",
       "data_collection_permissions": {
         "required": [
+          "authenticationInfo",
+          "locationInfo",
+          "searchTerms",
           "websiteContent"
         ]
       }

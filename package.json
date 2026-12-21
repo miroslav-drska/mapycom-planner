@@ -5,7 +5,7 @@
   "description": "Firefox extension: Google Maps photos & reviews for places on mapy.com",
   "license": "MIT",
   "scripts": {
-    "test": "node --test tests/unit/",
+    "test": "node --test tests/unit/*.test.mjs",
     "record:golden": "node tests/golden/record.mjs",
     "test:e2e": "node --test --test-concurrency=1 --test-timeout=300000 tests/e2e/",
     "lint": "web-ext lint --source-dir extension",

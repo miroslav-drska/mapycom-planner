@@ -29,6 +29,10 @@ add-on (only you get the file, it isn't published):
 2. `WEB_EXT_API_KEY=… WEB_EXT_API_SECRET=… npm run sign`
 3. Open the signed `.xpi` from `dist/` in Firefox and confirm the install.
 
+**Publish on Firefox Add-ons:** see [AMO_LISTING.md](./AMO_LISTING.md) for copy-ready listing text,
+reviewer notes, and the submission checklist. The add-on's [privacy policy](./PRIVACY.md) must be
+available at its public GitHub URL when you submit the listing.
+
 ## How it works
 
 No API key. As soon as a place opens on mapy.com, the extension asks Google Maps for it the same way
